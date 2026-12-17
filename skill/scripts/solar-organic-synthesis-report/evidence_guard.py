@@ -127,21 +127,37 @@ CONFLICTS = {
 def check_claims(text,facts=None):
     text=text.replace('−','-')
     errors=[]
+    facts=load_facts() if facts is None else facts
+    validation=facts['yield_validation']
+    baseline=float(validation['median_baseline_MAE_pp'])
+
+    # A completed baseline comparison cannot label the next model's MAE or R².
+    # Keep the original text for the unit and source checks below.
+    def median_error(m):
+        if float(m['value'])!=baseline:
+            errors.append(f'중앙값 MAE 기준값 {baseline} 확인')
+        return '검증 지표'
+
+    metric_text=re.sub(
+        r'(?:중앙값(?:\s*기준(?:선|\s*모델)?)?|기준\s*모델)(?:의|은|는)?[ \t]*'
+        r'(?:MAE|(?:평균\s*)?(?:절대\s*)?오차)(?:\s*\(MAE\))?'
+        r'(?:는|가|은|이)?\s*[:=]?\s*(?P<value>-?\d+(?:\.\d+)?)',
+        median_error,text,flags=re.I)
+
     # Bind each metric to the last named model in its sentence, including Korean particles.
     def metric(m):
-        prefix=re.split(r'(?<!\d)\.|[!?\n]|\.(?=\s)',text[:m.start()])[-1]
+        prefix=re.split(r'(?<!\d)\.|[!?\n]|\.(?=\s)',metric_text[:m.start()])[-1]
         names=re.findall(r'Morgan|DRFP|중앙값|기준 모델',prefix,re.I)
         model=names[-1].lower() if names else 'drfp'
         if model in ('중앙값','기준 모델') and len(names)>1 and '대비' in prefix:
             model=names[-2].lower()
         is_mae=m[1].lower()=='mae' or m[1].startswith('평균')
-        expected={'morgan':(20.25,0.105),'drfp':(20.51,0.078)}.get(model,(21.60,None))[0 if is_mae else 1]
+        expected={'morgan':(20.25,0.105),'drfp':(float(validation['MAE_pp']),float(validation['R2']))}.get(model,(baseline,None))[0 if is_mae else 1]
         if float(m[2])!=expected:
             errors.append(f'{model} {m[1]} 기준값 {expected} 확인')
         return '검증 지표'
-    filtered=re.sub(r'(\bMAE|평균\s*절대\s*오차|R²|R\^?2|결정계수)(?:\s*\((?:MAE|R²|R\^?2)\))?(?:는|가|은|이)?\s*[:=]?\s*(-?\d+\.\d+)',metric,text,flags=re.I)
+    filtered=re.sub(r'(\bMAE|평균\s*절대\s*오차|R²|R\^?2|결정계수)(?:\s*\((?:MAE|R²|R\^?2)\))?(?:는|가|은|이)?\s*[:=]?\s*(-?\d+\.\d+)',metric,metric_text,flags=re.I)
     errors.extend(reason for reason,expr in CONFLICTS.items() if re.search(expr,filtered,re.I))
-    facts=load_facts() if facts is None else facts
     temps={float(row[i]) for row in facts['conditions'] for i in (2,4)}
     for compound in facts['epi']['pure_values'].values():
         for key in ('melting_point_c','boiling_point_c'):

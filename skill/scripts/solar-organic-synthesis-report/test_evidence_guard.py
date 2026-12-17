@@ -50,6 +50,29 @@ class GuardTests(unittest.TestCase):
             with self.subTest(text=text), self.assertRaises(EvidenceError):
                 check_claims(text)
 
+    def test_completed_median_comparison_does_not_own_the_next_metric(self):
+        for text in (
+            '중앙값 기준 오차 21.60%p와 MAE 20.51%p는 서로 다른 기준이다.',
+            '중앙값 기준 모델의 MAE는 21.6%p이고 DRFP 평균절대오차(MAE)는 20.51%p다.',
+            'DRFP MAE 20.51%p, 중앙값 기준 오차는 21.60%p, 결정계수 0.078.',
+            'Morgan은 중앙값 기준 오차 21.60%p 대비 MAE 20.25%p, R² 0.105였다.',
+            '중앙값 MAE 21.60%p와 평균 절대 오차 20.51%p를 비교했다.',
+        ):
+            with self.subTest(text=text):
+                check_claims(text)
+
+    def test_median_and_model_errors_are_checked_separately(self):
+        for text in (
+            '중앙값 기준 오차 20.51%p와 DRFP MAE 20.51%p',
+            '중앙값 기준 오차 21.60%p와 MAE 21.60%p',
+            '중앙값 기준 오차 20.51%p와 MAE 21.60%p',
+            'DRFP MAE 21.60%p와 중앙값 기준 모델의 MAE 20.51%p',
+            '중앙값 기준 오차는 21.60%p, Morgan MAE 20.51%p',
+            '중앙값 MAE 20.51%p',
+        ):
+            with self.subTest(text=text), self.assertRaises(EvidenceError):
+                check_claims(text)
+
     def test_known_errors(self):
         for s in ('N-탈아세틸화','세 성분 결합 반응은 Ugi 총괄 반응식','Ugi 반응은 세 성분이다','DRFP 69%', 'AiZynthFinder의 첫 경로는 문헌의 두 단계 서열과 동일하다.',
                   'SynthEx는 검증 전용이다.', 'SynthEx는 독립적인 Gemini 계획 예측을 새로 수행하지는 않았다.',
