@@ -74,10 +74,13 @@ class PromptEntryTests(unittest.TestCase):
             launch.assert_not_called()
 
     def test_missing_credentials_never_start_generation(self):
-        with patch.dict('os.environ',UPSTAGE_API_KEY=''), patch.object(self.entry,'run') as run:
+        with tempfile.TemporaryDirectory() as tmp, patch.object(self.entry,'ROOT',Path(tmp)), \
+                patch.dict('os.environ',UPSTAGE_API_KEY=''), patch.object(self.entry,'run') as run, \
+                patch('sys.stdout'):
             with self.assertRaises(SystemExit):
                 self.entry.generate()
             run.assert_not_called()
+            self.assertEqual(len(list((Path(tmp)/'report').glob('*_미승인.docx'))),1)
 
     def test_entry_paths_are_anchored_to_the_cloned_repository(self):
         expected = SKILLS.resolve()
@@ -91,7 +94,7 @@ class PromptEntryTests(unittest.TestCase):
     def test_resume_uses_existing_results_without_new_folder(self):
         with tempfile.TemporaryDirectory() as tmp, patch.dict('os.environ',UPSTAGE_API_KEY='mock'), \
                 patch.object(self.entry,'ROOT',Path(tmp)), patch.object(self.entry,'check'), \
-                patch.object(self.entry,'run') as run:
+                patch.object(self.entry,'run') as run, patch('sys.stdout'):
             target=Path(tmp)/'results/lidocaine/reproduction-test'
             attempt=target/'attempts/manuscript-1'
             attempt.mkdir(parents=True)
@@ -103,26 +106,27 @@ class PromptEntryTests(unittest.TestCase):
                 self.entry.generate(resume=target)
             self.assertEqual(run.call_args_list[0].args[1:],(target.resolve(),'manuscript','--resume'))
             self.assertEqual(list(target.parent.iterdir()),[target])
-            self.assertEqual([p.name for p in Path(tmp).iterdir()],['results'])
+            self.assertEqual(len(list((Path(tmp)/'report').glob('*_미승인.docx'))),1)
 
     def test_agent_entry_returns_new_file_only_after_publication(self):
         with tempfile.TemporaryDirectory() as tmp, patch.dict('os.environ',UPSTAGE_API_KEY='mock'), \
                 patch.object(self.entry,'ROOT',Path(tmp)), patch.object(self.entry,'check') as check, \
-                patch.object(self.entry,'run') as run:
+                patch.object(self.entry,'run') as run, patch('sys.stdout'):
             report=Path(tmp)/'report'
             report.mkdir()
             old=report/'07_previous.docx'
             old.write_bytes(b'previous')
             with self.assertRaisesRegex(SystemExit,'Layout review failed'):
                 self.entry.generate()
-            self.assertEqual(list(report.iterdir()),[old])
+            draft,=report.glob('08_*_미승인.docx')
+            self.assertEqual(set(report.iterdir()),{old,draft})
             def simulate(script,folder,*args):
                 self.assertEqual(folder.parent, Path(tmp)/'results/lidocaine')
                 if script.name=='typeset.py':
                     (folder/'report.docx').write_bytes(b'mock-result')
             run.side_effect=simulate
             result=self.entry.generate()
-            self.assertTrue(result.name.startswith('08_'))
+            self.assertTrue(result.name.startswith('09_') and '미승인' not in result.name)
             self.assertEqual(result.read_bytes(),b'mock-result')
             self.assertEqual(old.read_bytes(),b'previous')
             self.assertEqual(check.call_count,2)

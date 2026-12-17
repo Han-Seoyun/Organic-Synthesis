@@ -7,7 +7,7 @@ PANELS = dict(target=3,route=4,alternatives=5,sx=2,conditions=3,yields=3,access=
 EXTRA_FIGURES = {'distance':'bonus/discovery/distance.png','paired':'holdout/paired.png','extended':'ensemble/extended.png','domain':'quant/domain.png','literature_yield':'quant/literature_yield.png',
                  'mechanism':'chemistry/mechanism.png','ensemble':'ensemble/ensemble.png','stock':'stock/stock.png'}
 
-def verified(out,stage):
+def original_response(out,stage):
     def read(suffix):
         return json.loads((out/(stage+suffix+'.json')).read_text('utf-8-sig'))
     raw,req=read('.response'),read('.request')
@@ -19,6 +19,11 @@ def verified(out,stage):
     data=json.loads(choice['message']['content'])
     if choice.get('finish_reason')!='stop' or data!=read(''):
         raise ValueError('Incomplete or edited response: '+stage)
+    return data
+
+
+def verified(out,stage):
+    data=original_response(out,stage)
     if stage!='audit':
         validate(stage,data)
     return data

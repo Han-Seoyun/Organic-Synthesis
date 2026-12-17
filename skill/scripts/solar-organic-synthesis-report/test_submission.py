@@ -3,7 +3,12 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
+import json
+from docx import Document
+from draft_recovery import latest, recover
+from evidence_guard import digest
+from solar_profile import MODEL
 
 from evidence_guard import CHECKS, EvidenceError
 from solar_profile import request_body
@@ -70,3 +75,38 @@ class SubmissionTests(unittest.TestCase):
         (self.run_dir / 'report.docx').touch()
         with self.assertRaises(ValueError):
             rejected_run(self.run_dir, self.root)
+
+    def test_recover_original_and_reject_changed_response(self):
+        body={'blocks':[{'kind':'paragraph','text':'시험 문장이다.'}]}
+        req=request_body([])
+        raw=dict(model=MODEL,reasoning_verified=True,
+                 choices=[dict(finish_reason='stop',message={'content':json.dumps(body)})])
+        for suffix,record in [('',body),('.request',req),('.response',raw)]:
+            (self.folder/f'manuscript{suffix}.json').write_text(json.dumps(record),encoding='utf8')
+        row=dict(stage='manuscript',model=MODEL,reasoning_verified=True,reasoning_effort='max',
+                 request_sha256=digest(self.folder/'manuscript.request.json'),
+                 response_sha256=digest(self.folder/'manuscript.response.json'))
+        (self.run_dir/'solar_run.jsonl').write_text(json.dumps(row),encoding='utf8')
+        (self.folder.parent/'manuscript-2').mkdir()
+        self.assertEqual(latest(self.run_dir),(self.folder,body))
+        draft=recover(self.run_dir,'심사')
+        doc=Document(draft)
+        self.assertIn('미승인',doc.sections[0].header.paragraphs[0].text)
+        self.assertIn('시험 문장이다.',[p.text for p in doc.paragraphs])
+        self.assertFalse((self.run_dir/'report.docx').exists())
+        (self.folder/'manuscript.json').write_text('{}',encoding='utf8')
+        self.assertEqual(latest(self.run_dir),(None,None))
+
+    def test_interrupted_generation_still_exports_evidence_without_approval(self):
+        import reproduce
+        report=self.root/'report'
+        report.mkdir()
+        original=report/'09_previous.docx'
+        original.write_bytes(b'prior')
+        with patch('sys.stdout'), patch.object(reproduce,'ROOT',self.root), patch.object(reproduce,'check',side_effect=SystemExit('test')):
+            with self.assertRaises(SystemExit):
+                reproduce.generate()
+        self.assertEqual(original.read_bytes(),b'prior')
+        draft,=report.glob('10_*_미승인.docx')
+        self.assertTrue(Document(draft).tables)
+        self.assertFalse(list(self.root.rglob('report.docx')))

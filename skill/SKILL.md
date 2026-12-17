@@ -27,6 +27,7 @@ description: 유기합성학 기말 프로젝트의 리도카인 합성 경로·
 | 설치·근거·코드 점검 | `python -B skill/scripts/reproduce.py --check`. 오프라인 검사만 수행 |
 | 근거표만 추출 | `python -B skill/scripts/reproduce.py --export-evidence`. 새 `results/lidocaine/evidence-*/tables/`에 CSV·JSON 저장 |
 | 보고서 작성·재현 | `python -B skill/scripts/reproduce.py --generate`. 한 번 실행하고 같은 작업을 추적 |
+| 중단된 실행의 미승인 DOCX만 복구 | `python -B skill/scripts/reproduce.py --recover-draft results/lidocaine/reproduction-실행ID`. API를 호출하지 않고 해당 실행의 응답만 조판한다. 이미 미승인 파일이 있으면 중복 생성하지 않는다. |
 | 보류된 원고 교정 재개 | `python -B skill/scripts/reproduce.py --resume results/lidocaine/reproduction-실행ID`. 같은 입력과 모델의 반려된 원고만 대상 |
 
 ## 제출 구성
@@ -86,6 +87,8 @@ Oh-My-Codex는 저장소 루트의 [AGENTS.md](../AGENTS.md)를 먼저 읽고 �
 
 ## 원고·그림·인용과 가독성
 
+- 그림과 표 중심으로 각 절을 구성한다. 짧은 평서문과 두세 문장 안팎의 짧은 문단을 권장한다. 본문은 그림과 표에서 읽은 차이가 경로 선택에 미치는 영향을 설명한다. 요약에서 제시한 핵심 판단을 결론에서 근거와 함께 다시 확인한다.
+
 [과목별 작성 지침](references/solar-organic-synthesis-report/SKILL.md), [원고 규격](assets/manuscript.txt), [그림 문구](assets/labels4.txt), [서식](assets/report-format.md), [페이지 검수](assets/layout.md)를 적용한다.
 
 1. 한국어 논문체로 요약에서 시작해 결론과 참고문헌으로 끝낸다. A4 본문 11pt, 전체 20쪽 이내다. 문단마다 한 가지 판단을 두고 근거와 대안의 차이가 그 판단을 어떻게 바꾸는지 설명한다.
@@ -97,4 +100,4 @@ Oh-My-Codex는 저장소 루트의 [AGENTS.md](../AGENTS.md)를 먼저 읽고 �
 - 입력 해시, 모델, 추론 증거 또는 응답 완료 상태가 맞지 않으면 발행을 멈춘다. 실행 중인 요청을 중복 호출하지 않는다. 교정은 동일 실행의 직전 응답과 근거를 Mini에 돌려주며 잘못된 위치와 이유를 알린다. 제출 문구를 코드로 바꾸지 않는다.
 - 단계별 최초 시도 포함 최대 7회다. 내용 반려와 판정 형식 오류를 분리한다. 판정 JSON이 불완전하면 동일 원고의 판정만 최대 2회 더 요청한다. 완전한 심사에서 지적된 오류는 교정 후 전체를 재검사한다. 문체 권고는 `style_notes.json`에 기록한다.
 - [검증 코드](scripts/solar-organic-synthesis-report/evidence_guard.py)가 근거·인용·표·원고를 대조하고 별도 Mini 심사가 통과한 뒤 조판한다. 마지막 행과 캡션, 쪽 넘김, 누락과 잘림을 확인한다. 자동 검사와 실제 페이지 열람 여부를 구별한다.
-- 보류되면 실행 폴더와 실패 단계, 재개 가능 여부를 전달한다. `report_draft.docx`가 있으면 검증 대기본이라고 명시한다. 기존 파일을 제출본으로 대체하거나 실패를 성공으로 기록하지 않는다.
+- 보류되면 자동으로 저장된 Draft: 경로와 실패 단계, 재개 가능 여부를 전달한다. 미승인본은 report/번호_YYYY-MM-DD_미승인.docx로 구분한다. 같은 실행에서 마지막으로 완성된 Solar 응답을 쓰고, 원고가 없으면 확보한 그림과 근거표까지 담는다. 검증되지 않은 결론은 보충하지 않는다. `report_draft.docx`가 있으면 검증 대기본이라고 명시한다. 기존 파일을 제출본으로 대체하거나 실패를 성공으로 기록하지 않는다.

@@ -73,6 +73,22 @@ class GuardTests(unittest.TestCase):
             with self.subTest(text=text), self.assertRaises(EvidenceError):
                 check_claims(text)
 
+    def test_graph_rank_contrast_is_not_identity(self):
+        for text in (
+            'Graph 2·3위의 Et3N·DIPEA는 디에틸아민과 다른 물질이고 역할은 미지정이다.',
+            'Graph 2·3위의 Et3N과 DIPEA는 2단계 친핵체인 디에틸아민과 구별된다.',
+            'Graph 2위와 3위는 디에틸아민이 아니다.',
+        ):
+            with self.subTest(text=text):
+                check_claims(text)
+        for text in (
+            'Graph 2·3위는 디에틸아민이다.',
+            'Graph 2·3위에 디에틸아민과 다른 염기가 포함된다.',
+            'Graph 2위와 3위의 Et3N과 DIPEA는 디에틸아민과 같다.',
+        ):
+            with self.subTest(text=text), self.assertRaises(EvidenceError):
+                check_claims(text)
+
     def test_known_errors(self):
         for s in ('N-탈아세틸화','세 성분 결합 반응은 Ugi 총괄 반응식','Ugi 반응은 세 성분이다','DRFP 69%', 'AiZynthFinder의 첫 경로는 문헌의 두 단계 서열과 동일하다.',
                   'SynthEx는 검증 전용이다.', 'SynthEx는 독립적인 Gemini 계획 예측을 새로 수행하지는 않았다.',
@@ -133,6 +149,15 @@ class GuardTests(unittest.TestCase):
         missing['blocks'][9]['text']=missing['blocks'][9]['text'].replace(' [11]','')
         with self.assertRaisesRegex(EvidenceError,'PM6 pKa'):
             validate_manuscript(missing)
+
+    def test_alternative_caption_scope(self):
+        data=sample()
+        b=next(b for b in data['blocks'] if b.get('name')=='alternatives')
+        b['caption']='추출한 다섯 경로 중 네 대안의 구조'
+        validate_manuscript(data)
+        b['caption']='다섯 경로의 구조'
+        with self.assertRaisesRegex(EvidenceError,'alternatives'):
+            validate_manuscript(data)
 
     def test_contract(self):
         base=sample()

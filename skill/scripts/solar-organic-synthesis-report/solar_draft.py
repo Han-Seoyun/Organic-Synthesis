@@ -195,6 +195,7 @@ if stage=='manuscript':
 6. Tanimoto는 반드시 paragraph에서 학습 범위와 오차의 관계를 해석한다. caption에는 내부 기호와 수치 목록을 넣지 않는다. chloroacetyl chloride는 영어 원어로 쓴다. ‘귀속했다’, ‘전용하지 않’, ‘명시한다’ 등 작업 지시를 옮긴 어구를 모두 삭제한다.'''
 
     task+=MANUSCRIPT_CHECKS
+    task+='\n각 절은 그림·표와 짧은 평서문으로 구성한다. alternatives 캡션에는 화면에 그린 네 대안만 쓰고 추출 총수는 본문에 둔다. PM6 O-H pKa와 [11]을 한 문장에 둔다. PM7 전하는 별도 문장으로 쓴다. DRFP MAE와 중앙값 기준 오차는 각각 이름과 수치를 짝지어 쓴다. 요약과 결론의 경로 선택과 이유가 일치하는지 확인한다.'
 
 for suffix in ('.request.json','.response.json','.json'):
     if (out/(stage+suffix)).exists():

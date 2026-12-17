@@ -70,7 +70,9 @@ CONFLICTS = {
     'Ugi 문헌은 전통 아마이드 형성 후 치환의 근거가 아님':
         r'(?:문헌의\s*)?Ugi(?:\s*반응)?[^.!?\n]{0,55}(?:SynthEx[^.!?\n]{0,25})?(?:공통|함께)[^.!?\n]{0,45}아마이드\s*형성[^.!?\n]{0,25}치환|(?:Ugi|\[3\])[^.!?\n]{0,70}(?:아마이드\s*형성\s*후|전통(?:적)?\s*두\s*단계)[^.!?\n]{0,30}(?:지지|문헌)',
     'Graph 2·3위 염기는 Et3N과 DIPEA이며 디에틸아민이 아님':
-        r'Graph[^.!?\n]{0,30}(?:2\s*[·ㆍ,와과]\s*3\s*위|2위[^.!?\n]{0,12}3위)[^.!?\n]{0,40}디에틸아민',
+        r'Graph[^.!?\n]{0,30}(?:2\s*[·ㆍ,와과]\s*3\s*위|2위[^.!?\n]{0,12}3위)'
+        r'[^.!?\n]{0,40}디에틸아민(?!(?:이|은)?\s*아니(?:다|며|라|고)|'
+        r'(?:과|와)(?:는)?\s*(?:구별|구분|다르|달리|다른\s*(?:물질|화합물|분자|시약|염기\s*후보)))',
     '검증 MAE는 단계별 예측값 차이의 크기를 입증하지 않음':
         r'(?:MAE|평균\s*절대\s*오차|검증\s*지표)(?:\d+\.\d+|[^.!?\n]){0,120}(?:단계별\s*예측(?:\s*수율)?\s*차이|단계\s*간\s*(?:예측|수율)\s*차이)[^.!?\n]{0,30}(?:작지\s*않|크(?:다|게|다는)|유의)',
     'AiZynthFinder 대안과 문헌 Ugi를 한 집합으로 귀속하지 않음':
@@ -233,8 +235,8 @@ def validate_manuscript(data, facts=None):
         cap=b['caption']
         if re.search(r'\([a-zA-Z]\)',cap):
             errors.append('그림에 없는 패널 문자 제거')
-        if b['name']=='alternatives' and re.search('다섯|5개|5가지',cap):
-            errors.append('대안 구조 그림은 네 개')
+        if b['name']=='alternatives' and re.search(r'다섯|5\s*(?:개|가지)',cap) and not re.search(r'(?:다섯|5)\s*(?:개|가지)?(?:의)?\s*(?:추출\s*)?(?:경로|후보)?\s*(?:중|가운데)[^.!?\n]{0,40}(?:네|4)\s*(?:개|가지|경로|대안)',cap):
+            errors.append('alternatives 캡션에는 그림에 보이는 대안 네 개만 적고, 추출 총수는 본문에서 설명한다.')
         if b['name']=='sx' and (re.search(r'두\s*단계|2단계|치환|두 번째|두 경로',cap)
                                 or '아마이드' not in cap):
             errors.append('sx 캡션은 첫 전략의 아마이드 형성만 설명. 두 단계, 치환, 두 번째를 언급한 비교문은 캡션에서 빼고 본문으로 이동')
@@ -260,7 +262,7 @@ def validate_manuscript(data, facts=None):
         if (re.search(r'PM7[^.!?\n]{0,90}(?:전하|부분전하|생성열)',sentence,re.I)
                 and cites(sentence,11) and not pm6_cites_11):
             errors.append('[11]은 PM6 O-H pKa 근거. PM7 전하·생성열 문장에 연결하지 않는다')
-    if not any(re.search(r'PM6[^.!?\n]{0,100}pKa|pKa[^.!?\n]{0,100}PM6',s,re.I) and cites(s,11)
+    if not any(re.search(r'PM6(?:\d+\.\d+|[^.!?\n]){0,100}pKa|pKa(?:\d+\.\d+|[^.!?\n]){0,100}PM6',s,re.I) and cites(s,11)
                for s in sentences):
         errors.append('MOPAC [11]은 Ugi O-H의 PM6 pKa 설명 문단에 연결')
     citations={int(n) for g in re.findall(r'\[([0-9, ]+)\]',body) for n in g.split(',')}
