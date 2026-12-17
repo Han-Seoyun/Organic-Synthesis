@@ -1,0 +1,45 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "upstage/solar-mini-4-5-261203#max",
+  "instructions": [
+    "skill/SKILL.md"
+  ],
+  "providers": {
+    "upstage": {
+      "name": "Upstage",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "env": [
+        "UPSTAGE_API_KEY"
+      ],
+      "settings": {
+        "baseURL": "https://api.upstage.ai/v1"
+      },
+      "models": {
+        "solar-mini-4-5-261203": {
+          "name": "Solar Mini 4.5",
+          "body": {
+            "reasoning_effort": "max"
+          },
+          "variants": [
+            {
+              "id": "max",
+              "body": {
+                "reasoning_effort": "max"
+              }
+            }
+          ],
+          "limit": {
+            "context": 524288,
+            "output": 131072
+          }
+        }
+      }
+    }
+  },
+  "commands": {
+    "lidocaine-check": {
+      "description": "리도카인 제출 자료와 실행 환경만 검사",
+      "template": "lidocaine-final-report 스킬을 읽고 프로젝트 루트에서 python -B skill/scripts/reproduce.py --check 만 실행한다. 생성, 원고 작성, 수정, --generate 실행은 금지한다. 결과와 오류만 간단히 알려 준다."
+    }
+  }
+}

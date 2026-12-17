@@ -1,0 +1,142 @@
+ *******************************************************************************
+ **                                                                           **
+ **                              MOPAC v23.2.6                                **
+ **                                                                           **
+ *******************************************************************************
+ ** MOPAC's Digital Object Identifier: https://doi.org/10.5281/zenodo.6511958 **
+ **                                                                           **
+ ** Please cite the open-source release paper for use of this MOPAC version:  **
+ ** J. E. Moussa and J. J. P. Stewart (2026)                                  **
+ ** MOPAC: An open-source semiempirical molecular orbital program             **
+ ** J. Open Source Softw., 11(119), 8025, https://doi.org/10.21105/joss.08025 **
+ *******************************************************************************
+
+                              PM7 CALCULATION RESULTS
+
+ *******************************************************************************
+ *  CALCULATION DONE: (MAX THREADS = 12)             Thu Dec 17 20:05:21 2026  *
+ *  CHARGES    - IDENTIFY AND PRINT CHARGED ATOMS
+ *  T=         - A TIME OF 172800.0 SECONDS REQUESTED
+ *  DUMP=N     - RESTART FILE WRITTEN EVERY 7200.0 SECONDS REQUESTED
+ *******************************************************************************
+CHARGES
+ triethylammonium
+ RDKit ETKDGv3/MMFF94 starting geometry
+   ATOM   CHEMICAL          X               Y               Z
+  NUMBER   SYMBOL      (ANGSTROMS)     (ANGSTROMS)     (ANGSTROMS)
+ 
+     1       C          2.36213922  *  -0.72741603  *   0.14427445  *
+     2       C          1.34900136  *   0.24107123  *   0.72886436  *
+     3       N         -0.01520087  *   0.02267361  *   0.09187015  *
+     4       C         -0.85418066  *   1.29170784  *   0.10501740  *
+     5       C         -0.45046725  *   2.19951394  *  -1.04348840  *
+     6       C         -0.75259609  *  -1.14827983  *   0.72402824  *
+     7       C         -1.71732160  *  -1.76199423  *  -0.27538206  *
+     8       H          3.34959860  *  -0.54006050  *   0.57817011  *
+     9       H          2.10279475  *  -1.76968531  *   0.34959439  *
+    10       H          2.44388607  *  -0.60371181  *  -0.94064477  *
+    11       H          1.66511911  *   1.26611250  *   0.51566958  *
+    12       H          1.23757380  *   0.12450079  *   1.81202410  *
+    13       H          0.14802012  *  -0.22078860  *  -0.89458353  *
+    14       H         -0.72443766  *   1.77122117  *   1.08096506  *
+    15       H         -1.90400714  *   1.00807180  *  -0.01120198  *
+    16       H         -0.57276585  *   1.69322375  *  -2.00668593  *
+    17       H          0.58856830  *   2.53049321  *  -0.96225795  *
+    18       H         -1.08306964  *   3.09292678  *  -1.05191255  *
+    19       H         -0.01317904  *  -1.89820023  *   1.01894127  *
+    20       H         -1.26024393  *  -0.78132733  *   1.62229301  *
+    21       H         -2.21664799  *  -2.62726916  *   0.17229636  *
+    22       H         -2.49291027  *  -1.05683110  *  -0.58674808  *
+    23       H         -1.18967333  *  -2.10595247  *  -1.17110323  *
+ 
+
+
+          CARTESIAN COORDINATES 
+
+    NO.       ATOM           X           Y           Z
+
+     1         C          2.3621     -0.7274      0.1443
+     2         C          1.3490      0.2411      0.7289
+     3         N         -0.0152      0.0227      0.0919
+     4         C         -0.8542      1.2917      0.1050
+     5         C         -0.4505      2.1995     -1.0435
+     6         C         -0.7526     -1.1483      0.7240
+     7         C         -1.7173     -1.7620     -0.2754
+     8         H          3.3496     -0.5401      0.5782
+     9         H          2.1028     -1.7697      0.3496
+    10         H          2.4439     -0.6037     -0.9406
+    11         H          1.6651      1.2661      0.5157
+    12         H          1.2376      0.1245      1.8120
+    13         H          0.1480     -0.2208     -0.8946
+    14         H         -0.7244      1.7712      1.0810
+    15         H         -1.9040      1.0081     -0.0112
+    16         H         -0.5728      1.6932     -2.0067
+    17         H          0.5886      2.5305     -0.9623
+    18         H         -1.0831      3.0929     -1.0519
+    19         H         -0.0132     -1.8982      1.0189
+    20         H         -1.2602     -0.7813      1.6223
+    21         H         -2.2166     -2.6273      0.1723
+    22         H         -2.4929     -1.0568     -0.5867
+    23         H         -1.1897     -2.1060     -1.1711
+
+ General Reference for PM7:
+ "Optimization of Parameters for Semiempirical Methods VI: More Modifications to the 
+ NDDO Approximations and Re-optimization of Parameters", J. J. P. Stewart, J. Mol. Mod., 1:32, 19 (2013)
+ https://link.springer.com/article/10.1007/s00894-012-1667-x
+
+           Empirical Formula: C6 H16 N  =    23 atoms
+
+
+
+      MOLECULAR POINT GROUP   :   C3  
+
+   TOPOGRAPHY OF SYSTEM
+
+   ATOM No.    LABEL   Atoms connected to this atom
+      1          C      2      8      9     10
+      2          C      3      1     11     12
+      3          N      2      4      6     13
+      4          C      3      5     14     15
+      5          C      4     16     17     18
+      6          C      3      7     19     20
+      7          C      6     21     22     23
+      8          H      1
+      9          H      1
+     10          H      1
+     11          H      2
+     12          H      2
+     13          H      3
+     14          H      4
+     15          H      4
+     16          H      5
+     17          H      5
+     18          H      5
+     19          H      6
+     20          H      6
+     21          H      7
+     22          H      7
+     23          H      7
+ 
+          All other ions
+
+   Ion Atom No.  Type    Charge
+    1       3      N       +1
+
+          COMPUTED CHARGE ON SYSTEM: +1  (THIS DOES NOT AGREE WITH THE DEFAULT CHARGE OF ZERO)
+
+          JOB STOPPED HERE BECAUSE KEYWORD "CHARGES" WAS USED
+
+ ******************************************************************************
+ *                                                                            *
+ *     Error and normal termination messages reported in this calculation     *
+ *                                                                            *
+ * JOB STOPPED HERE BECAUSE KEYWORD "CHARGES" WAS USED                        *
+ * JOB ENDED NORMALLY                                                         *
+ *                                                                            *
+ ******************************************************************************
+
+
+
+ TOTAL JOB TIME:             0.01 SECONDS
+
+ == MOPAC DONE ==

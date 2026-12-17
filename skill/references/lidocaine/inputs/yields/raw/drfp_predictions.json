@@ -1,0 +1,198 @@
+[
+  {
+    "step_id": "S1",
+    "variant": "baseline",
+    "reaction": "Cc1cccc(C)c1N.O=C(Cl)CCl>>Cc1cccc(C)c1NC(=O)CCl",
+    "condition_components": [],
+    "normalized_reaction": "Cc1cccc(C)c1N.O=C(Cl)CCl>>Cc1cccc(C)c1NC(=O)CCl",
+    "predicted_yield_pct": 63.33253353190656,
+    "max_train_tanimoto": 0.48717948717948717,
+    "similar_test_bin": {
+      "n": 1250,
+      "MAE_pp": 20.153272710474422
+    }
+  },
+  {
+    "step_id": "S1",
+    "variant": "top_condition",
+    "reaction": "Cc1cccc(C)c1N.O=C(Cl)CCl>ClCCl>Cc1cccc(C)c1NC(=O)CCl",
+    "condition_components": [
+      "ClCCl"
+    ],
+    "normalized_reaction": "Cc1cccc(C)c1N.ClCCl.O=C(Cl)CCl>>Cc1cccc(C)c1NC(=O)CCl",
+    "predicted_yield_pct": 63.30385540737452,
+    "max_train_tanimoto": 0.4634146341463415,
+    "similar_test_bin": {
+      "n": 1250,
+      "MAE_pp": 20.153272710474422
+    }
+  },
+  {
+    "step_id": "S2",
+    "variant": "baseline",
+    "reaction": "CCNCC.Cc1cccc(C)c1NC(=O)CCl>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [],
+    "normalized_reaction": "CCNCC.Cc1cccc(C)c1NC(=O)CCl>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "predicted_yield_pct": 67.19478095938592,
+    "max_train_tanimoto": 0.2978723404255319,
+    "similar_test_bin": {
+      "n": 973,
+      "MAE_pp": 21.284345755083546
+    }
+  },
+  {
+    "step_id": "S2",
+    "variant": "top_condition",
+    "reaction": "CCNCC.Cc1cccc(C)c1NC(=O)CCl>CCO>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [
+      "CCO"
+    ],
+    "normalized_reaction": "CCNCC.CCO.Cc1cccc(C)c1NC(=O)CCl>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "predicted_yield_pct": 66.96950593765703,
+    "max_train_tanimoto": 0.2857142857142857,
+    "similar_test_bin": {
+      "n": 973,
+      "MAE_pp": 21.284345755083546
+    }
+  },
+  {
+    "step_id": "U1",
+    "variant": "baseline",
+    "reaction": "Cc1cccc(C)c1[N+]#[C-].CCNCC.C=O.O=C(O)c1ccccc1CO>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [],
+    "normalized_reaction": "C=O.CCNCC.O=C(O)c1ccccc1CO.[C-]#[N+]c1c(C)cccc1C>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "predicted_yield_pct": 66.08851952047739,
+    "max_train_tanimoto": 0.1566265060240964,
+    "similar_test_bin": {
+      "n": 973,
+      "MAE_pp": 21.284345755083546
+    }
+  },
+  {
+    "step_id": "U1",
+    "variant": "top_condition",
+    "reaction": "Cc1cccc(C)c1[N+]#[C-].CCNCC.C=O.O=C(O)c1ccccc1CO>ClCCCl>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [
+      "ClCCCl"
+    ],
+    "normalized_reaction": "C=O.CCNCC.ClCCCl.O=C(O)c1ccccc1CO.[C-]#[N+]c1c(C)cccc1C>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "predicted_yield_pct": 66.42374625133341,
+    "max_train_tanimoto": 0.1650485436893204,
+    "similar_test_bin": {
+      "n": 973,
+      "MAE_pp": 21.284345755083546
+    }
+  },
+  {
+    "step_id": "A2",
+    "variant": "baseline",
+    "reaction": "CCNCC.O=C(Cl)CCl.Cc1cccc(C)c1N>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [],
+    "normalized_reaction": "CCNCC.Cc1cccc(C)c1N.O=C(Cl)CCl>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "predicted_yield_pct": 61.051332562834794,
+    "max_train_tanimoto": 0.2857142857142857,
+    "similar_test_bin": {
+      "n": 973,
+      "MAE_pp": 21.284345755083546
+    }
+  },
+  {
+    "step_id": "A2",
+    "variant": "top_condition",
+    "reaction": "CCNCC.O=C(Cl)CCl.Cc1cccc(C)c1N>Cc1ccccc1>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [
+      "Cc1ccccc1"
+    ],
+    "normalized_reaction": "CCNCC.Cc1cccc(C)c1N.Cc1ccccc1.O=C(Cl)CCl>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "predicted_yield_pct": 61.76848221199761,
+    "max_train_tanimoto": 0.2835820895522388,
+    "similar_test_bin": {
+      "n": 973,
+      "MAE_pp": 21.284345755083546
+    }
+  },
+  {
+    "step_id": "A3",
+    "variant": "baseline",
+    "reaction": "Cc1cccc(C)c1N.CCOC(=O)CN(CC)CC>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [],
+    "normalized_reaction": "CCOC(=O)CN(CC)CC.Cc1cccc(C)c1N>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "predicted_yield_pct": 61.491719554909174,
+    "max_train_tanimoto": 0.3673469387755102,
+    "similar_test_bin": {
+      "n": 1250,
+      "MAE_pp": 20.153272710474422
+    }
+  },
+  {
+    "step_id": "A3",
+    "variant": "top_condition",
+    "reaction": "Cc1cccc(C)c1N.CCOC(=O)CN(CC)CC>C1CCOC1>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [
+      "C1CCOC1"
+    ],
+    "normalized_reaction": "C1CCOC1.CCOC(=O)CN(CC)CC.Cc1cccc(C)c1N>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "predicted_yield_pct": 60.95285902654864,
+    "max_train_tanimoto": 0.34545454545454546,
+    "similar_test_bin": {
+      "n": 1250,
+      "MAE_pp": 20.153272710474422
+    }
+  },
+  {
+    "step_id": "A4",
+    "variant": "baseline",
+    "reaction": "CCNCC.Cc1cccc(C)c1NC(=O)CBr>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [],
+    "normalized_reaction": "CCNCC.Cc1cccc(C)c1NC(=O)CBr>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "predicted_yield_pct": 57.30935965643384,
+    "max_train_tanimoto": 0.3673469387755102,
+    "similar_test_bin": {
+      "n": 1250,
+      "MAE_pp": 20.153272710474422
+    }
+  },
+  {
+    "step_id": "A4",
+    "variant": "top_condition",
+    "reaction": "CCNCC.Cc1cccc(C)c1NC(=O)CBr>ClCCl>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [
+      "ClCCl"
+    ],
+    "normalized_reaction": "CCNCC.Cc1cccc(C)c1NC(=O)CBr.ClCCl>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "predicted_yield_pct": 58.0596762290388,
+    "max_train_tanimoto": 0.33962264150943394,
+    "similar_test_bin": {
+      "n": 1250,
+      "MAE_pp": 20.153272710474422
+    }
+  },
+  {
+    "step_id": "A5",
+    "variant": "baseline",
+    "reaction": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [],
+    "normalized_reaction": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "predicted_yield_pct": 68.15854555806149,
+    "max_train_tanimoto": 0.23529411764705882,
+    "similar_test_bin": {
+      "n": 973,
+      "MAE_pp": 21.284345755083546
+    }
+  },
+  {
+    "step_id": "A5",
+    "variant": "top_condition",
+    "reaction": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O>C1CCOC1>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [
+      "C1CCOC1"
+    ],
+    "normalized_reaction": "C1CCOC1.CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "predicted_yield_pct": 69.09510685292288,
+    "max_train_tanimoto": 0.3191489361702128,
+    "similar_test_bin": {
+      "n": 1250,
+      "MAE_pp": 20.153272710474422
+    }
+  }
+]

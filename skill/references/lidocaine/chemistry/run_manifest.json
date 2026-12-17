@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "status": "completed",
+  "command": "python analyze_reactions.py",
+  "input": {
+    "path": "../inputs/steps.json",
+    "sha256": "842d1c6800281635a4c302bf5dbfc9d74cf7f679e717d596d64bcf0bc66f65a0"
+  },
+  "software": {
+    "python": "3.12.1",
+    "rdkit": "2026.03.6",
+    "matplotlib": "3.10.8"
+  },
+  "outputs": {
+    "summary.json": {
+      "sha256": "46d04aa6092d882fec6c223459b8772f8530c25c895beeacb898f39338db7960",
+      "bytes": 10652
+    },
+    "reaction_audit.csv": {
+      "sha256": "01fef25e4a4265ec1c8374142e0158ca2b9fc16e7fcaf1388ac31cd34b9293c9",
+      "bytes": 1845
+    },
+    "mechanism.png": {
+      "sha256": "2d0e05396ad1258269be622b2a37aa4f0dd7a909eb437c632fa11bdd7b9c643a",
+      "bytes": 333590
+    }
+  }
+}

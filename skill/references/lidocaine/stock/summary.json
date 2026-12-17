@@ -1,0 +1,116 @@
+{
+  "routes": [
+    {
+      "id": "S2",
+      "template": 39982,
+      "score": 0.9976287063411217,
+      "precursors": 2,
+      "product_candidates": 1
+    },
+    {
+      "id": "A2",
+      "template": 12815,
+      "score": 0.9976287063411217,
+      "precursors": 3,
+      "product_candidates": 1
+    },
+    {
+      "id": "A3",
+      "template": 16574,
+      "score": 0.9976287063411217,
+      "precursors": 2,
+      "product_candidates": 1
+    },
+    {
+      "id": "A4",
+      "template": 11595,
+      "score": 0.9976287063411217,
+      "precursors": 2,
+      "product_candidates": 1
+    },
+    {
+      "id": "A5",
+      "template": 40219,
+      "score": 0.9976287063411217,
+      "precursors": 1,
+      "product_candidates": 2
+    }
+  ],
+  "stock_scenarios": {
+    "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O": [
+      "S2",
+      "A2",
+      "A3",
+      "A4"
+    ],
+    "CCNCC": [
+      "A3",
+      "A5"
+    ],
+    "CCOC(=O)CN(CC)CC": [
+      "S2",
+      "A2",
+      "A4",
+      "A5"
+    ],
+    "Cc1cccc(C)c1N": [
+      "S2",
+      "A4",
+      "A5"
+    ],
+    "Cc1cccc(C)c1NC(=O)CBr": [
+      "S2",
+      "A2",
+      "A3",
+      "A5"
+    ],
+    "Cc1cccc(C)c1NC(=O)CCl": [
+      "A2",
+      "A3",
+      "A4",
+      "A5"
+    ],
+    "O=C(Cl)CCl": [
+      "S2",
+      "A3",
+      "A4",
+      "A5"
+    ]
+  },
+  "unique_templates": 5,
+  "remaining_counts": [
+    0,
+    0,
+    1,
+    1,
+    5,
+    0
+  ],
+  "method": "추출 경로 5개 고정, 전구체 한 종씩 제외. 새 탐색 없이 stock 충족 재평가. Morgan radius 2, 2048 bit 전구체 합집합 Tanimoto. 경로 전체 거리와 구별.",
+  "role_review": {
+    "S1": "FP 선택 조합 산 포집 염기 미기재",
+    "A3": "FP 선택 조합 활성화 조건 추가 확인",
+    "A5": "FP 선택 조합 환원제 미기재. 두 카보닐의 위치 선택성 검증 필요"
+  },
+  "selected_components": {
+    "S1": [
+      "ClCCl"
+    ],
+    "S2": [
+      "CCO"
+    ],
+    "U1": [],
+    "A2": [
+      "Cc1ccccc1"
+    ],
+    "A3": [
+      "Cc1ccccc1"
+    ],
+    "A4": [
+      "Cc1ccccc1"
+    ],
+    "A5": [
+      "CCO"
+    ]
+  }
+}

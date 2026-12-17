@@ -1,0 +1,53 @@
+Loading template-based expansion policy model from public_data/uspto_model.onnx to uspto
+Loading templates from public_data/uspto_templates.csv.gz to uspto
+Loading template-based expansion policy model from public_data/uspto_ringbreaker_model.onnx to ringbreaker
+Loading templates from public_data/uspto_ringbreaker_templates.csv.gz to ringbreaker
+Loading filter policy model from public_data/uspto_filter_model.onnx to uspto
+Loading stock from InMemoryInchiKeyQuery to zinc
+Selected as stock: zinc
+Compounds in stock: 17422831
+Selected as expansion policy: uspto
+Selected as filter policy: uspto
+
+  0%|          | 0/100 [00:00<?, ?it/s]
+  2%|▏         | 2/100 [00:00<00:06, 14.64it/s]
+  4%|▍         | 4/100 [00:01<00:44,  2.17it/s]
+  6%|▌         | 6/100 [00:01<00:26,  3.56it/s]
+  9%|▉         | 9/100 [00:01<00:14,  6.31it/s]
+ 14%|█▍        | 14/100 [00:01<00:07, 11.54it/s]
+ 17%|█▋        | 17/100 [00:02<00:06, 12.10it/s]
+ 20%|██        | 20/100 [00:02<00:06, 12.41it/s]
+ 28%|██▊       | 28/100 [00:02<00:03, 20.44it/s]
+ 31%|███       | 31/100 [00:03<00:04, 14.47it/s]
+ 34%|███▍      | 34/100 [00:03<00:04, 13.86it/s]
+ 44%|████▍     | 44/100 [00:03<00:02, 25.08it/s]
+ 48%|████▊     | 48/100 [00:03<00:01, 26.89it/s]
+ 52%|█████▏    | 52/100 [00:03<00:01, 27.98it/s]
+ 59%|█████▉    | 59/100 [00:03<00:01, 34.05it/s]
+ 66%|██████▌   | 66/100 [00:03<00:00, 40.20it/s]
+ 75%|███████▌  | 75/100 [00:03<00:00, 49.16it/s]
+ 81%|████████  | 81/100 [00:04<00:00, 28.84it/s]
+ 88%|████████▊ | 88/100 [00:04<00:00, 35.32it/s]
+ 94%|█████████▍| 94/100 [00:04<00:00, 38.72it/s]
+100%|██████████| 100/100 [00:04<00:00, 42.91it/s]
+                                                 
+Trees saved to E:\유기합성학\기말고사\runs\lidocaine\20261215-run01/routes.json
+target: CCN(CC)CC(=O)Nc1c(C)cccc1C
+search time: 4.7630205154418945
+first solution time: 0.13760089874267578
+first solution iteration: 1
+number of nodes: 108
+max transforms: 6
+max children: 17
+number of routes: 49
+number of solved routes: 23
+top score: 0.9976287063411217
+is solved: True
+number of steps: 1
+number of precursors: 2
+number of precursors in stock: 2
+precursors in stock: Cc1cccc(C)c1NC(=O)CCl, CCNCC
+precursors not in stock: 
+precursors availability: zinc;zinc
+policy used counts: {'uspto': 107}
+profiling: {'expansion_calls': 79, 'reactants_generations': 1501, 'iterations': 100}

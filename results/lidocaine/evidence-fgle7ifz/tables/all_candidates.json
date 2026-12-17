@@ -1,0 +1,4342 @@
+[
+  {
+    "step_id": "S1",
+    "model": "v1",
+    "model_display": "ASKCOS v1",
+    "rank": 1,
+    "source": "inputs/conditions/raw/askcos_v1_S1.json",
+    "agents": [
+      {
+        "value": "Cc1cccc(C)c1N",
+        "display": "Cc1cccc(C)c1N",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "O=C(Cl)CCl>>Cc1cccc(C)c1NC(=O)CCl",
+        "display": "O=C(Cl)CCl>>Cc1cccc(C)c1NC(=O)CCl",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": "REAGENT",
+        "amount": null
+      },
+      {
+        "value": "CCN(CC)CC",
+        "display": "Et₃N",
+        "role": "SOLVENT",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": "REAGENT",
+        "amount": null
+      },
+      {
+        "value": "CCN(CC)CC",
+        "display": "Et₃N",
+        "role": "SOLVENT",
+        "amount": null
+      }
+    ],
+    "temperature_raw": 8.738512992858887,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": 0.1305490881204605,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "amine_base_candidate"
+      ],
+      "summary": "아민 염기 후보 포함"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "S1",
+    "model": "v1",
+    "model_display": "ASKCOS v1",
+    "rank": 2,
+    "source": "inputs/conditions/raw/askcos_v1_S1.json",
+    "agents": [
+      {
+        "value": "Cc1cccc(C)c1N",
+        "display": "Cc1cccc(C)c1N",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "O=C(Cl)CCl>>Cc1cccc(C)c1NC(=O)CCl",
+        "display": "O=C(Cl)CCl>>Cc1cccc(C)c1NC(=O)CCl",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": "REAGENT",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": "REAGENT",
+        "amount": null
+      }
+    ],
+    "temperature_raw": 16.184555053710938,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": 0.04342985153198242,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "no_separate_acid_scavenger"
+      ],
+      "summary": "별도 산 포착제 없음"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "S1",
+    "model": "v1",
+    "model_display": "ASKCOS v1",
+    "rank": 3,
+    "source": "inputs/conditions/raw/askcos_v1_S1.json",
+    "agents": [
+      {
+        "value": "Cc1cccc(C)c1N",
+        "display": "Cc1cccc(C)c1N",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "O=C(Cl)CCl>>Cc1cccc(C)c1NC(=O)CCl",
+        "display": "O=C(Cl)CCl>>Cc1cccc(C)c1NC(=O)CCl",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "CC(=O)O",
+        "display": "CC(=O)O",
+        "role": "SOLVENT",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "CC(=O)O",
+        "display": "CC(=O)O",
+        "role": "SOLVENT",
+        "amount": null
+      }
+    ],
+    "temperature_raw": 27.818359375,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": 0.037936385720968246,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "no_separate_acid_scavenger"
+      ],
+      "summary": "별도 산 포착제 없음"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "S1",
+    "model": "v2_fp",
+    "model_display": "ASKCOS v2 FP",
+    "rank": 1,
+    "source": "inputs/conditions/raw/askcos_v2_fp_S1.json",
+    "agents": [
+      {
+        "value": "Cc1cccc(C)c1N",
+        "display": "Cc1cccc(C)c1N",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "O=C(Cl)CCl",
+        "display": "O=C(Cl)CCl",
+        "role": "REACTANT",
+        "amount": 1.0368232727050781
+      },
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 19.634458541870117
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 19.634458541870117
+      }
+    ],
+    "temperature_raw": 276.42551102042194,
+    "temperature_unit": "K",
+    "temperature_c": 3.28,
+    "score": 0.03444700159485814,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": true,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "no_separate_acid_scavenger"
+      ],
+      "summary": "별도 산 포착제 없음"
+    },
+    "used_for_yield_comparison": true
+  },
+  {
+    "step_id": "S1",
+    "model": "v2_fp",
+    "model_display": "ASKCOS v2 FP",
+    "rank": 2,
+    "source": "inputs/conditions/raw/askcos_v2_fp_S1.json",
+    "agents": [
+      {
+        "value": "Cc1cccc(C)c1N",
+        "display": "Cc1cccc(C)c1N",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "O=C(Cl)CCl",
+        "display": "O=C(Cl)CCl",
+        "role": "REACTANT",
+        "amount": 1.0699787139892578
+      },
+      {
+        "value": "c1ccccc1",
+        "display": "benzene",
+        "role": null,
+        "amount": 16.753265380859375
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "c1ccccc1",
+        "display": "benzene",
+        "role": null,
+        "amount": 16.753265380859375
+      }
+    ],
+    "temperature_raw": 287.5001136481762,
+    "temperature_unit": "K",
+    "temperature_c": 14.35,
+    "score": 0.024159639635906283,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "no_separate_acid_scavenger"
+      ],
+      "summary": "별도 산 포착제 없음"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "S1",
+    "model": "v2_fp",
+    "model_display": "ASKCOS v2 FP",
+    "rank": 3,
+    "source": "inputs/conditions/raw/askcos_v2_fp_S1.json",
+    "agents": [
+      {
+        "value": "Cc1cccc(C)c1N",
+        "display": "Cc1cccc(C)c1N",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "O=C(Cl)CCl",
+        "display": "O=C(Cl)CCl",
+        "role": "REACTANT",
+        "amount": 1.0517876148223877
+      },
+      {
+        "value": "O",
+        "display": "water",
+        "role": null,
+        "amount": 63.172088623046875
+      },
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 12.596192359924316
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "O",
+        "display": "water",
+        "role": null,
+        "amount": 63.172088623046875
+      },
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 12.596192359924316
+      }
+    ],
+    "temperature_raw": 264.39415491521356,
+    "temperature_unit": "K",
+    "temperature_c": -8.76,
+    "score": 0.01638120364660882,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "caution",
+      "codes": [
+        "water_with_acid_chloride",
+        "no_separate_acid_scavenger"
+      ],
+      "summary": "물과 산 염화물의 가수분해 우려 · 별도 산 포착제 없음"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "S1",
+    "model": "v2_graph",
+    "model_display": "ASKCOS v2 Graph",
+    "rank": 1,
+    "source": "inputs/conditions/raw/askcos_v2_graph_S1.json",
+    "agents": [
+      {
+        "value": "Cc1cccc(C)c1N",
+        "display": "Cc1cccc(C)c1N",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "O=C(Cl)CCl",
+        "display": "O=C(Cl)CCl",
+        "role": "REACTANT",
+        "amount": 1.058721661567688
+      },
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 44.40888595581055
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 44.40888595581055
+      }
+    ],
+    "temperature_raw": 272.9121019005775,
+    "temperature_unit": "K",
+    "temperature_c": -0.24,
+    "score": 0.02967544921223597,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "no_separate_acid_scavenger"
+      ],
+      "summary": "별도 산 포착제 없음"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "S1",
+    "model": "v2_graph",
+    "model_display": "ASKCOS v2 Graph",
+    "rank": 2,
+    "source": "inputs/conditions/raw/askcos_v2_graph_S1.json",
+    "agents": [
+      {
+        "value": "Cc1cccc(C)c1N",
+        "display": "Cc1cccc(C)c1N",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "O=C(Cl)CCl",
+        "display": "O=C(Cl)CCl",
+        "role": "REACTANT",
+        "amount": 1.1396377086639404
+      },
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 35.1726188659668
+      },
+      {
+        "value": "CCN(CC)CC",
+        "display": "Et₃N",
+        "role": null,
+        "amount": 2.11917781829834
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 35.1726188659668
+      },
+      {
+        "value": "CCN(CC)CC",
+        "display": "Et₃N",
+        "role": null,
+        "amount": 2.11917781829834
+      }
+    ],
+    "temperature_raw": 272.08927600085735,
+    "temperature_unit": "K",
+    "temperature_c": -1.06,
+    "score": 0.022940060774024027,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "amine_base_candidate"
+      ],
+      "summary": "아민 염기 후보 포함"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "S1",
+    "model": "v2_graph",
+    "model_display": "ASKCOS v2 Graph",
+    "rank": 3,
+    "source": "inputs/conditions/raw/askcos_v2_graph_S1.json",
+    "agents": [
+      {
+        "value": "Cc1cccc(C)c1N",
+        "display": "Cc1cccc(C)c1N",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "O=C(Cl)CCl",
+        "display": "O=C(Cl)CCl",
+        "role": "REACTANT",
+        "amount": 1.050722599029541
+      },
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 48.82735824584961
+      },
+      {
+        "value": "CCN(C(C)C)C(C)C",
+        "display": "DIPEA",
+        "role": null,
+        "amount": 3.10819673538208
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 48.82735824584961
+      },
+      {
+        "value": "CCN(C(C)C)C(C)C",
+        "display": "DIPEA",
+        "role": null,
+        "amount": 3.10819673538208
+      }
+    ],
+    "temperature_raw": 274.5670013129711,
+    "temperature_unit": "K",
+    "temperature_c": 1.42,
+    "score": 0.011744019497166518,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "amine_base_candidate"
+      ],
+      "summary": "아민 염기 후보 포함"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "S1",
+    "model": "parrot",
+    "model_display": "Parrot",
+    "rank": 1,
+    "source": "inputs/conditions/raw/parrot.csv",
+    "agents": [
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "temperature_raw": null,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": -1.2196,
+    "score_semantics": "Parrot beam 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "no_separate_acid_scavenger"
+      ],
+      "summary": "별도 산 포착제 없음"
+    },
+    "used_for_yield_comparison": true
+  },
+  {
+    "step_id": "S1",
+    "model": "parrot",
+    "model_display": "Parrot",
+    "rank": 2,
+    "source": "inputs/conditions/raw/parrot.csv",
+    "agents": [
+      {
+        "value": "CCOC(C)=O",
+        "display": "EtOAc",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "CCOC(C)=O",
+        "display": "EtOAc",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "temperature_raw": null,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": -2.9246,
+    "score_semantics": "Parrot beam 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "no_separate_acid_scavenger"
+      ],
+      "summary": "별도 산 포착제 없음"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "S1",
+    "model": "parrot",
+    "model_display": "Parrot",
+    "rank": 3,
+    "source": "inputs/conditions/raw/parrot.csv",
+    "agents": [
+      {
+        "value": "CCOC(C)=O",
+        "display": "EtOAc",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "CCOC(C)=O",
+        "display": "EtOAc",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "temperature_raw": null,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": -3.6563,
+    "score_semantics": "Parrot beam 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "no_separate_acid_scavenger"
+      ],
+      "summary": "별도 산 포착제 없음"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "S2",
+    "model": "v1",
+    "model_display": "ASKCOS v1",
+    "rank": 1,
+    "source": "inputs/conditions/raw/askcos_v1_S2.json",
+    "agents": [
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "Cc1cccc(C)c1NC(=O)CCl>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "display": "Cc1cccc(C)c1NC(=O)CCl>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "c1ccccc1",
+        "display": "benzene",
+        "role": "SOLVENT",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "c1ccccc1",
+        "display": "benzene",
+        "role": "SOLVENT",
+        "amount": null
+      }
+    ],
+    "temperature_raw": 98.35379028320312,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": 0.40974873304367065,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "unresolved",
+      "codes": [
+        "unit_unconfirmed"
+      ],
+      "summary": "원자료 온도 단위 미표기"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "S2",
+    "model": "v1",
+    "model_display": "ASKCOS v1",
+    "rank": 2,
+    "source": "inputs/conditions/raw/askcos_v1_S2.json",
+    "agents": [
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "Cc1cccc(C)c1NC(=O)CCl>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "display": "Cc1cccc(C)c1NC(=O)CCl>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "c1ccccc1",
+        "display": "benzene",
+        "role": "REAGENT",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "c1ccccc1",
+        "display": "benzene",
+        "role": "REAGENT",
+        "amount": null
+      }
+    ],
+    "temperature_raw": 57.7498779296875,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": 0.06899034976959229,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "unresolved",
+      "codes": [
+        "unit_unconfirmed"
+      ],
+      "summary": "원자료 온도 단위 미표기"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "S2",
+    "model": "v1",
+    "model_display": "ASKCOS v1",
+    "rank": 3,
+    "source": "inputs/conditions/raw/askcos_v1_S2.json",
+    "agents": [
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "Cc1cccc(C)c1NC(=O)CCl>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "display": "Cc1cccc(C)c1NC(=O)CCl>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "CCO",
+        "display": "EtOH",
+        "role": "REAGENT",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "CCO",
+        "display": "EtOH",
+        "role": "REAGENT",
+        "amount": null
+      }
+    ],
+    "temperature_raw": 59.90702819824219,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": 0.05840536206960678,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "unresolved",
+      "codes": [
+        "unit_unconfirmed"
+      ],
+      "summary": "원자료 온도 단위 미표기"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "S2",
+    "model": "v2_fp",
+    "model_display": "ASKCOS v2 FP",
+    "rank": 1,
+    "source": "inputs/conditions/raw/askcos_v2_fp_S2.json",
+    "agents": [
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": 2.09114670753479
+      },
+      {
+        "value": "Cc1cccc(C)c1NC(=O)CCl",
+        "display": "Cc1cccc(C)c1NC(=O)CCl",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "CCO",
+        "display": "EtOH",
+        "role": null,
+        "amount": 16.535673141479492
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "CCO",
+        "display": "EtOH",
+        "role": null,
+        "amount": 16.535673141479492
+      }
+    ],
+    "temperature_raw": 333.76491183042526,
+    "temperature_unit": "K",
+    "temperature_c": 60.61,
+    "score": 0.04047277302871244,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": true,
+    "screening": {
+      "status": "caution",
+      "codes": [
+        "above_diethylamine_normal_bp"
+      ],
+      "summary": "아민 끓는점 초과 · 휘발 주의"
+    },
+    "used_for_yield_comparison": true
+  },
+  {
+    "step_id": "S2",
+    "model": "v2_fp",
+    "model_display": "ASKCOS v2 FP",
+    "rank": 2,
+    "source": "inputs/conditions/raw/askcos_v2_fp_S2.json",
+    "agents": [
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": 1.8381043672561646
+      },
+      {
+        "value": "Cc1cccc(C)c1NC(=O)CCl",
+        "display": "Cc1cccc(C)c1NC(=O)CCl",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "CN(C)C=O",
+        "display": "DMF",
+        "role": null,
+        "amount": 38.343563079833984
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "CN(C)C=O",
+        "display": "DMF",
+        "role": null,
+        "amount": 38.343563079833984
+      }
+    ],
+    "temperature_raw": 335.9370263278484,
+    "temperature_unit": "K",
+    "temperature_c": 62.79,
+    "score": 0.0192865664945141,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "caution",
+      "codes": [
+        "above_diethylamine_normal_bp"
+      ],
+      "summary": "아민 끓는점 초과 · 휘발 주의"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "S2",
+    "model": "v2_fp",
+    "model_display": "ASKCOS v2 FP",
+    "rank": 3,
+    "source": "inputs/conditions/raw/askcos_v2_fp_S2.json",
+    "agents": [
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": 1.657989501953125
+      },
+      {
+        "value": "Cc1cccc(C)c1NC(=O)CCl",
+        "display": "Cc1cccc(C)c1NC(=O)CCl",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "CN(C)C=O",
+        "display": "DMF",
+        "role": null,
+        "amount": 42.912967681884766
+      },
+      {
+        "value": "O=C(O[K])O[K]",
+        "display": "K₂CO₃",
+        "role": null,
+        "amount": 1.6384546756744385
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "CN(C)C=O",
+        "display": "DMF",
+        "role": null,
+        "amount": 42.912967681884766
+      },
+      {
+        "value": "O=C(O[K])O[K]",
+        "display": "K₂CO₃",
+        "role": null,
+        "amount": 1.6384546756744385
+      }
+    ],
+    "temperature_raw": 329.1636057078838,
+    "temperature_unit": "K",
+    "temperature_c": 56.01,
+    "score": 0.008607867406563108,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "caution",
+      "codes": [
+        "above_diethylamine_normal_bp"
+      ],
+      "summary": "아민 끓는점 초과 · 휘발 주의"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "S2",
+    "model": "v2_graph",
+    "model_display": "ASKCOS v2 Graph",
+    "rank": 1,
+    "source": "inputs/conditions/raw/askcos_v2_graph_S2.json",
+    "agents": [
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": 2.4206759929656982
+      },
+      {
+        "value": "Cc1cccc(C)c1NC(=O)CCl",
+        "display": "Cc1cccc(C)c1NC(=O)CCl",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 21.744709014892578
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 21.744709014892578
+      }
+    ],
+    "temperature_raw": 276.5796596109867,
+    "temperature_unit": "K",
+    "temperature_c": 3.43,
+    "score": 0.053904243532155505,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "screened",
+      "codes": [
+        "below_diethylamine_normal_bp"
+      ],
+      "summary": "아민 끓는점 미만"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "S2",
+    "model": "v2_graph",
+    "model_display": "ASKCOS v2 Graph",
+    "rank": 2,
+    "source": "inputs/conditions/raw/askcos_v2_graph_S2.json",
+    "agents": [
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": 1.8396735191345215
+      },
+      {
+        "value": "Cc1cccc(C)c1NC(=O)CCl",
+        "display": "Cc1cccc(C)c1NC(=O)CCl",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "CCOC(C)=O",
+        "display": "EtOAc",
+        "role": null,
+        "amount": 20.852806091308594
+      },
+      {
+        "value": "CCCCCC",
+        "display": "hexane",
+        "role": null,
+        "amount": 7.323192596435547
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "CCOC(C)=O",
+        "display": "EtOAc",
+        "role": null,
+        "amount": 20.852806091308594
+      },
+      {
+        "value": "CCCCCC",
+        "display": "hexane",
+        "role": null,
+        "amount": 7.323192596435547
+      }
+    ],
+    "temperature_raw": 290.7401646316051,
+    "temperature_unit": "K",
+    "temperature_c": 17.59,
+    "score": 0.024462864268420523,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "screened",
+      "codes": [
+        "below_diethylamine_normal_bp"
+      ],
+      "summary": "아민 끓는점 미만"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "S2",
+    "model": "v2_graph",
+    "model_display": "ASKCOS v2 Graph",
+    "rank": 3,
+    "source": "inputs/conditions/raw/askcos_v2_graph_S2.json",
+    "agents": [
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": 1.3333133459091187
+      },
+      {
+        "value": "Cc1cccc(C)c1NC(=O)CCl",
+        "display": "Cc1cccc(C)c1NC(=O)CCl",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 18.900821685791016
+      },
+      {
+        "value": "CCN(CC)CC",
+        "display": "Et₃N",
+        "role": null,
+        "amount": 2.3367249965667725
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 18.900821685791016
+      },
+      {
+        "value": "CCN(CC)CC",
+        "display": "Et₃N",
+        "role": null,
+        "amount": 2.3367249965667725
+      }
+    ],
+    "temperature_raw": 276.9326970040798,
+    "temperature_unit": "K",
+    "temperature_c": 3.78,
+    "score": 0.01957845323679083,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "screened",
+      "codes": [
+        "below_diethylamine_normal_bp"
+      ],
+      "summary": "아민 끓는점 미만"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "S2",
+    "model": "parrot",
+    "model_display": "Parrot",
+    "rank": 1,
+    "source": "inputs/conditions/raw/parrot.csv",
+    "agents": [
+      {
+        "value": "CCO",
+        "display": "EtOH",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "CCO",
+        "display": "EtOH",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "temperature_raw": null,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": -1.822,
+    "score_semantics": "Parrot beam 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "unresolved",
+      "codes": [
+        "temperature_missing"
+      ],
+      "summary": "온도 없음·디에틸아민 휘발성 판정 불가"
+    },
+    "used_for_yield_comparison": true
+  },
+  {
+    "step_id": "S2",
+    "model": "parrot",
+    "model_display": "Parrot",
+    "rank": 2,
+    "source": "inputs/conditions/raw/parrot.csv",
+    "agents": [
+      {
+        "value": "CC#N",
+        "display": "MeCN",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "CC#N",
+        "display": "MeCN",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "temperature_raw": null,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": -2.0474,
+    "score_semantics": "Parrot beam 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "unresolved",
+      "codes": [
+        "temperature_missing"
+      ],
+      "summary": "온도 없음·디에틸아민 휘발성 판정 불가"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "S2",
+    "model": "parrot",
+    "model_display": "Parrot",
+    "rank": 3,
+    "source": "inputs/conditions/raw/parrot.csv",
+    "agents": [
+      {
+        "value": "CCOCC",
+        "display": "Et₂O",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "CCOCC",
+        "display": "Et₂O",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "temperature_raw": null,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": -2.3766,
+    "score_semantics": "Parrot beam 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "unresolved",
+      "codes": [
+        "temperature_missing"
+      ],
+      "summary": "온도 없음·디에틸아민 휘발성 판정 불가"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "U1",
+    "model": "v1",
+    "model_display": "ASKCOS v1",
+    "rank": 1,
+    "source": "inputs/conditions/raw/askcos_v1_U1.json",
+    "agents": [
+      {
+        "value": "Cc1cccc(C)c1[N+]#[C-]",
+        "display": "Cc1cccc(C)c1[N+]#[C-]",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "C=O",
+        "display": "C=O",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "O=C(O)c1ccccc1CO>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "display": "O=C(O)c1ccccc1CO>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "CO",
+        "display": "MeOH",
+        "role": "REAGENT",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "CO",
+        "display": "MeOH",
+        "role": "REAGENT",
+        "amount": null
+      }
+    ],
+    "temperature_raw": 29.80107879638672,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": 0.8893830180168152,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "ugi_scope"
+      ],
+      "summary": "네 성분 Ugi 총괄식의 중간체와 부산물 확인 필요"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "U1",
+    "model": "v1",
+    "model_display": "ASKCOS v1",
+    "rank": 2,
+    "source": "inputs/conditions/raw/askcos_v1_U1.json",
+    "agents": [
+      {
+        "value": "Cc1cccc(C)c1[N+]#[C-]",
+        "display": "Cc1cccc(C)c1[N+]#[C-]",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "C=O",
+        "display": "C=O",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "O=C(O)c1ccccc1CO>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "display": "O=C(O)c1ccccc1CO>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "CCO",
+        "display": "EtOH",
+        "role": "REAGENT",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "CCO",
+        "display": "EtOH",
+        "role": "REAGENT",
+        "amount": null
+      }
+    ],
+    "temperature_raw": 36.88823699951172,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": 0.012217403389513493,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "ugi_scope"
+      ],
+      "summary": "네 성분 Ugi 총괄식의 중간체와 부산물 확인 필요"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "U1",
+    "model": "v1",
+    "model_display": "ASKCOS v1",
+    "rank": 3,
+    "source": "inputs/conditions/raw/askcos_v1_U1.json",
+    "agents": [
+      {
+        "value": "Cc1cccc(C)c1[N+]#[C-]",
+        "display": "Cc1cccc(C)c1[N+]#[C-]",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "C=O",
+        "display": "C=O",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "O=C(O)c1ccccc1CO>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "display": "O=C(O)c1ccccc1CO>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "C1COCCO1",
+        "display": "1,4-dioxane",
+        "role": "REAGENT",
+        "amount": null
+      },
+      {
+        "value": "CO",
+        "display": "MeOH",
+        "role": "REAGENT",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "C1COCCO1",
+        "display": "1,4-dioxane",
+        "role": "REAGENT",
+        "amount": null
+      },
+      {
+        "value": "CO",
+        "display": "MeOH",
+        "role": "REAGENT",
+        "amount": null
+      }
+    ],
+    "temperature_raw": 42.67191696166992,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": 0.009852464310824871,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "ugi_scope"
+      ],
+      "summary": "네 성분 Ugi 총괄식의 중간체와 부산물 확인 필요"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "U1",
+    "model": "v2_fp",
+    "model_display": "ASKCOS v2 FP",
+    "rank": 1,
+    "source": "inputs/conditions/raw/askcos_v2_fp_U1.json",
+    "agents": [
+      {
+        "value": "Cc1cccc(C)c1[N+]#[C-]",
+        "display": "Cc1cccc(C)c1[N+]#[C-]",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": 1.3759504556655884
+      },
+      {
+        "value": "C=O",
+        "display": "C=O",
+        "role": "REACTANT",
+        "amount": 1.4786791801452637
+      },
+      {
+        "value": "O=C(O)c1ccccc1CO",
+        "display": "O=C(O)c1ccccc1CO",
+        "role": "REACTANT",
+        "amount": 1.0
+      }
+    ],
+    "condition_components": [],
+    "temperature_raw": 307.1992550253868,
+    "temperature_unit": "K",
+    "temperature_c": 34.05,
+    "score": 0.052319277077913284,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": true,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "missing_components"
+      ],
+      "summary": "추가 성분 미기재 · 무용매로 단정 불가"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "U1",
+    "model": "v2_fp",
+    "model_display": "ASKCOS v2 FP",
+    "rank": 2,
+    "source": "inputs/conditions/raw/askcos_v2_fp_U1.json",
+    "agents": [
+      {
+        "value": "Cc1cccc(C)c1[N+]#[C-]",
+        "display": "Cc1cccc(C)c1[N+]#[C-]",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": 1.371941328048706
+      },
+      {
+        "value": "C=O",
+        "display": "C=O",
+        "role": "REACTANT",
+        "amount": 1.4512875080108643
+      },
+      {
+        "value": "O=C(O)c1ccccc1CO",
+        "display": "O=C(O)c1ccccc1CO",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "O",
+        "display": "water",
+        "role": null,
+        "amount": 134.3460235595703
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "O",
+        "display": "water",
+        "role": null,
+        "amount": 134.3460235595703
+      }
+    ],
+    "temperature_raw": 298.69617260098454,
+    "temperature_unit": "K",
+    "temperature_c": 25.55,
+    "score": 0.030087084685311627,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "ugi_scope"
+      ],
+      "summary": "네 성분 Ugi 총괄식의 중간체와 부산물 확인 필요"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "U1",
+    "model": "v2_fp",
+    "model_display": "ASKCOS v2 FP",
+    "rank": 3,
+    "source": "inputs/conditions/raw/askcos_v2_fp_U1.json",
+    "agents": [
+      {
+        "value": "Cc1cccc(C)c1[N+]#[C-]",
+        "display": "Cc1cccc(C)c1[N+]#[C-]",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": 1.5072133541107178
+      },
+      {
+        "value": "C=O",
+        "display": "C=O",
+        "role": "REACTANT",
+        "amount": 1.622157096862793
+      },
+      {
+        "value": "O=C(O)c1ccccc1CO",
+        "display": "O=C(O)c1ccccc1CO",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "O=S(Cl)Cl",
+        "display": "SOCl₂",
+        "role": null,
+        "amount": 7.354020118713379
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "O=S(Cl)Cl",
+        "display": "SOCl₂",
+        "role": null,
+        "amount": 7.354020118713379
+      }
+    ],
+    "temperature_raw": 303.375562441349,
+    "temperature_unit": "K",
+    "temperature_c": 30.23,
+    "score": 0.023480032655999183,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "ugi_scope"
+      ],
+      "summary": "네 성분 Ugi 총괄식의 중간체와 부산물 확인 필요"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "U1",
+    "model": "v2_graph",
+    "model_display": "ASKCOS v2 Graph",
+    "rank": 1,
+    "source": "inputs/conditions/raw/askcos_v2_graph_U1.json",
+    "agents": [
+      {
+        "value": "Cc1cccc(C)c1[N+]#[C-]",
+        "display": "Cc1cccc(C)c1[N+]#[C-]",
+        "role": "REACTANT",
+        "amount": 1.379480004310608
+      },
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "C=O",
+        "display": "C=O",
+        "role": "REACTANT",
+        "amount": 3.0839738845825195
+      },
+      {
+        "value": "O=C(O)c1ccccc1CO",
+        "display": "O=C(O)c1ccccc1CO",
+        "role": "REACTANT",
+        "amount": 1.1576118469238281
+      },
+      {
+        "value": "ClC(Cl)Cl",
+        "display": "CHCl₃",
+        "role": null,
+        "amount": 65.56953430175781
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "ClC(Cl)Cl",
+        "display": "CHCl₃",
+        "role": null,
+        "amount": 65.56953430175781
+      }
+    ],
+    "temperature_raw": 287.71176676154136,
+    "temperature_unit": "K",
+    "temperature_c": 14.56,
+    "score": 0.057726271895577774,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "ugi_scope"
+      ],
+      "summary": "네 성분 Ugi 총괄식의 중간체와 부산물 확인 필요"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "U1",
+    "model": "v2_graph",
+    "model_display": "ASKCOS v2 Graph",
+    "rank": 2,
+    "source": "inputs/conditions/raw/askcos_v2_graph_U1.json",
+    "agents": [
+      {
+        "value": "Cc1cccc(C)c1[N+]#[C-]",
+        "display": "Cc1cccc(C)c1[N+]#[C-]",
+        "role": "REACTANT",
+        "amount": 1.301988959312439
+      },
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": 1.1853175163269043
+      },
+      {
+        "value": "C=O",
+        "display": "C=O",
+        "role": "REACTANT",
+        "amount": 4.578161239624023
+      },
+      {
+        "value": "O=C(O)c1ccccc1CO",
+        "display": "O=C(O)c1ccccc1CO",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 39.97355651855469
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 39.97355651855469
+      }
+    ],
+    "temperature_raw": 275.578507822752,
+    "temperature_unit": "K",
+    "temperature_c": 2.43,
+    "score": 0.04860134226000001,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "ugi_scope"
+      ],
+      "summary": "네 성분 Ugi 총괄식의 중간체와 부산물 확인 필요"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "U1",
+    "model": "v2_graph",
+    "model_display": "ASKCOS v2 Graph",
+    "rank": 3,
+    "source": "inputs/conditions/raw/askcos_v2_graph_U1.json",
+    "agents": [
+      {
+        "value": "Cc1cccc(C)c1[N+]#[C-]",
+        "display": "Cc1cccc(C)c1[N+]#[C-]",
+        "role": "REACTANT",
+        "amount": 1.4414139986038208
+      },
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": 1.4189326763153076
+      },
+      {
+        "value": "C=O",
+        "display": "C=O",
+        "role": "REACTANT",
+        "amount": 5.162449359893799
+      },
+      {
+        "value": "O=C(O)c1ccccc1CO",
+        "display": "O=C(O)c1ccccc1CO",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "C1CCOC1",
+        "display": "THF",
+        "role": null,
+        "amount": 40.23293685913086
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "C1CCOC1",
+        "display": "THF",
+        "role": null,
+        "amount": 40.23293685913086
+      }
+    ],
+    "temperature_raw": 293.98203908801077,
+    "temperature_unit": "K",
+    "temperature_c": 20.83,
+    "score": 0.03656531086051107,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "ugi_scope"
+      ],
+      "summary": "네 성분 Ugi 총괄식의 중간체와 부산물 확인 필요"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "U1",
+    "model": "parrot",
+    "model_display": "Parrot",
+    "rank": 1,
+    "source": "inputs/conditions/raw/parrot.csv",
+    "agents": [
+      {
+        "value": "ClCCCl",
+        "display": "1,2-DCE",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "ClCCCl",
+        "display": "1,2-DCE",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "temperature_raw": null,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": -1.5431,
+    "score_semantics": "Parrot beam 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "ugi_scope"
+      ],
+      "summary": "네 성분 Ugi 총괄식의 중간체와 부산물 확인 필요"
+    },
+    "used_for_yield_comparison": true
+  },
+  {
+    "step_id": "U1",
+    "model": "parrot",
+    "model_display": "Parrot",
+    "rank": 2,
+    "source": "inputs/conditions/raw/parrot.csv",
+    "agents": [
+      {
+        "value": "COCCOC",
+        "display": "1,2-DME",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "COCCOC",
+        "display": "1,2-DME",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "temperature_raw": null,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": -1.7549,
+    "score_semantics": "Parrot beam 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "ugi_scope"
+      ],
+      "summary": "네 성분 Ugi 총괄식의 중간체와 부산물 확인 필요"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "U1",
+    "model": "parrot",
+    "model_display": "Parrot",
+    "rank": 3,
+    "source": "inputs/conditions/raw/parrot.csv",
+    "agents": [
+      {
+        "value": "C1COCCO1",
+        "display": "1,4-dioxane",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "C1COCCO1",
+        "display": "1,4-dioxane",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "temperature_raw": null,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": -2.1255,
+    "score_semantics": "Parrot beam 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "ugi_scope"
+      ],
+      "summary": "네 성분 Ugi 총괄식의 중간체와 부산물 확인 필요"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A2",
+    "model": "v1",
+    "model_display": "ASKCOS v1",
+    "rank": 1,
+    "source": "inputs/conditions/raw/askcos_v1_A2.json",
+    "agents": [
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "O=C(Cl)CCl",
+        "display": "O=C(Cl)CCl",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "Cc1cccc(C)c1N>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "display": "Cc1cccc(C)c1N>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "c1ccccc1",
+        "display": "benzene",
+        "role": "SOLVENT",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "c1ccccc1",
+        "display": "benzene",
+        "role": "SOLVENT",
+        "amount": null
+      }
+    ],
+    "temperature_raw": 54.68146514892578,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": 0.09408751130104065,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "lumped_steps"
+      ],
+      "summary": "세 성분 총괄식으로 두 친핵체의 반응 순서 미확정"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A2",
+    "model": "v1",
+    "model_display": "ASKCOS v1",
+    "rank": 2,
+    "source": "inputs/conditions/raw/askcos_v1_A2.json",
+    "agents": [
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "O=C(Cl)CCl",
+        "display": "O=C(Cl)CCl",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "Cc1cccc(C)c1N>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "display": "Cc1cccc(C)c1N>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "CC(C)=O",
+        "display": "CC(C)=O",
+        "role": "REAGENT",
+        "amount": null
+      },
+      {
+        "value": "O=C([O-])[O-]",
+        "display": "O=C([O-])[O-]",
+        "role": "SOLVENT",
+        "amount": null
+      },
+      {
+        "value": "[K+]",
+        "display": "[K+]",
+        "role": "SOLVENT",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "CC(C)=O",
+        "display": "CC(C)=O",
+        "role": "REAGENT",
+        "amount": null
+      },
+      {
+        "value": "O=C([O-])[O-]",
+        "display": "O=C([O-])[O-]",
+        "role": "SOLVENT",
+        "amount": null
+      },
+      {
+        "value": "[K+]",
+        "display": "[K+]",
+        "role": "SOLVENT",
+        "amount": null
+      }
+    ],
+    "temperature_raw": 15.057961463928223,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": 0.08007196336984634,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "lumped_steps"
+      ],
+      "summary": "세 성분 총괄식으로 두 친핵체의 반응 순서 미확정"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A2",
+    "model": "v1",
+    "model_display": "ASKCOS v1",
+    "rank": 3,
+    "source": "inputs/conditions/raw/askcos_v1_A2.json",
+    "agents": [
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "O=C(Cl)CCl",
+        "display": "O=C(Cl)CCl",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "Cc1cccc(C)c1N>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "display": "Cc1cccc(C)c1N>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "CCOCC",
+        "display": "Et₂O",
+        "role": "SOLVENT",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "CCOCC",
+        "display": "Et₂O",
+        "role": "SOLVENT",
+        "amount": null
+      }
+    ],
+    "temperature_raw": 23.12477684020996,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": 0.05093599855899811,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "lumped_steps"
+      ],
+      "summary": "세 성분 총괄식으로 두 친핵체의 반응 순서 미확정"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A2",
+    "model": "v2_fp",
+    "model_display": "ASKCOS v2 FP",
+    "rank": 1,
+    "source": "inputs/conditions/raw/askcos_v2_fp_A2.json",
+    "agents": [
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": 1.9498581886291504
+      },
+      {
+        "value": "O=C(Cl)CCl",
+        "display": "O=C(Cl)CCl",
+        "role": "REACTANT",
+        "amount": 1.1601622104644775
+      },
+      {
+        "value": "Cc1cccc(C)c1N",
+        "display": "Cc1cccc(C)c1N",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "Cc1ccccc1",
+        "display": "toluene",
+        "role": null,
+        "amount": 16.206056594848633
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "Cc1ccccc1",
+        "display": "toluene",
+        "role": null,
+        "amount": 16.206056594848633
+      }
+    ],
+    "temperature_raw": 322.5759188354015,
+    "temperature_unit": "K",
+    "temperature_c": 49.43,
+    "score": 0.011251351074463178,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": true,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "lumped_steps"
+      ],
+      "summary": "세 성분 총괄식으로 두 친핵체의 반응 순서 미확정"
+    },
+    "used_for_yield_comparison": true
+  },
+  {
+    "step_id": "A2",
+    "model": "v2_fp",
+    "model_display": "ASKCOS v2 FP",
+    "rank": 2,
+    "source": "inputs/conditions/raw/askcos_v2_fp_A2.json",
+    "agents": [
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": 1.8592545986175537
+      },
+      {
+        "value": "O=C(Cl)CCl",
+        "display": "O=C(Cl)CCl",
+        "role": "REACTANT",
+        "amount": 1.1601622104644775
+      },
+      {
+        "value": "Cc1cccc(C)c1N",
+        "display": "Cc1cccc(C)c1N",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "O",
+        "display": "water",
+        "role": null,
+        "amount": 89.96886444091797
+      },
+      {
+        "value": "O=C(O[K])O[K]",
+        "display": "K₂CO₃",
+        "role": null,
+        "amount": 1.2133265733718872
+      },
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 35.24917221069336
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "O",
+        "display": "water",
+        "role": null,
+        "amount": 89.96886444091797
+      },
+      {
+        "value": "O=C(O[K])O[K]",
+        "display": "K₂CO₃",
+        "role": null,
+        "amount": 1.2133265733718872
+      },
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 35.24917221069336
+      }
+    ],
+    "temperature_raw": 292.93927304148673,
+    "temperature_unit": "K",
+    "temperature_c": 19.79,
+    "score": 0.008969273216331241,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "water_with_acid_chloride"
+      ],
+      "summary": "산 염화물과 물의 가수분해 경쟁"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A2",
+    "model": "v2_fp",
+    "model_display": "ASKCOS v2 FP",
+    "rank": 3,
+    "source": "inputs/conditions/raw/askcos_v2_fp_A2.json",
+    "agents": [
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": 1.8880788087844849
+      },
+      {
+        "value": "O=C(Cl)CCl",
+        "display": "O=C(Cl)CCl",
+        "role": "REACTANT",
+        "amount": 1.1601622104644775
+      },
+      {
+        "value": "Cc1cccc(C)c1N",
+        "display": "Cc1cccc(C)c1N",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "O",
+        "display": "water",
+        "role": null,
+        "amount": 86.36268615722656
+      },
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 28.572067260742188
+      },
+      {
+        "value": "O=C(O[Na])O[Na]",
+        "display": "Na₂CO₃",
+        "role": null,
+        "amount": 0.9755979180335999
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "O",
+        "display": "water",
+        "role": null,
+        "amount": 86.36268615722656
+      },
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 28.572067260742188
+      },
+      {
+        "value": "O=C(O[Na])O[Na]",
+        "display": "Na₂CO₃",
+        "role": null,
+        "amount": 0.9755979180335999
+      }
+    ],
+    "temperature_raw": 286.5366361141205,
+    "temperature_unit": "K",
+    "temperature_c": 13.39,
+    "score": 0.008611743319057393,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "water_with_acid_chloride"
+      ],
+      "summary": "산 염화물과 물의 가수분해 경쟁"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A2",
+    "model": "v2_graph",
+    "model_display": "ASKCOS v2 Graph",
+    "rank": 1,
+    "source": "inputs/conditions/raw/askcos_v2_graph_A2.json",
+    "agents": [
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": 2.645012140274048
+      },
+      {
+        "value": "O=C(Cl)CCl",
+        "display": "O=C(Cl)CCl",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "Cc1cccc(C)c1N",
+        "display": "Cc1cccc(C)c1N",
+        "role": "REACTANT",
+        "amount": 1.7724988460540771
+      },
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 25.521743774414062
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 25.521743774414062
+      }
+    ],
+    "temperature_raw": 274.4421911001205,
+    "temperature_unit": "K",
+    "temperature_c": 1.29,
+    "score": 0.14055206043920876,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "lumped_steps"
+      ],
+      "summary": "세 성분 총괄식으로 두 친핵체의 반응 순서 미확정"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A2",
+    "model": "v2_graph",
+    "model_display": "ASKCOS v2 Graph",
+    "rank": 2,
+    "source": "inputs/conditions/raw/askcos_v2_graph_A2.json",
+    "agents": [
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": 2.061436653137207
+      },
+      {
+        "value": "O=C(Cl)CCl",
+        "display": "O=C(Cl)CCl",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "Cc1cccc(C)c1N",
+        "display": "Cc1cccc(C)c1N",
+        "role": "REACTANT",
+        "amount": 1.5172942876815796
+      },
+      {
+        "value": "O",
+        "display": "water",
+        "role": null,
+        "amount": 90.88572692871094
+      },
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 17.678937911987305
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "O",
+        "display": "water",
+        "role": null,
+        "amount": 90.88572692871094
+      },
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 17.678937911987305
+      }
+    ],
+    "temperature_raw": 277.539783257246,
+    "temperature_unit": "K",
+    "temperature_c": 4.39,
+    "score": 0.04301012142249272,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "water_with_acid_chloride"
+      ],
+      "summary": "산 염화물과 물의 가수분해 경쟁"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A2",
+    "model": "v2_graph",
+    "model_display": "ASKCOS v2 Graph",
+    "rank": 3,
+    "source": "inputs/conditions/raw/askcos_v2_graph_A2.json",
+    "agents": [
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": 1.4664936065673828
+      },
+      {
+        "value": "O=C(Cl)CCl",
+        "display": "O=C(Cl)CCl",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "Cc1cccc(C)c1N",
+        "display": "Cc1cccc(C)c1N",
+        "role": "REACTANT",
+        "amount": 1.1013444662094116
+      },
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 20.94154930114746
+      },
+      {
+        "value": "CCN(CC)CC",
+        "display": "Et₃N",
+        "role": null,
+        "amount": 2.662652015686035
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 20.94154930114746
+      },
+      {
+        "value": "CCN(CC)CC",
+        "display": "Et₃N",
+        "role": null,
+        "amount": 2.662652015686035
+      }
+    ],
+    "temperature_raw": 273.1224850952625,
+    "temperature_unit": "K",
+    "temperature_c": -0.03,
+    "score": 0.04219107983417627,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "lumped_steps"
+      ],
+      "summary": "세 성분 총괄식으로 두 친핵체의 반응 순서 미확정"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A2",
+    "model": "parrot",
+    "model_display": "Parrot",
+    "rank": 1,
+    "source": "inputs/conditions/raw/parrot.csv",
+    "agents": [
+      {
+        "value": "Cc1ccccc1",
+        "display": "toluene",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "Cc1ccccc1",
+        "display": "toluene",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "temperature_raw": null,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": -1.7996,
+    "score_semantics": "Parrot beam 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "lumped_steps"
+      ],
+      "summary": "세 성분 총괄식으로 두 친핵체의 반응 순서 미확정"
+    },
+    "used_for_yield_comparison": true
+  },
+  {
+    "step_id": "A2",
+    "model": "parrot",
+    "model_display": "Parrot",
+    "rank": 2,
+    "source": "inputs/conditions/raw/parrot.csv",
+    "agents": [
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "temperature_raw": null,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": -1.8623,
+    "score_semantics": "Parrot beam 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "lumped_steps"
+      ],
+      "summary": "세 성분 총괄식으로 두 친핵체의 반응 순서 미확정"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A2",
+    "model": "parrot",
+    "model_display": "Parrot",
+    "rank": 3,
+    "source": "inputs/conditions/raw/parrot.csv",
+    "agents": [
+      {
+        "value": "C1CCOC1",
+        "display": "THF",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "C1CCOC1",
+        "display": "THF",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "temperature_raw": null,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": -2.3388,
+    "score_semantics": "Parrot beam 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "lumped_steps"
+      ],
+      "summary": "세 성분 총괄식으로 두 친핵체의 반응 순서 미확정"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A3",
+    "model": "v1",
+    "model_display": "ASKCOS v1",
+    "rank": 1,
+    "source": "inputs/conditions/raw/askcos_v1_A3.json",
+    "agents": [
+      {
+        "value": "Cc1cccc(C)c1N",
+        "display": "Cc1cccc(C)c1N",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "CCOC(=O)CN(CC)CC>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "display": "CCOC(=O)CN(CC)CC>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "role": "REACTANT",
+        "amount": null
+      }
+    ],
+    "condition_components": [],
+    "temperature_raw": 175.99554443359375,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": 0.1804223656654358,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "missing_components"
+      ],
+      "summary": "추가 성분 미기재 · 무용매로 단정 불가"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A3",
+    "model": "v1",
+    "model_display": "ASKCOS v1",
+    "rank": 2,
+    "source": "inputs/conditions/raw/askcos_v1_A3.json",
+    "agents": [
+      {
+        "value": "Cc1cccc(C)c1N",
+        "display": "Cc1cccc(C)c1N",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "CCOC(=O)CN(CC)CC>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "display": "CCOC(=O)CN(CC)CC>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "c1ccccc1",
+        "display": "benzene",
+        "role": "SOLVENT",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "c1ccccc1",
+        "display": "benzene",
+        "role": "SOLVENT",
+        "amount": null
+      }
+    ],
+    "temperature_raw": 154.31173706054688,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": 0.05684135854244232,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "ester_activation"
+      ],
+      "summary": "에스터 활성화 및 입체장애 검토 필요"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A3",
+    "model": "v1",
+    "model_display": "ASKCOS v1",
+    "rank": 3,
+    "source": "inputs/conditions/raw/askcos_v1_A3.json",
+    "agents": [
+      {
+        "value": "Cc1cccc(C)c1N",
+        "display": "Cc1cccc(C)c1N",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "CCOC(=O)CN(CC)CC>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "display": "CCOC(=O)CN(CC)CC>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "CCO",
+        "display": "EtOH",
+        "role": "SOLVENT",
+        "amount": null
+      },
+      {
+        "value": "CC[O-]",
+        "display": "CC[O-]",
+        "role": "SOLVENT",
+        "amount": null
+      },
+      {
+        "value": "[Na+]",
+        "display": "[Na+]",
+        "role": "SOLVENT",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "CCO",
+        "display": "EtOH",
+        "role": "SOLVENT",
+        "amount": null
+      },
+      {
+        "value": "CC[O-]",
+        "display": "CC[O-]",
+        "role": "SOLVENT",
+        "amount": null
+      },
+      {
+        "value": "[Na+]",
+        "display": "[Na+]",
+        "role": "SOLVENT",
+        "amount": null
+      }
+    ],
+    "temperature_raw": 121.3353042602539,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": 0.03493465855717659,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "ester_activation"
+      ],
+      "summary": "에스터 활성화 및 입체장애 검토 필요"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A3",
+    "model": "v2_fp",
+    "model_display": "ASKCOS v2 FP",
+    "rank": 1,
+    "source": "inputs/conditions/raw/askcos_v2_fp_A3.json",
+    "agents": [
+      {
+        "value": "Cc1cccc(C)c1N",
+        "display": "Cc1cccc(C)c1N",
+        "role": "REACTANT",
+        "amount": 1.0076756477355957
+      },
+      {
+        "value": "CCOC(=O)CN(CC)CC",
+        "display": "CCOC(=O)CN(CC)CC",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "Cc1ccccc1",
+        "display": "toluene",
+        "role": null,
+        "amount": 17.85772705078125
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "Cc1ccccc1",
+        "display": "toluene",
+        "role": null,
+        "amount": 17.85772705078125
+      }
+    ],
+    "temperature_raw": 316.2716517627239,
+    "temperature_unit": "K",
+    "temperature_c": 43.12,
+    "score": 0.1793116049588015,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": true,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "ester_activation"
+      ],
+      "summary": "에스터 활성화 및 입체장애 검토 필요"
+    },
+    "used_for_yield_comparison": true
+  },
+  {
+    "step_id": "A3",
+    "model": "v2_fp",
+    "model_display": "ASKCOS v2 FP",
+    "rank": 2,
+    "source": "inputs/conditions/raw/askcos_v2_fp_A3.json",
+    "agents": [
+      {
+        "value": "Cc1cccc(C)c1N",
+        "display": "Cc1cccc(C)c1N",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "CCOC(=O)CN(CC)CC",
+        "display": "CCOC(=O)CN(CC)CC",
+        "role": "REACTANT",
+        "amount": 1.0332059860229492
+      },
+      {
+        "value": "CCO",
+        "display": "EtOH",
+        "role": null,
+        "amount": 26.05084800720215
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "CCO",
+        "display": "EtOH",
+        "role": null,
+        "amount": 26.05084800720215
+      }
+    ],
+    "temperature_raw": 304.99949537515636,
+    "temperature_unit": "K",
+    "temperature_c": 31.85,
+    "score": 0.15824748950524992,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "ester_activation"
+      ],
+      "summary": "에스터 활성화 및 입체장애 검토 필요"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A3",
+    "model": "v2_fp",
+    "model_display": "ASKCOS v2 FP",
+    "rank": 3,
+    "source": "inputs/conditions/raw/askcos_v2_fp_A3.json",
+    "agents": [
+      {
+        "value": "Cc1cccc(C)c1N",
+        "display": "Cc1cccc(C)c1N",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "CCOC(=O)CN(CC)CC",
+        "display": "CCOC(=O)CN(CC)CC",
+        "role": "REACTANT",
+        "amount": 1.0123158693313599
+      }
+    ],
+    "condition_components": [],
+    "temperature_raw": 309.17703940272327,
+    "temperature_unit": "K",
+    "temperature_c": 36.03,
+    "score": 0.09637521207332611,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "missing_components"
+      ],
+      "summary": "추가 성분 미기재 · 무용매로 단정 불가"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A3",
+    "model": "v2_graph",
+    "model_display": "ASKCOS v2 Graph",
+    "rank": 1,
+    "source": "inputs/conditions/raw/askcos_v2_graph_A3.json",
+    "agents": [
+      {
+        "value": "Cc1cccc(C)c1N",
+        "display": "Cc1cccc(C)c1N",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "CCOC(=O)CN(CC)CC",
+        "display": "CCOC(=O)CN(CC)CC",
+        "role": "REACTANT",
+        "amount": 1.0971730947494507
+      },
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 19.95009994506836
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 19.95009994506836
+      }
+    ],
+    "temperature_raw": 284.94738172888754,
+    "temperature_unit": "K",
+    "temperature_c": 11.8,
+    "score": 0.05300019998447425,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "ester_activation"
+      ],
+      "summary": "에스터 활성화 및 입체장애 검토 필요"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A3",
+    "model": "v2_graph",
+    "model_display": "ASKCOS v2 Graph",
+    "rank": 2,
+    "source": "inputs/conditions/raw/askcos_v2_graph_A3.json",
+    "agents": [
+      {
+        "value": "Cc1cccc(C)c1N",
+        "display": "Cc1cccc(C)c1N",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "CCOC(=O)CN(CC)CC",
+        "display": "CCOC(=O)CN(CC)CC",
+        "role": "REACTANT",
+        "amount": 1.0772680044174194
+      },
+      {
+        "value": "O",
+        "display": "water",
+        "role": null,
+        "amount": 97.61924743652344
+      },
+      {
+        "value": "ClC(Cl)Cl",
+        "display": "CHCl₃",
+        "role": null,
+        "amount": 41.95180892944336
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "O",
+        "display": "water",
+        "role": null,
+        "amount": 97.61924743652344
+      },
+      {
+        "value": "ClC(Cl)Cl",
+        "display": "CHCl₃",
+        "role": null,
+        "amount": 41.95180892944336
+      }
+    ],
+    "temperature_raw": 295.06886154413223,
+    "temperature_unit": "K",
+    "temperature_c": 21.92,
+    "score": 0.03879181267280854,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "ester_activation"
+      ],
+      "summary": "에스터 활성화 및 입체장애 검토 필요"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A3",
+    "model": "v2_graph",
+    "model_display": "ASKCOS v2 Graph",
+    "rank": 3,
+    "source": "inputs/conditions/raw/askcos_v2_graph_A3.json",
+    "agents": [
+      {
+        "value": "Cc1cccc(C)c1N",
+        "display": "Cc1cccc(C)c1N",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "CCOC(=O)CN(CC)CC",
+        "display": "CCOC(=O)CN(CC)CC",
+        "role": "REACTANT",
+        "amount": 1.1496855020523071
+      },
+      {
+        "value": "O",
+        "display": "water",
+        "role": null,
+        "amount": 114.7220458984375
+      },
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 14.48628044128418
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "O",
+        "display": "water",
+        "role": null,
+        "amount": 114.7220458984375
+      },
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 14.48628044128418
+      }
+    ],
+    "temperature_raw": 289.0053905904293,
+    "temperature_unit": "K",
+    "temperature_c": 15.86,
+    "score": 0.024116415829076216,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "ester_activation"
+      ],
+      "summary": "에스터 활성화 및 입체장애 검토 필요"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A3",
+    "model": "parrot",
+    "model_display": "Parrot",
+    "rank": 1,
+    "source": "inputs/conditions/raw/parrot.csv",
+    "agents": [
+      {
+        "value": "C1CCOC1",
+        "display": "THF",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "C1CCOC1",
+        "display": "THF",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "temperature_raw": null,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": -1.3996,
+    "score_semantics": "Parrot beam 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "ester_activation"
+      ],
+      "summary": "에스터 활성화 및 입체장애 검토 필요"
+    },
+    "used_for_yield_comparison": true
+  },
+  {
+    "step_id": "A3",
+    "model": "parrot",
+    "model_display": "Parrot",
+    "rank": 2,
+    "source": "inputs/conditions/raw/parrot.csv",
+    "agents": [
+      {
+        "value": "c1ccncc1",
+        "display": "pyridine",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "c1ccncc1",
+        "display": "pyridine",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "temperature_raw": null,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": -1.9268,
+    "score_semantics": "Parrot beam 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "ester_activation"
+      ],
+      "summary": "에스터 활성화 및 입체장애 검토 필요"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A3",
+    "model": "parrot",
+    "model_display": "Parrot",
+    "rank": 3,
+    "source": "inputs/conditions/raw/parrot.csv",
+    "agents": [
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "temperature_raw": null,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": -2.0581,
+    "score_semantics": "Parrot beam 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "ester_activation"
+      ],
+      "summary": "에스터 활성화 및 입체장애 검토 필요"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A4",
+    "model": "v1",
+    "model_display": "ASKCOS v1",
+    "rank": 1,
+    "source": "inputs/conditions/raw/askcos_v1_A4.json",
+    "agents": [
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "Cc1cccc(C)c1NC(=O)CBr>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "display": "Cc1cccc(C)c1NC(=O)CBr>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "CO",
+        "display": "MeOH",
+        "role": "REAGENT",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "CO",
+        "display": "MeOH",
+        "role": "REAGENT",
+        "amount": null
+      }
+    ],
+    "temperature_raw": 42.0667610168457,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": 0.12024844437837601,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "leaving_group"
+      ],
+      "summary": "브로민 전구체의 확보 가능성 별도 검토"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A4",
+    "model": "v1",
+    "model_display": "ASKCOS v1",
+    "rank": 2,
+    "source": "inputs/conditions/raw/askcos_v1_A4.json",
+    "agents": [
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "Cc1cccc(C)c1NC(=O)CBr>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "display": "Cc1cccc(C)c1NC(=O)CBr>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "CCO",
+        "display": "EtOH",
+        "role": "REAGENT",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "CCO",
+        "display": "EtOH",
+        "role": "REAGENT",
+        "amount": null
+      }
+    ],
+    "temperature_raw": 53.91277313232422,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": 0.06050391495227814,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "leaving_group"
+      ],
+      "summary": "브로민 전구체의 확보 가능성 별도 검토"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A4",
+    "model": "v1",
+    "model_display": "ASKCOS v1",
+    "rank": 3,
+    "source": "inputs/conditions/raw/askcos_v1_A4.json",
+    "agents": [
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "Cc1cccc(C)c1NC(=O)CBr>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "display": "Cc1cccc(C)c1NC(=O)CBr>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "Cc1ccccc1",
+        "display": "toluene",
+        "role": "REAGENT",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "Cc1ccccc1",
+        "display": "toluene",
+        "role": "REAGENT",
+        "amount": null
+      }
+    ],
+    "temperature_raw": 63.340736389160156,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": 0.05523889139294624,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "leaving_group"
+      ],
+      "summary": "브로민 전구체의 확보 가능성 별도 검토"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A4",
+    "model": "v2_fp",
+    "model_display": "ASKCOS v2 FP",
+    "rank": 1,
+    "source": "inputs/conditions/raw/askcos_v2_fp_A4.json",
+    "agents": [
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": 1.7419737577438354
+      },
+      {
+        "value": "Cc1cccc(C)c1NC(=O)CBr",
+        "display": "Cc1cccc(C)c1NC(=O)CBr",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "Cc1ccccc1",
+        "display": "toluene",
+        "role": null,
+        "amount": 25.459583282470703
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "Cc1ccccc1",
+        "display": "toluene",
+        "role": null,
+        "amount": 25.459583282470703
+      }
+    ],
+    "temperature_raw": 318.9532641470432,
+    "temperature_unit": "K",
+    "temperature_c": 45.8,
+    "score": 0.04168680247165657,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": true,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "leaving_group"
+      ],
+      "summary": "브로민 전구체의 확보 가능성 별도 검토"
+    },
+    "used_for_yield_comparison": true
+  },
+  {
+    "step_id": "A4",
+    "model": "v2_fp",
+    "model_display": "ASKCOS v2 FP",
+    "rank": 2,
+    "source": "inputs/conditions/raw/askcos_v2_fp_A4.json",
+    "agents": [
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": 1.844560980796814
+      },
+      {
+        "value": "Cc1cccc(C)c1NC(=O)CBr",
+        "display": "Cc1cccc(C)c1NC(=O)CBr",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "CCOCC",
+        "display": "Et₂O",
+        "role": null,
+        "amount": 23.852283477783203
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "CCOCC",
+        "display": "Et₂O",
+        "role": null,
+        "amount": 23.852283477783203
+      }
+    ],
+    "temperature_raw": 293.2838117480278,
+    "temperature_unit": "K",
+    "temperature_c": 20.13,
+    "score": 0.03175036517745,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "leaving_group"
+      ],
+      "summary": "브로민 전구체의 확보 가능성 별도 검토"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A4",
+    "model": "v2_fp",
+    "model_display": "ASKCOS v2 FP",
+    "rank": 3,
+    "source": "inputs/conditions/raw/askcos_v2_fp_A4.json",
+    "agents": [
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": 1.7685080766677856
+      },
+      {
+        "value": "Cc1cccc(C)c1NC(=O)CBr",
+        "display": "Cc1cccc(C)c1NC(=O)CBr",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "CN(C)C=O",
+        "display": "DMF",
+        "role": null,
+        "amount": 40.99961853027344
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "CN(C)C=O",
+        "display": "DMF",
+        "role": null,
+        "amount": 40.99961853027344
+      }
+    ],
+    "temperature_raw": 293.48364484906193,
+    "temperature_unit": "K",
+    "temperature_c": 20.33,
+    "score": 0.01356525415356924,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "leaving_group"
+      ],
+      "summary": "브로민 전구체의 확보 가능성 별도 검토"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A4",
+    "model": "v2_graph",
+    "model_display": "ASKCOS v2 Graph",
+    "rank": 1,
+    "source": "inputs/conditions/raw/askcos_v2_graph_A4.json",
+    "agents": [
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": 2.806546211242676
+      },
+      {
+        "value": "Cc1cccc(C)c1NC(=O)CBr",
+        "display": "Cc1cccc(C)c1NC(=O)CBr",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 23.280628204345703
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 23.280628204345703
+      }
+    ],
+    "temperature_raw": 281.1991027772426,
+    "temperature_unit": "K",
+    "temperature_c": 8.05,
+    "score": 0.06781295935030407,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "leaving_group"
+      ],
+      "summary": "브로민 전구체의 확보 가능성 별도 검토"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A4",
+    "model": "v2_graph",
+    "model_display": "ASKCOS v2 Graph",
+    "rank": 2,
+    "source": "inputs/conditions/raw/askcos_v2_graph_A4.json",
+    "agents": [
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": 1.307273030281067
+      },
+      {
+        "value": "Cc1cccc(C)c1NC(=O)CBr",
+        "display": "Cc1cccc(C)c1NC(=O)CBr",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 20.197795867919922
+      },
+      {
+        "value": "CCN(CC)CC",
+        "display": "Et₃N",
+        "role": null,
+        "amount": 2.5724403858184814
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 20.197795867919922
+      },
+      {
+        "value": "CCN(CC)CC",
+        "display": "Et₃N",
+        "role": null,
+        "amount": 2.5724403858184814
+      }
+    ],
+    "temperature_raw": 281.16758274435995,
+    "temperature_unit": "K",
+    "temperature_c": 8.02,
+    "score": 0.02577734465976803,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "leaving_group"
+      ],
+      "summary": "브로민 전구체의 확보 가능성 별도 검토"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A4",
+    "model": "v2_graph",
+    "model_display": "ASKCOS v2 Graph",
+    "rank": 3,
+    "source": "inputs/conditions/raw/askcos_v2_graph_A4.json",
+    "agents": [
+      {
+        "value": "CCNCC",
+        "display": "CCNCC",
+        "role": "REACTANT",
+        "amount": 1.5843048095703125
+      },
+      {
+        "value": "Cc1cccc(C)c1NC(=O)CBr",
+        "display": "Cc1cccc(C)c1NC(=O)CBr",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "C1CCOC1",
+        "display": "THF",
+        "role": null,
+        "amount": 41.10363006591797
+      },
+      {
+        "value": "[NaH]",
+        "display": "[NaH]",
+        "role": null,
+        "amount": 1.3411943912506104
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "C1CCOC1",
+        "display": "THF",
+        "role": null,
+        "amount": 41.10363006591797
+      },
+      {
+        "value": "[NaH]",
+        "display": "[NaH]",
+        "role": null,
+        "amount": 1.3411943912506104
+      }
+    ],
+    "temperature_raw": 287.40480462312695,
+    "temperature_unit": "K",
+    "temperature_c": 14.25,
+    "score": 0.021785188497517073,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "leaving_group"
+      ],
+      "summary": "브로민 전구체의 확보 가능성 별도 검토"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A4",
+    "model": "parrot",
+    "model_display": "Parrot",
+    "rank": 1,
+    "source": "inputs/conditions/raw/parrot.csv",
+    "agents": [
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "temperature_raw": null,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": -1.6604,
+    "score_semantics": "Parrot beam 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "leaving_group"
+      ],
+      "summary": "브로민 전구체의 확보 가능성 별도 검토"
+    },
+    "used_for_yield_comparison": true
+  },
+  {
+    "step_id": "A4",
+    "model": "parrot",
+    "model_display": "Parrot",
+    "rank": 2,
+    "source": "inputs/conditions/raw/parrot.csv",
+    "agents": [
+      {
+        "value": "CCOCC",
+        "display": "Et₂O",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "CCOCC",
+        "display": "Et₂O",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "temperature_raw": null,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": -1.7688,
+    "score_semantics": "Parrot beam 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "leaving_group"
+      ],
+      "summary": "브로민 전구체의 확보 가능성 별도 검토"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A4",
+    "model": "parrot",
+    "model_display": "Parrot",
+    "rank": 3,
+    "source": "inputs/conditions/raw/parrot.csv",
+    "agents": [
+      {
+        "value": "CCOCC",
+        "display": "Et₂O",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "CCOCC",
+        "display": "Et₂O",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "temperature_raw": null,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": -3.0194,
+    "score_semantics": "Parrot beam 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "leaving_group"
+      ],
+      "summary": "브로민 전구체의 확보 가능성 별도 검토"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A5",
+    "model": "v1",
+    "model_display": "ASKCOS v1",
+    "rank": 1,
+    "source": "inputs/conditions/raw/askcos_v1_A5.json",
+    "agents": [
+      {
+        "value": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "display": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "Cl",
+        "display": "Cl",
+        "role": "SOLVENT",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "Cl",
+        "display": "Cl",
+        "role": "SOLVENT",
+        "amount": null
+      }
+    ],
+    "temperature_raw": 88.33502197265625,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": 0.1659633219242096,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "selective_reduction"
+      ],
+      "summary": "아마이드 두 자리 중 선택적 환원 근거 필요"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A5",
+    "model": "v1",
+    "model_display": "ASKCOS v1",
+    "rank": 2,
+    "source": "inputs/conditions/raw/askcos_v1_A5.json",
+    "agents": [
+      {
+        "value": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "display": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "CCO",
+        "display": "EtOH",
+        "role": "REAGENT",
+        "amount": null
+      },
+      {
+        "value": "Cl",
+        "display": "Cl",
+        "role": "SOLVENT",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "CCO",
+        "display": "EtOH",
+        "role": "REAGENT",
+        "amount": null
+      },
+      {
+        "value": "Cl",
+        "display": "Cl",
+        "role": "SOLVENT",
+        "amount": null
+      }
+    ],
+    "temperature_raw": 56.182212829589844,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": 0.07051503658294678,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "selective_reduction"
+      ],
+      "summary": "아마이드 두 자리 중 선택적 환원 근거 필요"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A5",
+    "model": "v1",
+    "model_display": "ASKCOS v1",
+    "rank": 3,
+    "source": "inputs/conditions/raw/askcos_v1_A5.json",
+    "agents": [
+      {
+        "value": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "display": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "role": "REACTANT",
+        "amount": null
+      },
+      {
+        "value": "CCO",
+        "display": "EtOH",
+        "role": "REAGENT",
+        "amount": null
+      },
+      {
+        "value": "[Na+]",
+        "display": "[Na+]",
+        "role": "SOLVENT",
+        "amount": null
+      },
+      {
+        "value": "[OH-]",
+        "display": "[OH-]",
+        "role": "SOLVENT",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "CCO",
+        "display": "EtOH",
+        "role": "REAGENT",
+        "amount": null
+      },
+      {
+        "value": "[Na+]",
+        "display": "[Na+]",
+        "role": "SOLVENT",
+        "amount": null
+      },
+      {
+        "value": "[OH-]",
+        "display": "[OH-]",
+        "role": "SOLVENT",
+        "amount": null
+      }
+    ],
+    "temperature_raw": 49.64318084716797,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": 0.0614822618663311,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "selective_reduction"
+      ],
+      "summary": "아마이드 두 자리 중 선택적 환원 근거 필요"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A5",
+    "model": "v2_fp",
+    "model_display": "ASKCOS v2 FP",
+    "rank": 1,
+    "source": "inputs/conditions/raw/askcos_v2_fp_A5.json",
+    "agents": [
+      {
+        "value": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O",
+        "display": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "CCO",
+        "display": "EtOH",
+        "role": null,
+        "amount": 34.00783920288086
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "CCO",
+        "display": "EtOH",
+        "role": null,
+        "amount": 34.00783920288086
+      }
+    ],
+    "temperature_raw": 314.12728010416026,
+    "temperature_unit": "K",
+    "temperature_c": 40.98,
+    "score": 0.08297198344509216,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": true,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "no_reductant"
+      ],
+      "summary": "에탄올만 제시 · 환원제 미기재"
+    },
+    "used_for_yield_comparison": true
+  },
+  {
+    "step_id": "A5",
+    "model": "v2_fp",
+    "model_display": "ASKCOS v2 FP",
+    "rank": 2,
+    "source": "inputs/conditions/raw/askcos_v2_fp_A5.json",
+    "agents": [
+      {
+        "value": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O",
+        "display": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "CO",
+        "display": "MeOH",
+        "role": null,
+        "amount": 68.82908630371094
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "CO",
+        "display": "MeOH",
+        "role": null,
+        "amount": 68.82908630371094
+      }
+    ],
+    "temperature_raw": 301.98881124258037,
+    "temperature_unit": "K",
+    "temperature_c": 28.84,
+    "score": 0.03902787255005702,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "selective_reduction"
+      ],
+      "summary": "아마이드 두 자리 중 선택적 환원 근거 필요"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A5",
+    "model": "v2_fp",
+    "model_display": "ASKCOS v2 FP",
+    "rank": 3,
+    "source": "inputs/conditions/raw/askcos_v2_fp_A5.json",
+    "agents": [
+      {
+        "value": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O",
+        "display": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "CO",
+        "display": "MeOH",
+        "role": null,
+        "amount": 71.69795989990234
+      },
+      {
+        "value": "Cl",
+        "display": "Cl",
+        "role": null,
+        "amount": 3.6214475631713867
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "CO",
+        "display": "MeOH",
+        "role": null,
+        "amount": 71.69795989990234
+      },
+      {
+        "value": "Cl",
+        "display": "Cl",
+        "role": null,
+        "amount": 3.6214475631713867
+      }
+    ],
+    "temperature_raw": 304.28749430179596,
+    "temperature_unit": "K",
+    "temperature_c": 31.14,
+    "score": 0.021737397095200357,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "selective_reduction"
+      ],
+      "summary": "아마이드 두 자리 중 선택적 환원 근거 필요"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A5",
+    "model": "v2_graph",
+    "model_display": "ASKCOS v2 Graph",
+    "rank": 1,
+    "source": "inputs/conditions/raw/askcos_v2_graph_A5.json",
+    "agents": [
+      {
+        "value": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O",
+        "display": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 41.001739501953125
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 41.001739501953125
+      }
+    ],
+    "temperature_raw": 278.008936804533,
+    "temperature_unit": "K",
+    "temperature_c": 4.86,
+    "score": 0.020318730768285942,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "selective_reduction"
+      ],
+      "summary": "아마이드 두 자리 중 선택적 환원 근거 필요"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A5",
+    "model": "v2_graph",
+    "model_display": "ASKCOS v2 Graph",
+    "rank": 2,
+    "source": "inputs/conditions/raw/askcos_v2_graph_A5.json",
+    "agents": [
+      {
+        "value": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O",
+        "display": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "O",
+        "display": "water",
+        "role": null,
+        "amount": 206.8092041015625
+      },
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 34.01862335205078
+      },
+      {
+        "value": "CCN(C(C)C)C(C)C",
+        "display": "DIPEA",
+        "role": null,
+        "amount": 1.8630200624465942
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "O",
+        "display": "water",
+        "role": null,
+        "amount": 206.8092041015625
+      },
+      {
+        "value": "ClCCl",
+        "display": "DCM",
+        "role": null,
+        "amount": 34.01862335205078
+      },
+      {
+        "value": "CCN(C(C)C)C(C)C",
+        "display": "DIPEA",
+        "role": null,
+        "amount": 1.8630200624465942
+      }
+    ],
+    "temperature_raw": 275.22130249142646,
+    "temperature_unit": "K",
+    "temperature_c": 2.07,
+    "score": 0.01574391850622193,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "selective_reduction"
+      ],
+      "summary": "아마이드 두 자리 중 선택적 환원 근거 필요"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A5",
+    "model": "v2_graph",
+    "model_display": "ASKCOS v2 Graph",
+    "rank": 3,
+    "source": "inputs/conditions/raw/askcos_v2_graph_A5.json",
+    "agents": [
+      {
+        "value": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O",
+        "display": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O",
+        "role": "REACTANT",
+        "amount": 1.0
+      },
+      {
+        "value": "CO",
+        "display": "MeOH",
+        "role": null,
+        "amount": 106.71500396728516
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "CO",
+        "display": "MeOH",
+        "role": null,
+        "amount": 106.71500396728516
+      }
+    ],
+    "temperature_raw": 303.9533428788185,
+    "temperature_unit": "K",
+    "temperature_c": 30.8,
+    "score": 0.012050938343289408,
+    "score_semantics": "ASKCOS 순위 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "selective_reduction"
+      ],
+      "summary": "아마이드 두 자리 중 선택적 환원 근거 필요"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A5",
+    "model": "parrot",
+    "model_display": "Parrot",
+    "rank": 1,
+    "source": "inputs/conditions/raw/parrot.csv",
+    "agents": [
+      {
+        "value": "C1CCOC1",
+        "display": "THF",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "C1CCOC1",
+        "display": "THF",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "temperature_raw": null,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": -1.0707,
+    "score_semantics": "Parrot beam 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "selective_reduction"
+      ],
+      "summary": "아마이드 두 자리 중 선택적 환원 근거 필요"
+    },
+    "used_for_yield_comparison": true
+  },
+  {
+    "step_id": "A5",
+    "model": "parrot",
+    "model_display": "Parrot",
+    "rank": 2,
+    "source": "inputs/conditions/raw/parrot.csv",
+    "agents": [
+      {
+        "value": "[Pd]",
+        "display": "[Pd]",
+        "role": "촉매",
+        "slot": "catalyst1",
+        "amount": null
+      },
+      {
+        "value": "CCO",
+        "display": "EtOH",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "[Pd]",
+        "display": "[Pd]",
+        "role": "촉매",
+        "slot": "catalyst1",
+        "amount": null
+      },
+      {
+        "value": "CCO",
+        "display": "EtOH",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "temperature_raw": null,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": -2.3458,
+    "score_semantics": "Parrot beam 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "selective_reduction"
+      ],
+      "summary": "아마이드 두 자리 중 선택적 환원 근거 필요"
+    },
+    "used_for_yield_comparison": false
+  },
+  {
+    "step_id": "A5",
+    "model": "parrot",
+    "model_display": "Parrot",
+    "rank": 3,
+    "source": "inputs/conditions/raw/parrot.csv",
+    "agents": [
+      {
+        "value": "[Pd]",
+        "display": "[Pd]",
+        "role": "촉매",
+        "slot": "catalyst1",
+        "amount": null
+      },
+      {
+        "value": "CO",
+        "display": "MeOH",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "condition_components": [
+      {
+        "value": "[Pd]",
+        "display": "[Pd]",
+        "role": "촉매",
+        "slot": "catalyst1",
+        "amount": null
+      },
+      {
+        "value": "CO",
+        "display": "MeOH",
+        "role": "용매",
+        "slot": "solvent1",
+        "amount": null
+      }
+    ],
+    "temperature_raw": null,
+    "temperature_unit": null,
+    "temperature_c": null,
+    "score": -2.7772,
+    "score_semantics": "Parrot beam 점수; 수율 아님",
+    "selected_condition": false,
+    "screening": {
+      "status": "review",
+      "codes": [
+        "selective_reduction"
+      ],
+      "summary": "아마이드 두 자리 중 선택적 환원 근거 필요"
+    },
+    "used_for_yield_comparison": false
+  }
+]

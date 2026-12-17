@@ -1,0 +1,54 @@
+[
+  [
+    "PubChem. Lidocaine, CID 3676. NCBI.",
+    "https://pubchem.ncbi.nlm.nih.gov/compound/3676"
+  ],
+  [
+    "Fitzpatrick DE, Maujean T, Evans AC, Ley SV. Across-the-World Automated Optimization and Continuous-Flow Synthesis of Pharmaceutical Agents Operating Through a Cloud-Based Server. Angew Chem Int Ed. 2018. doi:10.1002/anie.201809080.",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6391944/"
+  ],
+  [
+    "Cerra B et al. Isocyanide chemistry enabled by continuous flow technology. React Chem Eng. 2023;8:656–660. Scheme 5. doi:10.1039/D2RE00454B.",
+    "https://pubs.rsc.org/en/content/articlehtml/2023/re/d2re00454b"
+  ],
+  [
+    "MolecularAI. AiZynthFinder (software).",
+    "https://github.com/MolecularAI/aizynthfinder"
+  ],
+  [
+    "Schwaller Group. SynthEx (submission branch).",
+    "https://github.com/schwallergroup/synthex/tree/submission"
+  ],
+  [
+    "MLPDS. ASKCOS v2 context_recommender (software).",
+    "https://gitlab.com/mlpds_mit/askcosv2/context_recommender"
+  ],
+  [
+    "Wang et al. Parrot (software).",
+    "https://github.com/wangxr0526/Parrot"
+  ],
+  [
+    "IBM RXN. rxn_yields (software).",
+    "https://github.com/rxn4chemistry/rxn_yields"
+  ],
+  [
+    "Reymond Group. DRFP (software).",
+    "https://github.com/reymond-group/drfp"
+  ],
+  [
+    "Probst D et al. Reaction classification and yield prediction using the differential reaction fingerprint DRFP. Digital Discovery. 2022. doi:10.1039/D1DD00006C.",
+    "https://doi.org/10.1039/D1DD00006C"
+  ],
+  [
+    "MOPAC Manual. pKa keyword and limitations of the PM6 estimate for hydroxyl hydrogens.",
+    "https://openmopac.net/Manual/pka.html"
+  ],
+  [
+    "McMurry J. Organic Chemistry. OpenStax. Section 24.3, Table 24.1. Basicity of Amines.",
+    "https://openstax.org/books/organic-chemistry/pages/24-3-basicity-of-amines"
+  ],
+  [
+    "FDA. Lidocaine and prilocaine prescribing information, Description, p. 6.",
+    "https://www.accessdata.fda.gov/drugsatfda_docs/label/2012/021451s008lbl.pdf"
+  ]
+]

@@ -1,0 +1,1277 @@
+{
+  "tables": {
+    "conditions": [
+      [
+        "반응",
+        "FP 용매",
+        "FP (°C)",
+        "Graph 용매",
+        "Graph (°C)",
+        "Parrot 용매"
+      ],
+      [
+        "아마이드 형성",
+        "DCM",
+        "3.28",
+        "DCM",
+        "-0.24",
+        "DCM"
+      ],
+      [
+        "디에틸아민 친핵성 치환",
+        "EtOH",
+        "60.61",
+        "DCM",
+        "3.43",
+        "EtOH"
+      ],
+      [
+        "Ugi 다성분 반응",
+        "미기재",
+        "34.05",
+        "Chloroform",
+        "14.56",
+        "1,2-DCE"
+      ],
+      [
+        "세 성분 결합",
+        "Toluene",
+        "49.43",
+        "DCM",
+        "1.29",
+        "Toluene"
+      ],
+      [
+        "에스터 아마이드화",
+        "Toluene",
+        "43.12",
+        "DCM",
+        "11.80",
+        "THF"
+      ],
+      [
+        "브로민화물 치환",
+        "Toluene",
+        "45.80",
+        "DCM",
+        "8.05",
+        "DCM"
+      ],
+      [
+        "아마이드 환원",
+        "EtOH",
+        "40.98",
+        "DCM",
+        "4.86",
+        "THF"
+      ]
+    ],
+    "yields": [
+      [
+        "반응",
+        "입력",
+        "DRFP (%)",
+        "Yield-BERT (raw)"
+      ],
+      [
+        "아마이드 형성",
+        "반응만",
+        "63.33",
+        "0.424"
+      ],
+      [
+        "디에틸아민 친핵성 치환",
+        "반응만",
+        "67.19",
+        "0.380"
+      ],
+      [
+        "Ugi 다성분 반응",
+        "반응만",
+        "66.09",
+        "-0.361"
+      ],
+      [
+        "세 성분 결합",
+        "반응만",
+        "61.05",
+        "-0.113"
+      ],
+      [
+        "에스터 아마이드화",
+        "반응만",
+        "61.49",
+        "-0.179"
+      ],
+      [
+        "브로민화물 치환",
+        "반응만",
+        "57.31",
+        "0.396"
+      ],
+      [
+        "아마이드 환원",
+        "반응만",
+        "68.16",
+        "0.514"
+      ],
+      [
+        "아마이드 형성",
+        "Parrot",
+        "63.30",
+        "0.280"
+      ],
+      [
+        "디에틸아민 친핵성 치환",
+        "Parrot",
+        "66.97",
+        "0.224"
+      ],
+      [
+        "Ugi 다성분 반응",
+        "Parrot",
+        "66.42",
+        "-0.341"
+      ],
+      [
+        "세 성분 결합",
+        "Parrot",
+        "61.77",
+        "-0.293"
+      ],
+      [
+        "에스터 아마이드화",
+        "Parrot",
+        "60.95",
+        "-0.234"
+      ],
+      [
+        "브로민화물 치환",
+        "Parrot",
+        "58.06",
+        "0.300"
+      ],
+      [
+        "아마이드 환원",
+        "Parrot",
+        "69.10",
+        "0.574"
+      ],
+      [
+        "아마이드 형성",
+        "ASKCOS FP",
+        "63.30",
+        "0.280"
+      ],
+      [
+        "디에틸아민 친핵성 치환",
+        "ASKCOS FP",
+        "66.97",
+        "0.224"
+      ],
+      [
+        "세 성분 결합",
+        "ASKCOS FP",
+        "61.77",
+        "-0.293"
+      ],
+      [
+        "에스터 아마이드화",
+        "ASKCOS FP",
+        "63.49",
+        "-0.239"
+      ],
+      [
+        "브로민화물 치환",
+        "ASKCOS FP",
+        "59.35",
+        "0.340"
+      ],
+      [
+        "아마이드 환원",
+        "ASKCOS FP",
+        "67.75",
+        "0.462"
+      ]
+    ],
+    "harness": [
+      [
+        "하네스",
+        "일치 수",
+        "총 토큰",
+        "시간 (초)"
+      ],
+      [
+        "OpenCode",
+        "16/16",
+        "44515",
+        "7.0"
+      ],
+      [
+        "Pi",
+        "13/16",
+        "44611",
+        "5.58"
+      ],
+      [
+        "Feynman",
+        "16/16",
+        "47832",
+        "13.2"
+      ]
+    ]
+  },
+  "paired": {
+    "n": 3199,
+    "groups": 3194,
+    "seed": 3676,
+    "replicates": 5000,
+    "mae_drfp_minus_morgan_pp": 0.2659125795846451,
+    "percentile95_pp": [
+      0.03130721323300904,
+      0.48922509555145727
+    ],
+    "scope": "동일 제품군 단위 복원추출, 고정된 두 모델과 검증셋의 오차 차이. 재학습과 실험 변동은 제외."
+  },
+  "reference_urls": [
+    "https://pubchem.ncbi.nlm.nih.gov/compound/3676",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6391944/",
+    "https://pubs.rsc.org/en/content/articlehtml/2023/re/d2re00454b",
+    "https://github.com/MolecularAI/aizynthfinder",
+    "https://github.com/schwallergroup/synthex/tree/submission",
+    "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
+    "https://github.com/wangxr0526/Parrot",
+    "https://github.com/rxn4chemistry/rxn_yields",
+    "https://github.com/reymond-group/drfp",
+    "https://doi.org/10.1039/D1DD00006C"
+  ],
+  "refs": [
+    [
+      "PubChem. Lidocaine, CID 3676. NCBI.",
+      "https://pubchem.ncbi.nlm.nih.gov/compound/3676"
+    ],
+    [
+      "Fitzpatrick DE, Maujean T, Evans AC, Ley SV. Across-the-World Automated Optimization and Continuous-Flow Synthesis of Pharmaceutical Agents Operating Through a Cloud-Based Server. Angew Chem Int Ed. 2018. doi:10.1002/anie.201809080.",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6391944/"
+    ],
+    [
+      "Cerra B et al. Isocyanide chemistry enabled by continuous flow technology. React Chem Eng. 2023;8:656–660. Scheme 5. doi:10.1039/D2RE00454B.",
+      "https://pubs.rsc.org/en/content/articlehtml/2023/re/d2re00454b"
+    ],
+    [
+      "MolecularAI. AiZynthFinder (software).",
+      "https://github.com/MolecularAI/aizynthfinder"
+    ],
+    [
+      "Schwaller Group. SynthEx (submission branch).",
+      "https://github.com/schwallergroup/synthex/tree/submission"
+    ],
+    [
+      "MLPDS. ASKCOS v2 context_recommender (software).",
+      "https://gitlab.com/mlpds_mit/askcosv2/context_recommender"
+    ],
+    [
+      "Wang et al. Parrot (software).",
+      "https://github.com/wangxr0526/Parrot"
+    ],
+    [
+      "IBM RXN. rxn_yields (software).",
+      "https://github.com/rxn4chemistry/rxn_yields"
+    ],
+    [
+      "Reymond Group. DRFP (software).",
+      "https://github.com/reymond-group/drfp"
+    ],
+    [
+      "Probst D et al. Reaction classification and yield prediction using the differential reaction fingerprint DRFP. Digital Discovery. 2022. doi:10.1039/D1DD00006C.",
+      "https://doi.org/10.1039/D1DD00006C"
+    ]
+  ],
+  "contract": {
+    "target": "리도카인 유리염기",
+    "required": [
+      "문헌",
+      "SynthEx",
+      "아마이드",
+      "치환",
+      "전구체",
+      "수율",
+      "오차",
+      "휘발"
+    ],
+    "priority": "아마이드 형성 후 치환",
+    "evidence": [
+      "문헌 및 SynthEx 두 번째 전략의 두 단계 일치",
+      "AiZynthFinder 첫 경로는 최종 치환만",
+      "수율 순위보다 전구체 부담과 휘발성 검토 우선"
+    ],
+    "figures": [
+      "target",
+      "route",
+      "alternatives",
+      "mechanism",
+      "domain",
+      "literature_yield",
+      "access",
+      "ensemble",
+      "stock"
+    ],
+    "optional": [
+      "sx",
+      "conditions",
+      "yields",
+      "properties",
+      "extended",
+      "paired"
+    ]
+  },
+  "studies": {
+    "chemistry": {
+      "schema_version": "1.0",
+      "target": "lidocaine free base",
+      "source": "../inputs/steps.json",
+      "course_alignment": [
+        "새 결합과 작용기 변화",
+        "전자쌍의 출발점과 도착점",
+        "형식전하 변화",
+        "시약·촉매·용매의 역할"
+      ],
+      "critical_findings": [
+        "A5는 N-deacetylation이 아니라 선택적 amide reduction 후보이다.",
+        "A2의 3성분 총괄식과 U1의 4성분 Ugi 반응은 서로 다른 경로이다.",
+        "U1의 main-product-only Reaction SMILES는 phthalide와 H2O를 생략하며 이를 포함하면 원자수가 일치한다."
+      ],
+      "reactions": [
+        {
+          "step_id": "S1",
+          "reaction": "Cc1cccc(C)c1N.O=C(Cl)CCl>>Cc1cccc(C)c1NC(=O)CCl",
+          "name_ko": "친핵성 아실 치환에 의한 아마이드 형성",
+          "bond_change": "2,6-dimethylaniline의 N과 chloroacetyl chloride의 carbonyl C 사이 C–N 결합 형성",
+          "mechanism": "아닐린 N의 비공유 전자쌍이 carbonyl C를 공격하고 C=O π 전자가 O로 이동한다. 사면체 중간체가 붕괴하면서 O의 전자가 C=O를 재형성하고 Cl−가 이탈한다. 염기가 N–H의 양성자를 제거한다.",
+          "formal_charge": "공격 직후 N은 양전하, O는 음전하를 띨 수 있으며 탈양성자화와 C=O 재형성 뒤 중성 amide가 된다.",
+          "roles": {
+            "2,6-dimethylaniline": "친핵체",
+            "chloroacetyl chloride": "acyl electrophile",
+            "base": "생성 HCl 포착 및 N 탈양성자화",
+            "DCM": "비친핵성 반응 매질"
+          },
+          "encoding_scope": "주생성물 중심. HCl 또는 염의 생성은 Reaction SMILES에 생략됨",
+          "reactant_atom_counts": {
+            "C": 10,
+            "Cl": 2,
+            "H": 13,
+            "N": 1,
+            "O": 1
+          },
+          "encoded_product_atom_counts": {
+            "C": 10,
+            "Cl": 1,
+            "H": 12,
+            "N": 1,
+            "O": 1
+          },
+          "encoded_atom_balance": "Cl-1, H-1",
+          "reactant_formal_charge": 0,
+          "encoded_product_formal_charge": 0,
+          "main_product_only": true
+        },
+        {
+          "step_id": "S2",
+          "reaction": "CCNCC.Cc1cccc(C)c1NC(=O)CCl>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+          "name_ko": "디에틸아민의 SN2 치환",
+          "bond_change": "diethylamine N과 chloroacetamide의 CH2 사이 C–N 결합 형성 및 C–Cl 결합 절단",
+          "mechanism": "디에틸아민 N의 비공유 전자쌍이 C–Cl 결합의 반대쪽에서 CH2 탄소를 공격한다. 동시에 C–Cl 결합 전자쌍이 Cl로 이동한다. 이어서 염기가 ammonium 중간체의 N–H를 제거한다.",
+          "formal_charge": "결합 형성 직후 치환 생성물 N은 양전하를 띠고 Cl−가 생성될 수 있으며 탈양성자화 뒤 중성 tertiary amine이 된다.",
+          "roles": {
+            "diethylamine": "친핵체이며 과량 사용 시 염기",
+            "chloroacetamide": "primary alkyl chloride electrophile",
+            "EtOH": "극성 양성자성 반응 매질"
+          },
+          "encoding_scope": "주생성물 중심. ammonium chloride 또는 proton-transfer 산물은 생략됨",
+          "reactant_atom_counts": {
+            "C": 14,
+            "Cl": 1,
+            "H": 23,
+            "N": 2,
+            "O": 1
+          },
+          "encoded_product_atom_counts": {
+            "C": 14,
+            "H": 22,
+            "N": 2,
+            "O": 1
+          },
+          "encoded_atom_balance": "Cl-1, H-1",
+          "reactant_formal_charge": 0,
+          "encoded_product_formal_charge": 0,
+          "main_product_only": true
+        },
+        {
+          "step_id": "U1",
+          "reaction": "Cc1cccc(C)c1[N+]#[C-].CCNCC.C=O.O=C(O)c1ccccc1CO>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+          "name_ko": "4성분 Ugi 반응과 희생성 산의 고리화",
+          "bond_change": "isocyanide, diethylamine, formaldehyde가 리도카인 골격을 형성하고 2-(hydroxymethyl)benzoic acid는 phthalide로 전환",
+          "mechanism": "amine과 formaldehyde가 iminium을 만들고 isocyanide가 첨가된다. 2-(hydroxymethyl)benzoic acid가 nitrilium을 포착한 뒤 Mumm rearrangement와 분자내 고리화를 거쳐 lidocaine과 phthalide를 준다.",
+          "formal_charge": "Reaction SMILES의 [N+]#[C-]는 isocyanide의 전하분리 공명 표현이다. 이 형식전하는 별도 염을 뜻하지 않는다.",
+          "roles": {
+            "2,6-dimethylphenyl isocyanide": "isocyanide component",
+            "diethylamine": "amine component",
+            "formaldehyde": "carbonyl component",
+            "2-(hydroxymethyl)benzoic acid": "재생 가능한 희생성 acid component"
+          },
+          "encoding_scope": "현재 생성물 쪽에는 lidocaine만 기록되어 phthalide와 H2O가 생략됨. 수율·조건 모델 입력은 main-product-only 반응 표현으로 표시해야 함",
+          "reactant_atom_counts": {
+            "C": 22,
+            "H": 30,
+            "N": 2,
+            "O": 4
+          },
+          "encoded_product_atom_counts": {
+            "C": 14,
+            "H": 22,
+            "N": 2,
+            "O": 1
+          },
+          "encoded_atom_balance": "C-8, H-8, O-3",
+          "reactant_formal_charge": 0,
+          "encoded_product_formal_charge": 0,
+          "main_product_only": true,
+          "reconstructed_coproducts": [
+            "phthalide",
+            "H2O"
+          ],
+          "reconstructed_atom_balance": "원자수 일치",
+          "reconstructed_product_formal_charge": 0
+        },
+        {
+          "step_id": "A2",
+          "reaction": "CCNCC.O=C(Cl)CCl.Cc1cccc(C)c1N>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+          "name_ko": "한 반응식으로 표현된 아실화–치환 결합",
+          "bond_change": "S1과 S2의 순변화를 세 반응물에서 표적으로 직접 연결",
+          "mechanism": "단일 elementary step으로 해석하지 않는다. amide 형성과 SN2 치환의 순차 과정 또는 telescoped operation의 총괄 표현이다.",
+          "formal_charge": "중간체와 산·염 부산물이 생략되어 총괄식만으로 단계별 형식전하를 배정할 수 없다.",
+          "roles": {
+            "chloroacetyl chloride": "두 결합 형성을 잇는 bifunctional electrophile",
+            "aniline": "acyl nucleophile",
+            "diethylamine": "alkyl nucleophile"
+          },
+          "encoding_scope": "3성분 총괄식이며 U1의 4성분 Ugi 반응과 별개",
+          "reactant_atom_counts": {
+            "C": 14,
+            "Cl": 2,
+            "H": 24,
+            "N": 2,
+            "O": 1
+          },
+          "encoded_product_atom_counts": {
+            "C": 14,
+            "H": 22,
+            "N": 2,
+            "O": 1
+          },
+          "encoded_atom_balance": "Cl-2, H-2",
+          "reactant_formal_charge": 0,
+          "encoded_product_formal_charge": 0,
+          "main_product_only": true
+        },
+        {
+          "step_id": "A3",
+          "reaction": "Cc1cccc(C)c1N.CCOC(=O)CN(CC)CC>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+          "name_ko": "에스터 aminolysis에 의한 아마이드 형성",
+          "bond_change": "2,6-dimethylaniline N과 ester carbonyl C 사이 C–N 결합 형성 및 ethoxy group 치환",
+          "mechanism": "aniline의 acyl substitution 후보로 분류한다. 반응성 낮은 ester와 입체장애 aniline 조합이므로 활성화 조건과 실제 수율 검증이 필요하다.",
+          "formal_charge": "사면체 중간체의 N+/O− 전하분리를 거쳐 ethanol 또는 ethoxide 유도체가 이탈하는 것으로 표현할 수 있다.",
+          "roles": {
+            "2,6-dimethylaniline": "친핵체",
+            "ethyl ester": "acyl donor"
+          },
+          "encoding_scope": "주생성물만 기록되어 ethanol 관련 부산물이 생략됨",
+          "reactant_atom_counts": {
+            "C": 16,
+            "H": 28,
+            "N": 2,
+            "O": 2
+          },
+          "encoded_product_atom_counts": {
+            "C": 14,
+            "H": 22,
+            "N": 2,
+            "O": 1
+          },
+          "encoded_atom_balance": "C-2, H-6, O-1",
+          "reactant_formal_charge": 0,
+          "encoded_product_formal_charge": 0,
+          "main_product_only": true
+        },
+        {
+          "step_id": "A4",
+          "reaction": "CCNCC.Cc1cccc(C)c1NC(=O)CBr>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+          "name_ko": "디에틸아민의 SN2 bromide 치환",
+          "bond_change": "S2의 leaving group을 Cl에서 Br로 바꾼 C–N 결합 형성",
+          "mechanism": "diethylamine이 primary C–Br 탄소를 backside attack하고 Br−가 이탈한다.",
+          "formal_charge": "ammonium–bromide ion pair 형성 뒤 탈양성자화가 필요하다.",
+          "roles": {
+            "diethylamine": "친핵체",
+            "bromoacetamide": "alkyl bromide electrophile"
+          },
+          "encoding_scope": "주생성물 중심. bromide와 proton-transfer 산물이 생략됨",
+          "reactant_atom_counts": {
+            "Br": 1,
+            "C": 14,
+            "H": 23,
+            "N": 2,
+            "O": 1
+          },
+          "encoded_product_atom_counts": {
+            "C": 14,
+            "H": 22,
+            "N": 2,
+            "O": 1
+          },
+          "encoded_atom_balance": "Br-1, H-1",
+          "reactant_formal_charge": 0,
+          "encoded_product_formal_charge": 0,
+          "main_product_only": true
+        },
+        {
+          "step_id": "A5",
+          "reaction": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+          "name_ko": "선택적 amide reduction으로 N-ethyl기 형성",
+          "bond_change": "tertiary acetamide의 N–C(=O) 결합을 N–CH2 결합으로 환원하고 aryl amide는 보존",
+          "mechanism": "carbonyl deoxygenation을 동반하는 amide-to-amine reduction 후보이다. 두 amide carbonyl 중 aliphatic tertiary amide만 환원되어야 하므로 chemoselectivity 검증이 핵심이다.",
+          "formal_charge": "환원제와 work-up에 따라 iminium 또는 metal-bound 중간체가 가능하며 현재 총괄 Reaction SMILES만으로 단일 전자이동 경로를 확정하지 않는다.",
+          "roles": {
+            "reductant/catalyst": "tertiary amide carbonyl의 선택적 환원",
+            "substrate": "두 amide carbonyl을 가진 전구체"
+          },
+          "encoding_scope": "이 반응은 N-deacetylation이 아님. 산소를 포함한 환원 부산물과 환원제는 생략됨",
+          "reactant_atom_counts": {
+            "C": 14,
+            "H": 20,
+            "N": 2,
+            "O": 2
+          },
+          "encoded_product_atom_counts": {
+            "C": 14,
+            "H": 22,
+            "N": 2,
+            "O": 1
+          },
+          "encoded_atom_balance": "H+2, O-1",
+          "reactant_formal_charge": 0,
+          "encoded_product_formal_charge": 0,
+          "main_product_only": true
+        }
+      ],
+      "visualization": {
+        "file": "mechanism.png",
+        "dpi": 300,
+        "figure_size_inches": [
+          11.2,
+          7.2
+        ],
+        "font": "Malgun Gothic"
+      }
+    },
+    "quant": {
+      "schema_version": "1.0",
+      "generated_by": "quant/reproduce_quant.py",
+      "seed": 20261216,
+      "inputs": {
+        "evaluation_csv_sha256": "2ad1539233453d676017119b435f38ae386f80749da706523f88ee90d4cc250f",
+        "metrics_json_sha256": "a57633bb35e65753e55344e8fa595b7036a67652a82dc504b6dc6cec1b31a454",
+        "yield_summary_csv_sha256": "c26bfde328e6472e8fe096e8676e0fc6385483a38df3108212c37962dd5c047f"
+      },
+      "evaluation": {
+        "n": 3199,
+        "mae_pp": 20.512206310662066,
+        "mae_95pct_bootstrap_ci_pp": [
+          20.023964326048254,
+          20.99665717418386
+        ],
+        "rmse_pp": 24.893044323903485,
+        "r2": 0.0776421487040484,
+        "median_baseline_prediction_pct": 67.2,
+        "median_baseline_mae_pp": 21.596870029001945,
+        "absolute_mae_improvement_pp": 1.084663718339879,
+        "relative_mae_improvement_pct": 5.022319053100328,
+        "matches_frozen_metrics": true,
+        "similarity_bins": [
+          {
+            "range": "[0.0, 0.3)",
+            "n": 973,
+            "mae_pp": 21.284345755083546,
+            "baseline_mae_pp": 21.775775995159346
+          },
+          {
+            "range": "[0.3, 0.5)",
+            "n": 1250,
+            "mae_pp": 20.153272710474422,
+            "baseline_mae_pp": 21.128419076923077
+          },
+          {
+            "range": "[0.5, 0.7)",
+            "n": 648,
+            "mae_pp": 19.807226165026837,
+            "baseline_mae_pp": 21.193801440329217
+          },
+          {
+            "range": "[0.7, 1.0]",
+            "n": 328,
+            "mae_pp": 20.982335747198913,
+            "baseline_mae_pp": 23.647713414634147
+          }
+        ]
+      },
+      "target_applicability": [
+        {
+          "step_id": "S1",
+          "display_name_ko": "아마이드 형성",
+          "predicted_yield_pct": 63.33253353190656,
+          "max_train_tanimoto": 0.48717948717948717,
+          "local_bin_n": 1250,
+          "local_bin_mae_pp": 20.153272710474422
+        },
+        {
+          "step_id": "S2",
+          "display_name_ko": "디에틸아민 치환",
+          "predicted_yield_pct": 67.19478095938592,
+          "max_train_tanimoto": 0.2978723404255319,
+          "local_bin_n": 973,
+          "local_bin_mae_pp": 21.284345755083546
+        },
+        {
+          "step_id": "U1",
+          "display_name_ko": "Ugi 반응",
+          "predicted_yield_pct": 66.08851952047739,
+          "max_train_tanimoto": 0.1566265060240964,
+          "local_bin_n": 973,
+          "local_bin_mae_pp": 21.284345755083546
+        },
+        {
+          "step_id": "A2",
+          "display_name_ko": "3성분 총괄",
+          "predicted_yield_pct": 61.051332562834794,
+          "max_train_tanimoto": 0.2857142857142857,
+          "local_bin_n": 973,
+          "local_bin_mae_pp": 21.284345755083546
+        },
+        {
+          "step_id": "A3",
+          "display_name_ko": "에스터 아마이드화",
+          "predicted_yield_pct": 61.491719554909174,
+          "max_train_tanimoto": 0.3673469387755102,
+          "local_bin_n": 1250,
+          "local_bin_mae_pp": 20.153272710474422
+        },
+        {
+          "step_id": "A4",
+          "display_name_ko": "브로민화물 치환",
+          "predicted_yield_pct": 57.30935965643384,
+          "max_train_tanimoto": 0.3673469387755102,
+          "local_bin_n": 1250,
+          "local_bin_mae_pp": 20.153272710474422
+        },
+        {
+          "step_id": "A5",
+          "display_name_ko": "아마이드 환원",
+          "predicted_yield_pct": 68.15854555806149,
+          "max_train_tanimoto": 0.23529411764705882,
+          "local_bin_n": 973,
+          "local_bin_mae_pp": 21.284345755083546
+        }
+      ],
+      "literature_comparison": {
+        "ugi": {
+          "literature_isolated_yield_pct": 69.0,
+          "drfp_reactants_only_prediction_pct": 66.08851952047739,
+          "absolute_difference_pp": 2.9114804795226092,
+          "citation": "Cerra et al., React. Chem. Eng. 2023, 8, 656–660, DOI 10.1039/D2RE00454B, Scheme 5",
+          "conditions": "CHCl3, 80 °C, residence time 66 min; automated flash chromatography; throughput 0.1 mmol h−1",
+          "direct_model_validation": false,
+          "reason": "모델 입력은 조건과 phthalide 부산물을 생략한 주생성물 중심 표현이며 문헌 실험 조건과 동일하지 않다."
+        },
+        "traditional_flow": {
+          "reported_overall_yields_pct": [
+            85.0,
+            90.0
+          ],
+          "citation": "Fitzpatrick et al., Angew. Chem. Int. Ed. 2018, DOI 10.1002/anie.201809080",
+          "source_level": "secondary citation in Fitzpatrick et al.; original Raston and Jamison reports were not independently verified in this packet",
+          "drfp_step_predictions_pct": [
+            63.33253353190656,
+            67.19478095938592
+          ],
+          "product_of_step_point_estimates_pct": 42.55615718279426,
+          "direct_model_validation": false,
+          "reason": "문헌값은 최적화된 flow 공정의 단계 또는 전체 수율이며 DRFP 값은 서로 다른 개별 반응의 점 추정치다."
+        }
+      },
+      "report_rules": [
+        "DRFP의 기준 모델 대비 MAE 개선은 1.08%p이며 R²는 0.078이다.",
+        "표적 반응의 최대 학습 Tanimoto는 각 경로와 함께 제시한다.",
+        "U1의 69% 문헌 수율과 66.09% 예측의 근접성은 비동일 조건의 사례 비교로만 해석한다.",
+        "전통 flow 전체 수율 85%와 90%는 Fitzpatrick et al.이 재인용한 값으로 표시하며 직접 검증값처럼 쓰지 않는다.",
+        "Yield-BERT raw output은 역변환 계수가 확보될 때까지 수율 백분율 또는 모델 성능 비교에 사용하지 않는다."
+      ]
+    },
+    "stock": {
+      "routes": [
+        {
+          "id": "S2",
+          "template": 39982,
+          "score": 0.9976287063411217,
+          "precursors": 2,
+          "product_candidates": 1
+        },
+        {
+          "id": "A2",
+          "template": 12815,
+          "score": 0.9976287063411217,
+          "precursors": 3,
+          "product_candidates": 1
+        },
+        {
+          "id": "A3",
+          "template": 16574,
+          "score": 0.9976287063411217,
+          "precursors": 2,
+          "product_candidates": 1
+        },
+        {
+          "id": "A4",
+          "template": 11595,
+          "score": 0.9976287063411217,
+          "precursors": 2,
+          "product_candidates": 1
+        },
+        {
+          "id": "A5",
+          "template": 40219,
+          "score": 0.9976287063411217,
+          "precursors": 1,
+          "product_candidates": 2
+        }
+      ],
+      "stock_scenarios": {
+        "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O": [
+          "S2",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "CCNCC": [
+          "A3",
+          "A5"
+        ],
+        "CCOC(=O)CN(CC)CC": [
+          "S2",
+          "A2",
+          "A4",
+          "A5"
+        ],
+        "Cc1cccc(C)c1N": [
+          "S2",
+          "A4",
+          "A5"
+        ],
+        "Cc1cccc(C)c1NC(=O)CBr": [
+          "S2",
+          "A2",
+          "A3",
+          "A5"
+        ],
+        "Cc1cccc(C)c1NC(=O)CCl": [
+          "A2",
+          "A3",
+          "A4",
+          "A5"
+        ],
+        "O=C(Cl)CCl": [
+          "S2",
+          "A3",
+          "A4",
+          "A5"
+        ]
+      },
+      "unique_templates": 5,
+      "remaining_counts": [
+        0,
+        0,
+        1,
+        1,
+        5,
+        0
+      ],
+      "method": "추출 경로 5개 고정, 전구체 한 종씩 제외. 새 탐색 없이 stock 충족 재평가. Morgan radius 2, 2048 bit 전구체 합집합 Tanimoto. 경로 전체 거리와 구별.",
+      "role_review": {
+        "S1": "FP 선택 조합 산 포집 염기 미기재",
+        "A3": "FP 선택 조합 활성화 조건 추가 확인",
+        "A5": "FP 선택 조합 환원제 미기재. 두 카보닐의 위치 선택성 검증 필요"
+      },
+      "selected_components": {
+        "S1": [
+          "ClCCl"
+        ],
+        "S2": [
+          "CCO"
+        ],
+        "U1": [],
+        "A2": [
+          "Cc1ccccc1"
+        ],
+        "A3": [
+          "Cc1ccccc1"
+        ],
+        "A4": [
+          "Cc1ccccc1"
+        ],
+        "A5": [
+          "CCO"
+        ]
+      }
+    },
+    "ensemble": {
+      "schema_version": "1.0",
+      "target": "2-chloro-N-(2,6-dimethylphenyl)acetamide (S1 intermediate)",
+      "question": "How much does geometric clearance along the nominal SN2 backside axis vary across conformers?",
+      "method": {
+        "embedding": "RDKit ETKDGv3",
+        "optimization": "MMFF94, maximum 2000 iterations",
+        "random_seed": 3676,
+        "requested_conformers": 128,
+        "converged_conformers": 27,
+        "axis": "opposite the C-Cl bond from the electrophilic CH2 carbon",
+        "sampled_range_A": [
+          2.0,
+          5.0
+        ],
+        "sample_count": 61,
+        "metric": "minimum distance from sampled axis points to the van-der-Waals surface of non-target atoms"
+      },
+      "reactive_center_atom_indices": {
+        "chlorine": 12,
+        "electrophilic_carbon": 11,
+        "carbonyl_carbon": 9,
+        "oxygen": 10,
+        "amide_nitrogen": 8
+      },
+      "results": {
+        "all_min_clearance_A": 0.3217180813735929,
+        "all_median_clearance_A": 0.3217531822805799,
+        "all_max_clearance_A": 0.32181117310274243,
+        "within_5_kcal_mol_n": 27,
+        "within_5_kcal_mol_min_clearance_A": 0.3217180813735929,
+        "within_5_kcal_mol_median_clearance_A": 0.3217531822805799,
+        "within_5_kcal_mol_max_clearance_A": 0.32181117310274243,
+        "pearson_energy_clearance": 0.5629014576323125,
+        "relative_energy_range_kcal_mol": [
+          0.0,
+          1.3787555985800282e-07
+        ],
+        "cone_open_fraction_median_pct": 62.88659793814433,
+        "cone_open_fraction_range_pct": [
+          61.855670103092784,
+          63.91752577319587
+        ]
+      },
+      "interpretation_ko": "27개 최적화 구조가 사실상 같은 MMFF94 에너지 최소점으로 수렴했다. C-Cl 결합 반대축의 최소 여유는 0.322 Å 부근으로 일정했고, 40도 원뿔에서 열린 방향의 비율은 약 61.9-63.9%였다. 단일 화면의 방향 인상보다 재현 가능한 기하학적 비교를 제공하지만 반응 장벽이나 수율로 해석하지 않는다.",
+      "files": {
+        "input_steps_sha256": "842d1c6800281635a4c302bf5dbfc9d74cf7f679e717d596d64bcf0bc66f65a0",
+        "conformers_csv_sha256": "b5d6f8468529cad5378370ac520d62f0360db81b52e501397374bb4d077962fa",
+        "figure_sha256": "814573489a0d5197c880731011a1e2c0e32576490f03cbf3c0f11ec98f1684e6"
+      },
+      "versions": {
+        "rdkit": "2026.03.6",
+        "numpy": "2.4.1"
+      },
+      "pm7_repeated_initial_structures": {
+        "method": "PM7 PRECISE GNORM=0.5 CHARGE=0",
+        "independent_initial_structures": 3,
+        "all_jobs_ended_normally": true,
+        "starting_heavy_atom_rms_A": [
+          0.0,
+          1.4242908961298717,
+          1.4084851061796895
+        ],
+        "heat_of_formation_mean_kcal_mol": -47.0273,
+        "heat_of_formation_range_kcal_mol": [
+          -47.16025,
+          -46.76238
+        ],
+        "alpha_C_charge_mean_e": -0.2923093333333333,
+        "alpha_C_charge_range_e": [
+          -0.293404,
+          -0.291754
+        ],
+        "mopac_executable_sha256": "0ee4912349f32755b92808a362a4dea543dc7405e0f2f43995d3953f4e849967",
+        "csv_sha256": "e857f9aa9c795e14ead27b379accfb6303b22568b1abd1f76352e9d18d840b74",
+        "interpretation_ko": "서로 다른 ETKDG 초기 구조 세 개에서 PM7 최적화를 반복해 종료 상태와 반응 중심 전하의 초기 구조 민감도를 확인했다. 생성열과 부분전하는 모델 내부 재현성 지표이며 반응 장벽은 아니다."
+      },
+      "epi_temperature_matrix": {
+        "compounds": 7,
+        "temperature_scenarios": 14,
+        "matrix_rows": 98,
+        "phase_counts": {
+          "solid": 34,
+          "liquid": 58,
+          "gas": 6
+        },
+        "source_summary_sha256": "49165f598e4b7d357617e545ea0ed4a3b1aa585d5abf3eea20ae7a696035cfc6",
+        "condition_source_sha256": "532b318dd58dc7de07e2ab3e17d1ceee2e9cde0bf63f758cfb71ecdd53c90e5a",
+        "csv_sha256": "5d412559645bc10bb002163178fccafaa9764c78a5b6d531b05158f8bdb2179f",
+        "interpretation_ko": "7개 순물질을 일곱 반응의 ASKCOS FP·Graph 온도 14개와 교차해 98개 상 상태 및 녹는점·끓는점 여유를 계산했다. 혼합물 조성, 압력, 용해도는 반영하지 않은 순물질 기준이다."
+      },
+      "extended_figure_sha256": "eafca3ea466727c6af132b94e4487ecc0c56bfc8af1155e9e8d0fc01d50be2a3"
+    },
+    "paper": {
+      "scope": "동일 스킬과 입력으로 각 하네스별 전체 논문 원고 JSON 생성, 제출 DOCX 비교와 구분. Pi 최초 302.94초 후 실패, 동일 입력 재시도 1회 성공. 성공 시도 시간만 비교한다. 10개 문자열 포함은 정확도와 구별한다.",
+      "rows": [
+        {
+          "harness": "pi",
+          "transport": true,
+          "seconds": 33.22,
+          "tokens": 13945,
+          "verified": true,
+          "input_sha256": "1e1727571c7c567bd7d10e2f308cdd1fefec7b08a5557615bf2b12f4dcd92f01",
+          "strict_json": true,
+          "complete": true,
+          "coverage": {
+            "60.61": true,
+            "3.43": true,
+            "57.18": false,
+            "20.51": true,
+            "0.078": true,
+            "66.09": true,
+            "69": true,
+            "아마이드": true,
+            "치환": true,
+            "Ugi": true
+          },
+          "conclusion_terms": true,
+          "wrong_label": false
+        },
+        {
+          "harness": "feynman",
+          "transport": true,
+          "seconds": 49.94,
+          "tokens": 18648,
+          "verified": true,
+          "input_sha256": "1e1727571c7c567bd7d10e2f308cdd1fefec7b08a5557615bf2b12f4dcd92f01",
+          "strict_json": true,
+          "complete": true,
+          "coverage": {
+            "60.61": true,
+            "3.43": true,
+            "57.18": false,
+            "20.51": true,
+            "0.078": true,
+            "66.09": true,
+            "69": true,
+            "아마이드": true,
+            "치환": true,
+            "Ugi": true
+          },
+          "conclusion_terms": true,
+          "wrong_label": false
+        },
+        {
+          "harness": "opencode",
+          "transport": true,
+          "seconds": 59.27,
+          "tokens": 17074,
+          "verified": true,
+          "input_sha256": "1e1727571c7c567bd7d10e2f308cdd1fefec7b08a5557615bf2b12f4dcd92f01",
+          "strict_json": true,
+          "complete": true,
+          "coverage": {
+            "60.61": true,
+            "3.43": true,
+            "57.18": true,
+            "20.51": true,
+            "0.078": true,
+            "66.09": true,
+            "69": true,
+            "아마이드": true,
+            "치환": true,
+            "Ugi": true
+          },
+          "conclusion_terms": true,
+          "wrong_label": false
+        }
+      ]
+    },
+    "holdout": {
+      "algorithm": "Morgan reactants + products (1024 bits each, radius 2), ExtraTrees 80, max_depth 32, min_samples_leaf 4, max_features 0.15, seed 42, grouped product split",
+      "seed": 42,
+      "rdkit": "2026.03.6",
+      "sklearn": "1.8.0",
+      "source_sha256": {
+        "uspto_yields_above.csv": "79a09dc49aa9c429756045cd97ad79511c36eb8695c3a70e1eb5c16bd0b0d45a",
+        "uspto_yields_below.csv": "228c39a2f3f7e6e0054578dcf2d49294a4a78daff1b42d6b9fc63e70f49ca0b2"
+      },
+      "sample": 16000,
+      "rejected": 3,
+      "target_product_rows_excluded": 0,
+      "train": 12798,
+      "training_median_pct": 67.2,
+      "test": 3199,
+      "shared_test_reactions": 3199,
+      "mae_pp": 20.246293731077415,
+      "r2": 0.10474666294705937,
+      "predictions": {
+        "S1": 67.85376609864116,
+        "S2": 71.04631074529686,
+        "U1": 70.3987041472674,
+        "A2": 66.92773216163009,
+        "A3": 64.10251137317243,
+        "A4": 69.9787365836491,
+        "A5": 71.65579067780794
+      }
+    }
+  },
+  "evidence": {
+    "schema_version": 1,
+    "target": {
+      "name": "Lidocaine free base",
+      "cid": 3676,
+      "smiles": "CCN(CC)CC(=O)Nc1c(C)cccc1C",
+      "formal_charge": 0
+    },
+    "references": {
+      "aizynthfinder": "21ff546",
+      "synthex": "e4ff392",
+      "context_recommender": "d3422bf",
+      "Parrot": "0fb2325",
+      "rxn_yields": "d9e6b87",
+      "drfp": "f3b7134"
+    },
+    "discovery": "Discovery Studio Visualizer 2025, 같은 CPK 구조의 측면, 염소 반대쪽, 염소 쪽. 중심 탄소는 반대쪽에서 일부 보임. PM7 최적화 좌표와 별개.",
+    "interpretation": "합성 실측 수율 없음. DRFP+ExtraTrees는 물질 입력, 온도 입력 없음. Yield-BERT 역스케일 정보 없음. ASKCOS 점수는 순위. 하네스는 각 1회, Pi는 치환에 앞 단계 값 대입, Feynman은 코드 블록 제거.",
+    "aizynthfinder": {
+      "iterations": 100,
+      "candidates": 49,
+      "stock_solved": 23,
+      "exported": 5,
+      "first_export_scope": "디에틸아민 친핵성 치환 한 단계",
+      "first_export_id": "S2",
+      "forward_matches": 5
+    },
+    "synthex": {
+      "historical_run": {
+        "run_id": "20261215-run01",
+        "status": "validation_only",
+        "revision": "e4ff392"
+      },
+      "latest_independent_run": {
+        "run_id": "7f412cab4f722e71",
+        "failure": "TimeoutError",
+        "origin": "generated",
+        "model": "gemini-3.1-flash-lite",
+        "valid_routes": 2,
+        "failed_strategy": 3,
+        "route_scopes": [
+          "산 염화물 아마이드 형성 한 단계",
+          "문헌과 같은 두 단계 경로"
+        ]
+      }
+    },
+    "ugi": {
+      "reactant_smiles": [
+        "Cc1cccc(C)c1[N+]#[C-]",
+        "CCNCC",
+        "C=O",
+        "O=C(O)c1ccccc1CO"
+      ],
+      "reactants": [
+        "2,6-dimethylphenyl isocyanide",
+        "diethylamine",
+        "formaldehyde",
+        "2-(hydroxymethyl)benzoic acid"
+      ]
+    },
+    "yield_validation": {
+      "test_n": 3199,
+      "MAE_pp": "20.51",
+      "R2": "0.078",
+      "median_baseline_MAE_pp": "21.60"
+    },
+    "mopac": {
+      "charges_e": {
+        "lidocaine charge_amide_N": "-0.555141",
+        "lidocaine charge_carbonyl_C": "0.577509",
+        "lidocaine charge_carbonyl_O": "-0.545302",
+        "lidocaine charge_alpha_C": "-0.197418",
+        "lidocaine charge_tertiary_N": "-0.450733",
+        "lidocaine charge_aryl_ipso_C": "0.117601",
+        "s1_intermediate charge_amide_N": "-0.56177",
+        "s1_intermediate charge_carbonyl_C": "0.564605",
+        "s1_intermediate charge_carbonyl_O": "-0.483584",
+        "s1_intermediate charge_alpha_C": "-0.2916",
+        "s1_intermediate charge_leaving_Cl": "-0.116269",
+        "s1_intermediate charge_aryl_ipso_C": "0.091545"
+      },
+      "lidocaine_dipole_D": "4.768",
+      "intermediate_dipole_D": "2.798",
+      "lidocaine_alpha_C_charge_e": "-0.197418",
+      "intermediate_alpha_C_charge_e": "-0.2916"
+    },
+    "epi": {
+      "pure_values": {
+        "lidocaine": {
+          "melting_point_c": "68.5",
+          "melting_point_type": "EVIDENCE",
+          "boiling_point_c": "386.8312072753906",
+          "boiling_point_type": "ESTIMATED"
+        },
+        "s1_intermediate": {
+          "melting_point_c": "133.8494415283203",
+          "melting_point_type": "ESTIMATED",
+          "boiling_point_c": "372.1947326660156",
+          "boiling_point_type": "ESTIMATED"
+        },
+        "dimethylaniline": {
+          "melting_point_c": "11.2",
+          "melting_point_type": "EVIDENCE",
+          "boiling_point_c": "215.0",
+          "boiling_point_type": "EVIDENCE"
+        },
+        "chloroacetyl_chloride": {
+          "melting_point_c": "-22.0",
+          "melting_point_type": "EVIDENCE",
+          "boiling_point_c": "106.0",
+          "boiling_point_type": "EVIDENCE"
+        },
+        "diethylamine": {
+          "melting_point_c": "-50.0",
+          "melting_point_type": "EVIDENCE",
+          "boiling_point_c": "55.5",
+          "boiling_point_type": "EVIDENCE"
+        },
+        "dcm": {
+          "melting_point_c": "-95.1",
+          "melting_point_type": "EVIDENCE",
+          "boiling_point_c": "40.0",
+          "boiling_point_type": "EVIDENCE"
+        },
+        "ethanol": {
+          "melting_point_c": "-114.1",
+          "melting_point_type": "EVIDENCE",
+          "boiling_point_c": "78.2",
+          "boiling_point_type": "EVIDENCE"
+        }
+      },
+      "lidocaine_mp_C": "68.5",
+      "intermediate_mp_C": "133.8494415283203",
+      "diethylamine_bp_C": "55.5",
+      "state_checks": [
+        {
+          "step_id": "S1",
+          "condition_model": "ASKCOS v2 FP",
+          "temperature_c": "3.28",
+          "compound_name": "2,6-dimethylaniline",
+          "pure_phase_at_temperature": "solid",
+          "assessment": "pure compound below selected melting point"
+        },
+        {
+          "step_id": "S1",
+          "condition_model": "ASKCOS v2 FP",
+          "temperature_c": "3.28",
+          "compound_name": "Chloroacetyl chloride",
+          "pure_phase_at_temperature": "liquid",
+          "assessment": "pure compound between selected melting and boiling points"
+        },
+        {
+          "step_id": "S1",
+          "condition_model": "ASKCOS v2 FP",
+          "temperature_c": "3.28",
+          "compound_name": "Dichloromethane",
+          "pure_phase_at_temperature": "liquid",
+          "assessment": "pure compound between selected melting and boiling points"
+        },
+        {
+          "step_id": "S2",
+          "condition_model": "ASKCOS v2 FP",
+          "temperature_c": "60.61",
+          "compound_name": "2-chloro-N-(2,6-dimethylphenyl)acetamide",
+          "pure_phase_at_temperature": "solid",
+          "assessment": "pure compound below selected melting point"
+        },
+        {
+          "step_id": "S2",
+          "condition_model": "ASKCOS v2 FP",
+          "temperature_c": "60.61",
+          "compound_name": "Diethylamine",
+          "pure_phase_at_temperature": "gas",
+          "assessment": "temperature at or above selected normal boiling point"
+        },
+        {
+          "step_id": "S2",
+          "condition_model": "ASKCOS v2 FP",
+          "temperature_c": "60.61",
+          "compound_name": "Lidocaine free base",
+          "pure_phase_at_temperature": "solid",
+          "assessment": "pure compound below selected melting point"
+        },
+        {
+          "step_id": "S2",
+          "condition_model": "ASKCOS v2 FP",
+          "temperature_c": "60.61",
+          "compound_name": "Ethanol",
+          "pure_phase_at_temperature": "liquid",
+          "assessment": "pure compound between selected melting and boiling points"
+        },
+        {
+          "step_id": "S2",
+          "condition_model": "ASKCOS v2 Graph",
+          "temperature_c": "3.43",
+          "compound_name": "2-chloro-N-(2,6-dimethylphenyl)acetamide",
+          "pure_phase_at_temperature": "solid",
+          "assessment": "pure compound below selected melting point"
+        },
+        {
+          "step_id": "S2",
+          "condition_model": "ASKCOS v2 Graph",
+          "temperature_c": "3.43",
+          "compound_name": "Diethylamine",
+          "pure_phase_at_temperature": "liquid",
+          "assessment": "pure compound between selected melting and boiling points"
+        },
+        {
+          "step_id": "S2",
+          "condition_model": "ASKCOS v2 Graph",
+          "temperature_c": "3.43",
+          "compound_name": "Lidocaine free base",
+          "pure_phase_at_temperature": "solid",
+          "assessment": "pure compound below selected melting point"
+        },
+        {
+          "step_id": "S2",
+          "condition_model": "ASKCOS v2 Graph",
+          "temperature_c": "3.43",
+          "compound_name": "Dichloromethane",
+          "pure_phase_at_temperature": "liquid",
+          "assessment": "pure compound between selected melting and boiling points"
+        }
+      ]
+    },
+    "harness_details": [
+      {
+        "harness": "OpenCode",
+        "wrong_facts": "",
+        "markdown_fence": "False"
+      },
+      {
+        "harness": "Pi",
+        "wrong_facts": "s2.fp_temperature_c|s2.graph_temperature_c|s2.parrot_top1_agent_smiles",
+        "markdown_fence": "False"
+      },
+      {
+        "harness": "Feynman",
+        "wrong_facts": "",
+        "markdown_fence": "True"
+      }
+    ],
+    "harness_scope": "같은 고정 입력을 이용한 각 1회의 정보 추출 비교"
+  }
+}

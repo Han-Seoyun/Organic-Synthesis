@@ -1,0 +1,33 @@
+{
+  "id": "d7067898-8610-4f47-bb8c-67ac1846f002",
+  "object": "chat.completion",
+  "created": 1797383563,
+  "model": "solar-pro4-260806",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"title\": \"리도카인 합성 경로 예측 비교\",\n  \"running\": \"유기합성학 기말 프로젝트\",\n  \"version\": \"한국어 기말 보고서\",\n  \"h1\": \"표적 선정\",\n  \"h2\": \"대안 경로\",\n  \"h3\": \"조건 및 수율\",\n  \"h4\": \"입체 및 물성 분석\",\n  \"h5\": \"하네스 비교\",\n  \"closing\": \"결론\",\n  \"refheading\": \"출처\",\n  \"lead\": \"이 연구는 리도카인 유리염기의 합성 경로를 인공지능 모형으로 예측하고, 단계별 조건과 수율을 문헌 및 독립 예측과 비교한 것이다. 실험 수율은 측정하지 않았으며 모든 수율 값은 모형 출력이다. 우선 검토할 경로는 문헌의 S1 아마이드 형성과 S2 친핵성 치환이며, 이 순서는 독립 SynthEx 예측과도 일치한다.\",\n  \"rationale\": \"리도카인 유리염기는 아마이드 질소와 3차 아민 질소가 서로 다른 반응성을 보여 결합 형성 전략을 비교하기에 적합하다. PubChem CID 3676, 형식 전하 0, SMILES CCN(CC)CC(=O)Nc1c(C)cccc1C를 표적으로 삼았다. 2,6-디메틸아닐라이드 골격은 입체 장애가 커서 모형 한계를 검토하기에 의미 있는 대상이다.\",\n  \"cap1\": \"그림 1. 문헌의 S1 아마이드 형성, S2 디에틸아민 친핵성 치환, 전구체 제조를 생략한 Ugi 총괄 반응 U1의 구조 비교\",\n  \"search\": \"AiZynthFinder는 100회 탐색으로 49개 후보를 반환했고, 그중 출발물질이 재고 목록에 모두 있는 23개를 재고 해결로 표시했다. 추출한 5개 경로에서 정방향 반응으로 표적 구조를 확인했으며, A1은 S2와 동일한 반응이다. 경로 점수는 수율이 아니며 단계 수와도 직접 환산하지 않는다.\",\n  \"intro2\": \"A2는 세 성분을 한 반응으로 표현하고, A5는 이미 표적 골격이 갖춰진 전구체에서 시작하므로 단계 수 비교에 영향을 준다. 이 차이는 경로 다양성 해석에서 별도로 구분해야 한다.\",\n  \"cap2\": \"그림 2. AiZynthFinder가 추출한 A2, A3, A4, A5 네 대체 경로와 A1의 관계\",\n  \"cap3\": \"그림 3. SynthEx 후보 1에 쓰인 N,N-디에틸글리실 클로라이드와 2,6-디메틸아닐린의 아마이드 결합 형성\",\n  \"synthesis\": \"Gemini 3.1 Flash-Lite를 사용한 독립 SynthEx 예측에서는 세 전략 중 두 경로가 비어 있지 않았다. 두 번째 전략은 정방향 S1에서 S2 순서이며, 첫 번째 전략은 산 염화물과 아닐린의 아마이드 결합 형성이다. 세 번째 전략은 시간 초과로 종료되었다. 첫 번째 전략의 전구체 확보와 수율은 이번 자료에서 확인되지 않았다.\",\n  \"cap4\": \"그림 4. ASKCOS v2와 Parrot의 조건 예측 비교, 노란색은 S2, DCM은 디클로로메탄, THF는 테트라하이드로푸란, DCE는 1,2-디클로로에탄, EtOH는 에탄올, N/A는 미제공\",\n  \"conditions\": \"ASKCOS v2는 분자 지문(FP)과 그래프(Graph)라는 서로 다른 분자 표현 방식으로 조건을 제안했다. S1은 세 모델 모두 디클로로메탄을 추천했고, S2 FP는 60.61 °C에서 에탄올, S2 Graph는 3.43 °C에서 디클로로메탄을 제안했다. Parrot의 상위 1개 추천은 S2에서 에탄올과 일치했다. FP와 Graph의 용매와 온도가 다르므로 조건 선택은 한 모델만으로 정하지 않는다.\",\n  \"cap5\": \"그림 5. 수율 예측 결과 비교, 기본값은 반응만 입력한 DRFP 예측, 조건 추가 입력은 Parrot 또는 ASKCOS v2 FP 조건을 반영한 값, U1 FP는 추가 물질이 미제공, 검증 산점도의 점선은 예측과 실측이 같은 위치, pp는 백분율 포인트\",\n  \"yields\": \"Parrot 추천 물질을 반영한 DRFP 반응 지문과 ExtraTrees 회귀에서 S1은 63.30%, S2는 66.97%로 예측되었다. 온도는 수율 모델의 입력으로 사용하지 않았다. 일반 검증 3,199건의 평균절대오차는 20.51%p, 결정계수는 0.078로, 이 지표는 전체 검증 자료의 예측 난이도이며 개별 반응의 오차 범위나 유의성 기준으로 간주하지 않는다. Yield-BERT는 역변환 정보가 없어 백분율 비교에서 제외했다.\",\n  \"cap6\": \"그림 6. Discovery Studio Visualizer로 본 S1 중간체의 MMFF94 구조, 청록색 중심 탄소와 염소 방향에서 본 배치\",\n  \"access\": \"염소 반대편에서는 중심 탄소가 부분적으로 보이고, 염소 방향에서는 가려진다. 이 차이는 S2의 반대편 접근 가설에 정성적 근거를 제공하지만, 한 구조의 특정 배치에서 관찰한 결과이므로 반응 속도나 선택성을 정량하지 않는다.\",\n  \"cap7\": \"그림 7. 물성과 반응 중심 전하 비교, EPI Suite MPBPWIN의 순물질 온도와 MOPAC PM7 원자별 부분 전하, 빈 점은 추정치\",\n  \"properties\": \"S1 중간체의 녹는점은 추정 133.8 °C, 리도카인 유리염기는 68.5 °C이므로 25 °C에서 둘 다 순물질 상태는 고체이다. S2 FP 조건 온도 60.61 °C는 디에틸아민 끓는점 55.5 °C보다 5.11 °C 높아 휘발 가능성을 검토해야 하지만, 이는 순물질 값이며 실제 혼합물의 상과 다르다. PM7 계산에서 카보닐 옆 알파 탄소 전하는 중간체 −0.292 e에서 생성물 −0.197 e로 달라졌으며, 이는 서로 다른 분자에서 관찰한 국소 전하 변화이다.\",\n  \"tabletitle\": \"표 1. 하네스가 동일한 자료에서 추출한 사실 16개 비교\",\n  \"table\": [\n    [\"하네스\", \"일치 항목 수\", \"총 토큰\", \"소요 시간(초)\"],\n    [\"OpenCode\", \"16\", \"44515\", \"7.0\"],\n    [\"Pi\", \"13\", \"44611\", \"5.58\"],\n    [\"Feynman\", \"16\", \"47832\", \"13.2\"]\n  ],\n  \"benchmark\": \"세 하네스는 동일한 Solar Pro 4와 입력으로 각각 1회 측정했다. Pi는 S2 FP 온도, S2 Graph 온도, S2 Parrot 상위 1개 물질에서 값을 혼동했고, Feynman은 JSON을 마크다운 울타리로 감쌌다. 이 비교는 정보 추출 범위를 평가한 것이며 보고서 생성 재현을 대체하지 않는다.\",\n  \"conclusion\": \"문헌의 S1에서 S2 순서와 독립 SynthEx 예측이 같은 순서를 보였으므로 이 경로를 우선 검토 대상으로 삼는다. A5의 Parrot 반영 수율 69.10%와 S2의 66.97% 차이는 2.13%p로 검증 평균절대오차 대비 작으며, A5는 전구체 준비 부담이 남아 있다. 조건 선택에서는 S2 FP의 에탄올과 높은 온도가 휘발성에 주는 영향까지 함께 고려해야 한다. 예측 수율과 조건 일치는 실험 성공을 보장하지 않으며, 전구체 확보와 실제 수율 측정은 남은 과제이다.\",\n  \"method\": \"근거는 skill/lidocaine/inputs와 skill/lidocaine/bonus의 검증 자료에 기반한다. Upstage Solar Pro 4가 한국어 원고와 그림 문구를 작성하고, Python과 Matplotlib로 그림을 생성했다. 모형별 저장소, 커밋, 입력, 출력 파일은 실행 기록에 보존했다.\",\n  \"refs\": [\n    [\"PubChem CID 3676\", \"https://pubchem.ncbi.nlm.nih.gov/compound/3676\"],\n    [\"연속흐름 리도카인 합성 연구\", \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6391944/\"],\n    [\"2023 Reaction Chemistry & Engineering Ugi 연구\", \"https://pubs.rsc.org/en/content/articlehtml/2023/re/d2re00454b\"],\n    [\"AiZynthFinder\", \"https://github.com/MolecularAI/aizynthfinder\"],\n    [\"SynthEx submission\", \"https://github.com/schwallergroup/synthex/tree/submission\"],\n    [\"ASKCOS context_recommender\", \"https://gitlab.com/mlpds_mit/askcosv2/context_recommender\"],\n    [\"Parrot\", \"https://github.com/wangxr0526/Parrot\"],\n    [\"rxn_yields\", \"https://github.com/rxn4chemistry/rxn_yields\"],\n    [\"DRFP\", \"https://github.com/reymond-group/drfp\"]\n  ]\n}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 44496,
+    "completion_tokens": 1857,
+    "total_tokens": 46353,
+    "prompt_tokens_details": {
+      "cached_tokens": 41440,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "system_fingerprint": null
+}

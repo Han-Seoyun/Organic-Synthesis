@@ -1,0 +1,37 @@
+{
+  "harness": "opencode",
+  "live": true,
+  "input_sha256": "aafa5b80678806840d674cf7e26a31ec9eeec48d5e5d7434a35a4df6428b1ffc",
+  "paths": [
+    "/v1/chat/completions"
+  ],
+  "model": "solar-pro4-260806",
+  "packet_present": true,
+  "user_chars": 93810,
+  "system_chars": 1520,
+  "tool_count": 1,
+  "roles": [
+    "system",
+    "user"
+  ],
+  "messages_sha256": "5e1ef5b8a594bc0c978148f0d1fbf68e37c06e2ad4b13f791f7bc9fd01f34292",
+  "returned_model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 44172,
+    "completion_tokens": 343,
+    "total_tokens": 44515,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "exit_code": 0,
+  "seconds": 7.0,
+  "ok": true
+}

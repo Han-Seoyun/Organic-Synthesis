@@ -1,0 +1,40 @@
+{
+  "route": [
+    "Lidocaine free base synthesis routes",
+    "S1: 2,6-dimethylaniline + chloroacetyl chloride",
+    "S2: 2-chloro-N-(2,6-dimethylphenyl)acetamide + diethylamine",
+    "U1: net Ugi multicomponent comparison"
+  ],
+  "alternatives": [
+    "AiZynthFinder alternative routes A2-A5",
+    "A2: three-component chloroacetamide coupling",
+    "A3: ester-to-amide formation",
+    "A4: bromo-intermediate nucleophilic substitution",
+    "A5: N-acetyl group removal"
+  ],
+  "sx": [
+    "SynthEx candidate 1",
+    "acyl chloride + diethylamino disconnection"
+  ],
+  "conditions": [
+    "ASKCOS v2 temperature and top agents",
+    "v2 FP and Graph temperature by step",
+    "first-ranked agents by model"
+  ],
+  "yields": [
+    "Predicted step yields and holdout error",
+    "DRFP/ExtraTrees matrix by step and variant",
+    "general holdout prediction vs observed"
+  ],
+  "access": [
+    "S2 substrate chlorine-axis accessibility",
+    "side view opposite chlorine",
+    "view opposite chlorine",
+    "chlorine side view"
+  ],
+  "properties": [
+    "Lidocaine intermediate and product properties",
+    "melting to boiling range by compound",
+    "PM7 reactive-center site charges"
+  ]
+}

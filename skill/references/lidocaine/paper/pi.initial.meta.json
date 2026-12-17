@@ -1,0 +1,22 @@
+{
+  "harness": "pi",
+  "live": true,
+  "input_sha256": "1e1727571c7c567bd7d10e2f308cdd1fefec7b08a5557615bf2b12f4dcd92f01",
+  "paths": [
+    "/v1/chat/completions",
+    "/v1/chat/completions"
+  ],
+  "model": "solar-pro4-260806",
+  "packet_present": true,
+  "user_chars": 21118,
+  "system_chars": 1741,
+  "tool_count": 0,
+  "roles": [
+    "system",
+    "user"
+  ],
+  "messages_sha256": "c598bdfb60ef51b65982873bfd3615926520b99f495fb712fc45642efff21ffe",
+  "exit_code": 0,
+  "seconds": 302.94,
+  "ok": false
+}

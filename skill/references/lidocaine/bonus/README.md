@@ -1,0 +1,29 @@
+# Lidocaine supplementary evidence | 2026-12-15
+
+> 실행 위치는 `skill/scripts/lidocaine/bonus/`이다. 아래에 `skill/`로 시작하는 명령은 기말고사 폴더에서 실행한다. 재계산은 복사본에서 수행한다.
+
+Read this supplement alongside the frozen base evidence. It supersedes the original packet's absence of three optional analyses. Keep the original run and its hashes intact. The new calculations are evidence for later Solar Pro 4 authorship. They do not represent a laboratory experiment.
+
+## Reproduction and figures
+
+From skill/scripts/lidocaine/bonus run `python plots.py` with the pinned figure environment. This checks the original packet, MOPAC, EPI and Discovery Studio file hashes and verifies the 25 exported coordinates against the PDB before making two preview PNGs. For the final figures use `python plots.py labels.json new-output` with Solar-authored string arrays keyed by access (title and three panels) and properties (title and two panels). Preserve order and inspect labels and final print size. Use Agg, 300 dpi, Malgun Gothic with DejaVu Sans fallback, white background, dark #16324A, blue #1266A3 and orange #C45312. Main titles are 17 pt at y=0.97, panel titles 12 pt. Keep Korean captions below. Re-run calculations only in a separate copy. Source logs, API metadata and camera settings can change across runs.
+
+### access.png · plots.py / access · 11 × 4 in
+
+- The S1 product is the S2 substrate. From the discovery script directory run `python geometry.py` then `.\run.ps1` in PowerShell with Discovery Studio 2025 installed. geometry.py reads S1 from inputs/steps.json, includes explicit hydrogen and selects the lowest MMFF94 energy among converged starts from 24 ETKDGv3 conformers, seed 3676. The input is independent of PM7 optimization. The C–Cl axis is aligned with chlorine on negative z. PDB coordinates are rounded to 0.001 Å.
+- Discovery Studio Visualizer 2025 runs views.pl, records xyz.csv (zero-based index,x,y,z in Å) and exports profile.png, back.png and front.png. Carbon 11 is cyan, chlorine 12 green. Ball-and-stick uses stick 0.15, ball 0.34. CPK scale 1.0, explicit H, transparent background. Camera y rotations 90°, 0°, 180°. Matplotlib trims transparent margins with 40 px padding. The same CPK geometry is viewed from opposite directions.
+- The carbon is partly visible opposite chlorine and obscured from the chlorine side. This is a projection of one conformer. The backside direction is a substitution hypothesis. Visibility cannot establish a clash-free path for diethylamine or quantify a barrier, selectivity or yield. Do not identify the rendered coordinates as PM7.
+
+### properties.png · plots.py / properties · 11 × 5.1 in
+
+- Left panel uses epi/summary.csv (id, melting_point_c, boiling_point_c and corresponding *_point_type). Select S1 intermediate, lidocaine, diethylamine, ethanol, dichloromethane in that order. Use one decimal °C and distinguish database evidence from estimates. Overlay S2 v2_fp_C and v2_graph_C from inputs/comparison.csv by step_id. See epi/condition_assessment.csv for all 11 step/model/component comparisons. MPBPWIN v1.44 via the EPI Suite beta API covered seven compounds. See epi/README.md and raw JSON for provenance.
+- S1 FP at 3.28 °C is below the pure 2,6-dimethylaniline melting point (11.2 °C). S2 FP at 60.61 °C exceeds the pure diethylamine boiling point (55.5 °C) by 5.11 °C while remaining below ethanol's (78.2 °C). S2 Graph at 3.43 °C gives a different volatility screen. The intermediate melting point is estimated (133.85 °C), whereas lidocaine free base uses a database value (68.5 °C). Flag volatility, solubility and possible precipitation for review. Pure-component values cannot determine mixture phase or actual reaction performance.
+- Right panel uses mopac/results/reactive_center.csv (molecule, descriptor, value, unit). Match net atomic charges in electron units at carbonyl C, carbonyl O, amide N and alpha C without averaging. Display three decimals, blue circle for intermediate and orange diamond for product. Inspect molecule_summary.csv and original .out files for convergence and molecular descriptors. Neutral PM7 gas-phase dipoles are 2.798 D and 4.768 D respectively. The alpha carbon charge shifts from −0.292 to −0.197 e as the substituent changes. These are model-dependent local differences across distinct molecules. Do not infer reaction energy, rate or pKa. See mopac/README.md.
+
+## Independent prediction and live comparison
+
+The fixed base packet describes a prior run. The following additions take precedence for new authorship. Keep the base packet unchanged for replay.
+
+- [SynthEx run](synthex/live-20261215T073751Z/manifest.json) and [canonical graph comparison](synthex/7f412cab4f722e71-comparison.json). Gemini 3.1 Flash-Lite generated three strategies from the target alone, with a four-step limit, zero Critic/Editor rounds and no AiZynthFinder completion. Candidate 1 is a distinct one-step disconnection. Its precursor preparation, availability, detailed conditions and yield are unverified. Candidate 2 recovers S1 then S2. Reverse the retro step order for forward display. Do not double count it or transfer yields to candidate 1. Candidate 3 timed out. The Analyst scores are internal judgments. See [attempts](synthex/attempts.json) for earlier failures.
+- Replay graphs offline from this directory with `$repo = Resolve-Path ../../../../synthex` then `& "$repo/.venv/Scripts/python.exe" -S synthex/verify_route.py $repo synthex/live-20261215T073751Z`. A fresh `.\synthex\plan.ps1 -Lite -Live` needs Gemini credentials, can incur costs and may vary. The local source and environment are described in the fixed run manifest.
+- [Solar Pro 4 comparison](harness/README.md). The three harnesses used the identical historical packet before the independent run. Retain the historical validation-only answer for grading that test. New writing must distinguish the later independent run. This was an extraction benchmark, with no manuscript generation.

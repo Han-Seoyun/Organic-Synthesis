@@ -1,0 +1,29 @@
+{
+  "target_id": "lidocaine",
+  "target_smiles": "CCN(CC)CC(=O)Nc1c(C)cccc1C",
+  "route_search": {
+    "iterations": 100,
+    "candidates": 49,
+    "stock_solved": 23,
+    "exported": 5
+  },
+  "s2": {
+    "fp_temperature_c": 60.61,
+    "graph_temperature_c": 3.43,
+    "parrot_top1_agent_smiles": "CCO",
+    "drfp_baseline_pct": 67.19478095938592,
+    "drfp_parrot_pct": 66.96950593765703,
+    "drfp_fp_pct": 66.96950593765703
+  },
+  "drfp_holdout": {
+    "n": 3199,
+    "mae_pp": 20.512206310662066,
+    "r2": 0.0776421487040484
+  },
+  "synthex_independent_prediction": false,
+  "required_limitations": [
+    "No experimental lidocaine yield was measured in this project.",
+    "SynthEx performed local validation only and made no independent Gemini prediction.",
+    "Small predicted-yield differences do not establish a route ranking given the model error."
+  ]
+}

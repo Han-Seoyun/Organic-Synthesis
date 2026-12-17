@@ -1,0 +1,40 @@
+{
+  "route": [
+    "Lidocaine Synthesis Routes",
+    "S1 Intermediate Formation",
+    "S2 Final Amide Formation",
+    "U1 Net Ugi Comparison"
+  ],
+  "alternatives": [
+    "Alternative Route Structures",
+    "A2 Three Component Coupling",
+    "A3 Ester Amide Formation",
+    "A4 Bromo Intermediate Route",
+    "A5 Acetyl Group Removal"
+  ],
+  "sx": [
+    "SynthEx Candidate One",
+    "Amidation With Substituted Acyl Chloride"
+  ],
+  "conditions": [
+    "ASKCOS v2 Condition Predictions",
+    "Temperature By Model",
+    "Top Ranked Agents"
+  ],
+  "yields": [
+    "Predicted Yield Comparison",
+    "DRFP ExtraTrees Matrix",
+    "General Holdout Scatter"
+  ],
+  "access": [
+    "S2 Substrate Access Views",
+    "Side View Geometry",
+    "Opposite Chlorine Side",
+    "Chlorine Side View"
+  ],
+  "properties": [
+    "Lidocaine Physical And Electronic Properties",
+    "Melting To Boiling Range",
+    "PM7 Site Charges"
+  ]
+}

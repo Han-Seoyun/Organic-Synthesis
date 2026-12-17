@@ -1,0 +1,4 @@
+repeat,etkdg_conformer_id,starting_heavy_atom_rms_A,heat_of_formation_kcal_mol,gradient_norm,charge_alpha_C_e,charge_carbonyl_C_e,charge_carbonyl_O_e,charge_amide_N_e,charge_leaving_Cl_e
+1,0,0.0,-47.16025,0.37216,-0.291754,0.564341,-0.48242,-0.561696,-0.116333
+2,2,1.4242908961298717,-47.15927,0.44379,-0.29177,0.564303,-0.482297,-0.561456,-0.115817
+3,1,1.4084851061796895,-46.76238,0.47563,-0.293404,0.566077,-0.486532,-0.564545,-0.111884

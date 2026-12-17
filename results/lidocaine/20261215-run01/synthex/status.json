@@ -1,0 +1,13 @@
+{
+  "target_id": "lidocaine",
+  "target_smiles": "CCN(CC)CC(=O)Nc1c(C)cccc1C",
+  "engine": "SynthEx",
+  "mode": "local_deterministic_routejson_validation",
+  "llm_generated": false,
+  "gemini_api_key_configured": false,
+  "synthex_commit": "e4ff392ef0e9bdd58799922444901d6e76e5e6fd",
+  "routejson_sha256": "33c9e55210a1b2d299cd2786e86023e2bc3f06ffb9aeeaa26dcb1aa30fff2f7c",
+  "validate_exit_code": 0,
+  "render_exit_code": 0,
+  "limitation": "No Gemini API key was configured. The route is human-authored and locally validated/rendered, so it is not an independent SynthEx prediction."
+}

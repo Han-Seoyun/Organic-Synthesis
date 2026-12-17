@@ -1,0 +1,30 @@
+{
+  "model": "solar-pro4-260806",
+  "responses": {
+    "labels4": "09b41b88-bc6b-4c1c-bb42-a976beede1aa",
+    "draft": "64995c84-f3cf-40d5-8796-3604dbe3ae45",
+    "revision": "f76e5496-fa04-4e8e-91c7-b927ed29f3c5",
+    "precision": "7aa0761f-ac89-4432-af7e-bf9023e7b3ac",
+    "captions": "1b5f8b57-a084-4019-be01-3ba818c92e4f"
+  },
+  "sha256": "fb8cfc9ee710fcdded857a077a8ed730fb612b75f081a5d7eaee706c174838b8",
+  "output": "report/01_2026-12-15_리도카인_유기합성학_기말보고서.docx",
+  "skill_sources": 24,
+  "checks": {
+    "body_pt": 11,
+    "line_pt": 15,
+    "figures": 7,
+    "tables": 1,
+    "links": 9,
+    "visual_review": [
+      "target and route",
+      "alternatives and SynthEx",
+      "conditions and yield comparison",
+      "steric views and properties",
+      "harness, conclusion and references"
+    ],
+    "pages": 5,
+    "submitted_report_comparison": "No prior submitted report identified. Layout reference only.",
+    "evidence": "S1 to S2 supported by literature and SynthEx candidate 2. A1 matches S2. Predictions cannot resolve small yield differences."
+  }
+}

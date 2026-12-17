@@ -1,0 +1,7 @@
+Cc1cccc(C)c1N.O=C(Cl)CCl>>Cc1cccc(C)c1NC(=O)CCl
+CCNCC.Cc1cccc(C)c1NC(=O)CCl>>CCN(CC)CC(=O)Nc1c(C)cccc1C
+Cc1cccc(C)c1[N+]#[C-].CCNCC.C=O.O=C(O)c1ccccc1CO>>CCN(CC)CC(=O)Nc1c(C)cccc1C
+CCNCC.O=C(Cl)CCl.Cc1cccc(C)c1N>>CCN(CC)CC(=O)Nc1c(C)cccc1C
+Cc1cccc(C)c1N.CCOC(=O)CN(CC)CC>>CCN(CC)CC(=O)Nc1c(C)cccc1C
+CCNCC.Cc1cccc(C)c1NC(=O)CBr>>CCN(CC)CC(=O)Nc1c(C)cccc1C
+CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O>>CCN(CC)CC(=O)Nc1c(C)cccc1C

@@ -1,0 +1,151 @@
+{
+  "route_step": "U1",
+  "reaction_source": "references/lidocaine/inputs/steps.json",
+  "condition_source": "references/lidocaine/inputs/comparison.csv",
+  "acid_smiles": "O=C(O)c1ccccc1CO",
+  "acid_role": "Ugi carboxylic-acid reactant; it also contains a benzylic alcohol",
+  "base_candidate": "diethylamine is another U1 reactant and a proton acceptor, not a separately recommended base",
+  "u1_other_charge_checks": [
+    "u1_dimethylphenyl_isocyanide",
+    "u1_formaldehyde"
+  ],
+  "route_charge_context": {
+    "S1": {
+      "neutral_reactants_and_product": [
+        "s1_dimethylaniline",
+        "s1_chloroacetyl_chloride",
+        "s1_intermediate"
+      ],
+      "v1_condition_candidate": "triethylamine",
+      "candidate_conjugate_acid": "triethylammonium",
+      "scope": "Triethylamine occurs in the retained v1 condition output, whereas the selected v2 FP condition contains no separate base."
+    },
+    "S2": {
+      "neutral_reactants_and_product": [
+        "diethylamine",
+        "s1_intermediate",
+        "lidocaine"
+      ],
+      "possible_protonated_product": "lidocaine_conjugate_acid",
+      "scope": "Formal charges verify input states; they do not establish the salt composition of an isolated product."
+    }
+  },
+  "formal_charge_checks": [
+    {
+      "molecule": "s1_dimethylaniline",
+      "smiles": "Cc1cccc(C)c1N",
+      "expected_charge": 0,
+      "mopac_charge": 0,
+      "mopac_message": "NO CHARGES FOUND"
+    },
+    {
+      "molecule": "s1_chloroacetyl_chloride",
+      "smiles": "O=C(Cl)CCl",
+      "expected_charge": 0,
+      "mopac_charge": 0,
+      "mopac_message": "NO CHARGES FOUND"
+    },
+    {
+      "molecule": "s1_intermediate",
+      "smiles": "Cc1cccc(C)c1NC(=O)CCl",
+      "expected_charge": 0,
+      "mopac_charge": 0,
+      "mopac_message": "NO CHARGES FOUND"
+    },
+    {
+      "molecule": "triethylamine",
+      "smiles": "CCN(CC)CC",
+      "expected_charge": 0,
+      "mopac_charge": 0,
+      "mopac_message": "NO CHARGES FOUND"
+    },
+    {
+      "molecule": "triethylammonium",
+      "smiles": "CC[NH+](CC)CC",
+      "expected_charge": 1,
+      "mopac_charge": 1,
+      "mopac_message": "charged atoms printed"
+    },
+    {
+      "molecule": "lidocaine",
+      "smiles": "CCN(CC)CC(=O)Nc1c(C)cccc1C",
+      "expected_charge": 0,
+      "mopac_charge": 0,
+      "mopac_message": "NO CHARGES FOUND"
+    },
+    {
+      "molecule": "lidocaine_conjugate_acid",
+      "smiles": "CC[NH+](CC)CC(=O)Nc1c(C)cccc1C",
+      "expected_charge": 1,
+      "mopac_charge": 1,
+      "mopac_message": "charged atoms printed"
+    },
+    {
+      "molecule": "u1_dimethylphenyl_isocyanide",
+      "smiles": "Cc1cccc(C)c1[N+]#[C-]",
+      "expected_charge": 0,
+      "mopac_charge": 0,
+      "mopac_message": "NO CHARGES FOUND"
+    },
+    {
+      "molecule": "u1_formaldehyde",
+      "smiles": "C=O",
+      "expected_charge": 0,
+      "mopac_charge": 0,
+      "mopac_message": "NO CHARGES FOUND"
+    },
+    {
+      "molecule": "u1_acid",
+      "smiles": "O=C(O)c1ccccc1CO",
+      "expected_charge": 0,
+      "mopac_charge": 0,
+      "mopac_message": "NO CHARGES FOUND"
+    },
+    {
+      "molecule": "u1_carboxylate",
+      "smiles": "O=C([O-])c1ccccc1CO",
+      "expected_charge": -1,
+      "mopac_charge": -1,
+      "mopac_message": "charged atoms printed"
+    },
+    {
+      "molecule": "u1_alcoholate",
+      "smiles": "O=C(O)c1ccccc1C[O-]",
+      "expected_charge": -1,
+      "mopac_charge": -1,
+      "mopac_message": "charged atoms printed"
+    },
+    {
+      "molecule": "diethylamine",
+      "smiles": "CCNCC",
+      "expected_charge": 0,
+      "mopac_charge": 0,
+      "mopac_message": "NO CHARGES FOUND"
+    },
+    {
+      "molecule": "diethylammonium",
+      "smiles": "CC[NH2+]CC",
+      "expected_charge": 1,
+      "mopac_charge": 1,
+      "mopac_message": "charged atoms printed"
+    }
+  ],
+  "mopac_oh_pka": [
+    {
+      "atom_number": 12,
+      "site": "carboxylic_OH",
+      "mopac_pka": 3.487
+    },
+    {
+      "atom_number": 19,
+      "site": "benzylic_alcohol_OH",
+      "mopac_pka": 12.336
+    }
+  ],
+  "conclusion_scope": [
+    "MOPAC pKa is reported for the two O-H sites only.",
+    "MOPAC pKa does not provide the N-H pKa of diethylammonium, so this run alone cannot calculate a U1 proton-transfer equilibrium.",
+    "U1 is a multicomponent coupling, not a demonstrated pre-deprotonation step; acid-base speciation can affect amine nucleophilicity.",
+    "These predictions do not establish reaction yield, kinetics, or experimental feasibility."
+  ]
+}

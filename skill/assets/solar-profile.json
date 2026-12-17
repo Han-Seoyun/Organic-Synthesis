@@ -1,0 +1,9 @@
+{
+  "model": "solar-mini-4-5-261203",
+  "author": "Upstage Solar Mini 4.5",
+  "reasoning_effort": "max",
+  "context": "provider_maximum",
+  "context_window": "512K",
+  "max_output": "128K",
+  "source": "https://console.upstage.ai/docs/models/solar-mini-4-5"
+}

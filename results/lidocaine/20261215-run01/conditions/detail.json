@@ -1,0 +1,1266 @@
+{
+  "S1": {
+    "condition_components": [
+      "ClCCl"
+    ],
+    "selected_askcos": {
+      "model": "v2_fp",
+      "candidate": {
+        "agents": [
+          {
+            "smi_or_name": "Cc1cccc(C)c1N",
+            "role": "REACTANT",
+            "amt": 1.0
+          },
+          {
+            "smi_or_name": "O=C(Cl)CCl",
+            "role": "REACTANT",
+            "amt": 1.0368232727050781
+          },
+          {
+            "smi_or_name": "ClCCl",
+            "amt": 19.634458541870117
+          }
+        ],
+        "temperature": 276.42551102042194,
+        "score": 0.03444700159485814
+      }
+    },
+    "parrot_candidates": [
+      {
+        "rxn_smiles": "Cc1cccc(C)c1N.O=C(Cl)CCl>>Cc1cccc(C)c1NC(=O)CCl",
+        "top-k": "top-1",
+        "catalyst1": "",
+        "solvent1": "ClCCl",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-1.2196"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-2",
+        "catalyst1": "",
+        "solvent1": "CCOC(C)=O",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-2.9246"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-3",
+        "catalyst1": "",
+        "solvent1": "CCOC(C)=O",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-3.6563"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-4",
+        "catalyst1": "",
+        "solvent1": "CC(C)=O",
+        "solvent2": "O",
+        "reagent1": "CC(=O)[O-].[Na+]",
+        "reagent2": "[EOS]",
+        "scores": "-3.7385"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-5",
+        "catalyst1": "",
+        "solvent1": "CC(C)=O",
+        "solvent2": "O",
+        "reagent1": "O=C([O-])[O-].[Na+].[Na+]",
+        "reagent2": "[EOS]",
+        "scores": "-4.2229"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-6",
+        "catalyst1": "",
+        "solvent1": "CC(C)=O",
+        "solvent2": "O",
+        "reagent1": "O=C([O-])[O-].[K+].[K+]",
+        "reagent2": "[EOS]",
+        "scores": "-5.1298"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-7",
+        "catalyst1": "CN(C)c1ccncc1",
+        "solvent1": "ClCCl",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-6.0908"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-8",
+        "catalyst1": "",
+        "solvent1": "CCOC(C)=O",
+        "solvent2": "",
+        "reagent1": "O=C([O-])O.[Na+]",
+        "reagent2": "[EOS]",
+        "scores": "-7.1028"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-9",
+        "catalyst1": "",
+        "solvent1": "ClCCl",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-8.1334"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-10",
+        "catalyst1": "CN(C)c1ccncc1",
+        "solvent1": "CCOC(C)=O",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-9.1559"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-11",
+        "catalyst1": "CN(C)c1ccncc1",
+        "solvent1": "C1CCOC1",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-9.2506"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-12",
+        "catalyst1": "CN(C)c1ccncc1",
+        "solvent1": "CCOC(C)=O",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-10.3399"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-13",
+        "catalyst1": "",
+        "solvent1": "ClCCl",
+        "solvent2": "",
+        "reagent1": "CCN(CC)CC",
+        "reagent2": "",
+        "scores": "-10.3964"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-14",
+        "catalyst1": "CN(C)c1ccncc1",
+        "solvent1": "ClCCl",
+        "solvent2": "",
+        "reagent1": "CCN(CC)CC",
+        "reagent2": "",
+        "scores": "-11.1085"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-15",
+        "catalyst1": "CN(C)c1ccncc1",
+        "solvent1": "C1CCOC1",
+        "solvent2": "",
+        "reagent1": "CCN(CC)CC",
+        "reagent2": "",
+        "scores": "-12.2886"
+      }
+    ]
+  },
+  "S2": {
+    "condition_components": [
+      "CCO"
+    ],
+    "selected_askcos": {
+      "model": "v2_fp",
+      "candidate": {
+        "agents": [
+          {
+            "smi_or_name": "CCNCC",
+            "role": "REACTANT",
+            "amt": 2.09114670753479
+          },
+          {
+            "smi_or_name": "Cc1cccc(C)c1NC(=O)CCl",
+            "role": "REACTANT",
+            "amt": 1.0
+          },
+          {
+            "smi_or_name": "CCO",
+            "amt": 16.535673141479492
+          }
+        ],
+        "temperature": 333.76491183042526,
+        "score": 0.04047277302871244
+      }
+    },
+    "parrot_candidates": [
+      {
+        "rxn_smiles": "CCNCC.Cc1cccc(C)c1NC(=O)CCl>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "top-k": "top-1",
+        "catalyst1": "",
+        "solvent1": "CCO",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-1.822"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-2",
+        "catalyst1": "",
+        "solvent1": "CC#N",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-2.0474"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-3",
+        "catalyst1": "",
+        "solvent1": "CCOCC",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-2.3766"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-4",
+        "catalyst1": "",
+        "solvent1": "CCOCC",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-3.9933"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-5",
+        "catalyst1": "",
+        "solvent1": "CC#N",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-5.5233"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-6",
+        "catalyst1": "",
+        "solvent1": "CC#N",
+        "solvent2": "",
+        "reagent1": "O=C([O-])[O-].[K+].[K+]",
+        "reagent2": "[EOS]",
+        "scores": "-6.687"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-7",
+        "catalyst1": "",
+        "solvent1": "CCO",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-7.2672"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-8",
+        "catalyst1": "",
+        "solvent1": "CCOCC",
+        "solvent2": "",
+        "reagent1": "Cl",
+        "reagent2": "[EOS]",
+        "scores": "-7.8628"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-9",
+        "catalyst1": "Cl",
+        "solvent1": "CCO",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-9.3013"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-10",
+        "catalyst1": "Cl",
+        "solvent1": "CCOCC",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-9.3836"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-11",
+        "catalyst1": "Cl",
+        "solvent1": "CCOCC",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-9.4237"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-12",
+        "catalyst1": "Cl",
+        "solvent1": "CC#N",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-9.5049"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-13",
+        "catalyst1": "Cl",
+        "solvent1": "CC#N",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-9.5952"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-14",
+        "catalyst1": "",
+        "solvent1": "CCO",
+        "solvent2": "",
+        "reagent1": "O=C([O-])O.[Na+]",
+        "reagent2": "[EOS]",
+        "scores": "-10.2768"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-15",
+        "catalyst1": "Cl",
+        "solvent1": "CCO",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-11.837"
+      }
+    ]
+  },
+  "U1": {
+    "condition_components": [],
+    "selected_askcos": {
+      "model": "v2_fp",
+      "candidate": {
+        "agents": [
+          {
+            "smi_or_name": "Cc1cccc(C)c1[N+]#[C-]",
+            "role": "REACTANT",
+            "amt": 1.0
+          },
+          {
+            "smi_or_name": "CCNCC",
+            "role": "REACTANT",
+            "amt": 1.3759504556655884
+          },
+          {
+            "smi_or_name": "C=O",
+            "role": "REACTANT",
+            "amt": 1.4786791801452637
+          },
+          {
+            "smi_or_name": "O=C(O)c1ccccc1CO",
+            "role": "REACTANT",
+            "amt": 1.0
+          }
+        ],
+        "temperature": 307.1992550253868,
+        "score": 0.052319277077913284
+      }
+    },
+    "parrot_candidates": [
+      {
+        "rxn_smiles": "C=O.CCNCC.O=C(O)c1ccccc1CO.[C-]#[N+]c1c(C)cccc1C>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "top-k": "top-1",
+        "catalyst1": "",
+        "solvent1": "ClCCCl",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-1.5431"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-2",
+        "catalyst1": "",
+        "solvent1": "COCCOC",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-1.7549"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-3",
+        "catalyst1": "",
+        "solvent1": "C1COCCO1",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-2.1255"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-4",
+        "catalyst1": "",
+        "solvent1": "COCCOC",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-3.004"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-5",
+        "catalyst1": "",
+        "solvent1": "ClCCCl",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-4.7643"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-6",
+        "catalyst1": "",
+        "solvent1": "C1COCCO1",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-7.0892"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-7",
+        "catalyst1": "CN(C)c1ccncc1",
+        "solvent1": "ClCCCl",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-7.3044"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-8",
+        "catalyst1": "CN(C)c1ccncc1",
+        "solvent1": "O",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-8.1821"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-9",
+        "catalyst1": "CN(C)c1ccncc1",
+        "solvent1": "",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-8.4302"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-10",
+        "catalyst1": "CN(C)c1ccncc1",
+        "solvent1": "ClCCCl",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-9.3738"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-11",
+        "catalyst1": "",
+        "solvent1": "ClCCCl",
+        "solvent2": "",
+        "reagent1": "Cl",
+        "reagent2": "[EOS]",
+        "scores": "-10.247"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-12",
+        "catalyst1": "",
+        "solvent1": "C1COCCO1",
+        "solvent2": "",
+        "reagent1": "Cl",
+        "reagent2": "[EOS]",
+        "scores": "-13.4283"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-13",
+        "catalyst1": "CN(C)c1ccncc1",
+        "solvent1": "",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-13.6314"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-14",
+        "catalyst1": "",
+        "solvent1": "COCCOC",
+        "solvent2": "",
+        "reagent1": "O=C([O-])O.[Na+]",
+        "reagent2": "[EOS]",
+        "scores": "-13.7805"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-15",
+        "catalyst1": "CN(C)c1ccncc1",
+        "solvent1": "O",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-15.7838"
+      }
+    ]
+  },
+  "A2": {
+    "condition_components": [
+      "Cc1ccccc1"
+    ],
+    "selected_askcos": {
+      "model": "v2_fp",
+      "candidate": {
+        "agents": [
+          {
+            "smi_or_name": "CCNCC",
+            "role": "REACTANT",
+            "amt": 1.9498581886291504
+          },
+          {
+            "smi_or_name": "O=C(Cl)CCl",
+            "role": "REACTANT",
+            "amt": 1.1601622104644775
+          },
+          {
+            "smi_or_name": "Cc1cccc(C)c1N",
+            "role": "REACTANT",
+            "amt": 1.0
+          },
+          {
+            "smi_or_name": "Cc1ccccc1",
+            "amt": 16.206056594848633
+          }
+        ],
+        "temperature": 322.5759188354015,
+        "score": 0.011251351074463178
+      }
+    },
+    "parrot_candidates": [
+      {
+        "rxn_smiles": "CCNCC.Cc1cccc(C)c1N.O=C(Cl)CCl>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "top-k": "top-1",
+        "catalyst1": "",
+        "solvent1": "Cc1ccccc1",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-1.7996"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-2",
+        "catalyst1": "",
+        "solvent1": "ClCCl",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-1.8623"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-3",
+        "catalyst1": "",
+        "solvent1": "C1CCOC1",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-2.3388"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-4",
+        "catalyst1": "",
+        "solvent1": "C1CCOC1",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-3.446"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-5",
+        "catalyst1": "",
+        "solvent1": "C1CCOC1",
+        "solvent2": "",
+        "reagent1": "CCN(CC)CC",
+        "reagent2": "[EOS]",
+        "scores": "-4.596"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-6",
+        "catalyst1": "CN(C)c1ccncc1",
+        "solvent1": "ClCCl",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-6.756"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-7",
+        "catalyst1": "",
+        "solvent1": "Cc1ccccc1",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-6.8071"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-8",
+        "catalyst1": "",
+        "solvent1": "ClCCl",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-8.779"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-9",
+        "catalyst1": "CN(C)c1ccncc1",
+        "solvent1": "Cc1ccccc1",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-9.0928"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-10",
+        "catalyst1": "CN(C)c1ccncc1",
+        "solvent1": "C1CCOC1",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-9.2273"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-11",
+        "catalyst1": "CN(C)c1ccncc1",
+        "solvent1": "Cc1ccccc1",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-9.2934"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-12",
+        "catalyst1": "CN(C)c1ccncc1",
+        "solvent1": "C1CCOC1",
+        "solvent2": "",
+        "reagent1": "CCN(CC)CC",
+        "reagent2": "",
+        "scores": "-10.3006"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-13",
+        "catalyst1": "",
+        "solvent1": "ClCCl",
+        "solvent2": "",
+        "reagent1": "CCN(CC)CC",
+        "reagent2": "",
+        "scores": "-10.6706"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-14",
+        "catalyst1": "CN(C)c1ccncc1",
+        "solvent1": "C1CCOC1",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-11.0092"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-15",
+        "catalyst1": "",
+        "solvent1": "Cc1ccccc1",
+        "solvent2": "",
+        "reagent1": "O=C([O-])O.[Na+]",
+        "reagent2": "[EOS]",
+        "scores": "-11.0437"
+      }
+    ]
+  },
+  "A3": {
+    "condition_components": [
+      "Cc1ccccc1"
+    ],
+    "selected_askcos": {
+      "model": "v2_fp",
+      "candidate": {
+        "agents": [
+          {
+            "smi_or_name": "Cc1cccc(C)c1N",
+            "role": "REACTANT",
+            "amt": 1.0076756477355957
+          },
+          {
+            "smi_or_name": "CCOC(=O)CN(CC)CC",
+            "role": "REACTANT",
+            "amt": 1.0
+          },
+          {
+            "smi_or_name": "Cc1ccccc1",
+            "amt": 17.85772705078125
+          }
+        ],
+        "temperature": 316.2716517627239,
+        "score": 0.1793116049588015
+      }
+    },
+    "parrot_candidates": [
+      {
+        "rxn_smiles": "CCOC(=O)CN(CC)CC.Cc1cccc(C)c1N>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "top-k": "top-1",
+        "catalyst1": "",
+        "solvent1": "C1CCOC1",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-1.3996"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-2",
+        "catalyst1": "",
+        "solvent1": "c1ccncc1",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-1.9268"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-3",
+        "catalyst1": "",
+        "solvent1": "ClCCl",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-2.0581"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-4",
+        "catalyst1": "",
+        "solvent1": "C1CCOC1",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-3.9072"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-5",
+        "catalyst1": "",
+        "solvent1": "C1CCOC1",
+        "solvent2": "",
+        "reagent1": "[Li]CCCC",
+        "reagent2": "",
+        "scores": "-5.1971"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-6",
+        "catalyst1": "",
+        "solvent1": "c1ccncc1",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-6.0844"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-7",
+        "catalyst1": "CN(C)c1ccncc1",
+        "solvent1": "c1ccncc1",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-6.9741"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-8",
+        "catalyst1": "",
+        "solvent1": "c1ccncc1",
+        "solvent2": "",
+        "reagent1": "Cl",
+        "reagent2": "[EOS]",
+        "scores": "-7.0634"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-9",
+        "catalyst1": "CN(C)c1ccncc1",
+        "solvent1": "C1CCOC1",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-7.5241"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-10",
+        "catalyst1": "CN(C)c1ccncc1",
+        "solvent1": "ClCCl",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-7.5709"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-11",
+        "catalyst1": "",
+        "solvent1": "ClCCl",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-9.0154"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-12",
+        "catalyst1": "",
+        "solvent1": "ClCCl",
+        "solvent2": "",
+        "reagent1": "[Cl-].[NH4+]",
+        "reagent2": "[EOS]",
+        "scores": "-11.5517"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-13",
+        "catalyst1": "CN(C)c1ccncc1",
+        "solvent1": "C1CCOC1",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-11.6382"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-14",
+        "catalyst1": "CN(C)c1ccncc1",
+        "solvent1": "C1CCOC1",
+        "solvent2": "",
+        "reagent1": "[Li]CCCC",
+        "reagent2": "",
+        "scores": "-12.7672"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-15",
+        "catalyst1": "CN(C)c1ccncc1",
+        "solvent1": "ClCCl",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "",
+        "scores": "-14.128"
+      }
+    ]
+  },
+  "A4": {
+    "condition_components": [
+      "Cc1ccccc1"
+    ],
+    "selected_askcos": {
+      "model": "v2_fp",
+      "candidate": {
+        "agents": [
+          {
+            "smi_or_name": "CCNCC",
+            "role": "REACTANT",
+            "amt": 1.7419737577438354
+          },
+          {
+            "smi_or_name": "Cc1cccc(C)c1NC(=O)CBr",
+            "role": "REACTANT",
+            "amt": 1.0
+          },
+          {
+            "smi_or_name": "Cc1ccccc1",
+            "amt": 25.459583282470703
+          }
+        ],
+        "temperature": 318.9532641470432,
+        "score": 0.04168680247165657
+      }
+    },
+    "parrot_candidates": [
+      {
+        "rxn_smiles": "CCNCC.Cc1cccc(C)c1NC(=O)CBr>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "top-k": "top-1",
+        "catalyst1": "",
+        "solvent1": "ClCCl",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-1.6604"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-2",
+        "catalyst1": "",
+        "solvent1": "CCOCC",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-1.7688"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-3",
+        "catalyst1": "",
+        "solvent1": "CCOCC",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-3.0194"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-4",
+        "catalyst1": "",
+        "solvent1": "CC#N",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-3.0659"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-5",
+        "catalyst1": "",
+        "solvent1": "CC#N",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-5.8631"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-6",
+        "catalyst1": "",
+        "solvent1": "CC#N",
+        "solvent2": "",
+        "reagent1": "O=C([O-])[O-].[K+].[K+]",
+        "reagent2": "[EOS]",
+        "scores": "-6.4817"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-7",
+        "catalyst1": "",
+        "solvent1": "CCOCC",
+        "solvent2": "",
+        "reagent1": "Cl",
+        "reagent2": "[EOS]",
+        "scores": "-8.1695"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-8",
+        "catalyst1": "Cl",
+        "solvent1": "CCOCC",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-9.0619"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-9",
+        "catalyst1": "",
+        "solvent1": "ClCCl",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-9.4435"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-10",
+        "catalyst1": "Cl",
+        "solvent1": "CC#N",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-10.0214"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-11",
+        "catalyst1": "Cl",
+        "solvent1": "",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-10.323"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-12",
+        "catalyst1": "Cl",
+        "solvent1": "CCOCC",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-10.9439"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-13",
+        "catalyst1": "Cl",
+        "solvent1": "CC#N",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-11.408"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-14",
+        "catalyst1": "",
+        "solvent1": "ClCCl",
+        "solvent2": "",
+        "reagent1": "CCN(CC)CC",
+        "reagent2": "",
+        "scores": "-11.6793"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-15",
+        "catalyst1": "Cl",
+        "solvent1": "",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-12.4351"
+      }
+    ]
+  },
+  "A5": {
+    "condition_components": [
+      "CCO"
+    ],
+    "selected_askcos": {
+      "model": "v2_fp",
+      "candidate": {
+        "agents": [
+          {
+            "smi_or_name": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O",
+            "role": "REACTANT",
+            "amt": 1.0
+          },
+          {
+            "smi_or_name": "CCO",
+            "amt": 34.00783920288086
+          }
+        ],
+        "temperature": 314.12728010416026,
+        "score": 0.08297198344509216
+      }
+    },
+    "parrot_candidates": [
+      {
+        "rxn_smiles": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+        "top-k": "top-1",
+        "catalyst1": "",
+        "solvent1": "C1CCOC1",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-1.0707"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-2",
+        "catalyst1": "[Pd]",
+        "solvent1": "CCO",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-2.3458"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-3",
+        "catalyst1": "[Pd]",
+        "solvent1": "CO",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-2.7772"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-4",
+        "catalyst1": "",
+        "solvent1": "O",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-2.7779"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-5",
+        "catalyst1": "",
+        "solvent1": "ClCCl",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-3.5282"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-6",
+        "catalyst1": "[Pd]",
+        "solvent1": "C1CCOC1",
+        "solvent2": "",
+        "reagent1": "",
+        "reagent2": "[EOS]",
+        "scores": "-4.2206"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-7",
+        "catalyst1": "",
+        "solvent1": "C1CCOC1",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-4.582"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-8",
+        "catalyst1": "",
+        "solvent1": "C1CCOC1",
+        "solvent2": "",
+        "reagent1": "Cl",
+        "reagent2": "[EOS]",
+        "scores": "-6.5445"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-9",
+        "catalyst1": "[Pd]",
+        "solvent1": "CCO",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-6.9551"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-10",
+        "catalyst1": "[Pd]",
+        "solvent1": "CO",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-7.3778"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-11",
+        "catalyst1": "[Pd]",
+        "solvent1": "C1CCOC1",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-8.4904"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-12",
+        "catalyst1": "",
+        "solvent1": "ClCCl",
+        "solvent2": "",
+        "reagent1": "[EOS]",
+        "reagent2": "[EOS]",
+        "scores": "-9.6559"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-13",
+        "catalyst1": "[Pd]",
+        "solvent1": "CCO",
+        "solvent2": "",
+        "reagent1": "[H][H]",
+        "reagent2": "[EOS]",
+        "scores": "-9.8327"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-14",
+        "catalyst1": "[Pd]",
+        "solvent1": "CO",
+        "solvent2": "",
+        "reagent1": "[H][H]",
+        "reagent2": "[EOS]",
+        "scores": "-10.3122"
+      },
+      {
+        "rxn_smiles": "",
+        "top-k": "top-15",
+        "catalyst1": "[Pd]",
+        "solvent1": "C1CCOC1",
+        "solvent2": "",
+        "reagent1": "[H][H]",
+        "reagent2": "[EOS]",
+        "scores": "-10.6668"
+      }
+    ]
+  }
+}

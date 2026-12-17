@@ -1,0 +1,33 @@
+{
+  "id": "7aa0761f-ac89-4432-af7e-bf9023e7b3ac",
+  "object": "chat.completion",
+  "created": 1797342365,
+  "model": "solar-pro4-260806",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"rationale\": \"리도카인 유리염기는 두 개의 질소 환경과 입체적으로 혼잡한 2,6-다이메틸아닐리드 골격을 함께 가져, 아미드 결합 형성, 친핵성 치환, 다성분 반응 등 여러 결합 형성 전략을 비교하기에 적합하다. 표적은 PubChem CID 3676, SMILES `CCN(CC)CC(=O)Nc1c(C)cccc1C`, 형식전하 0이며 염산염이나 양성자화 구조는 이번 분석 범위에서 제외한다[1].\",\n  \"cap1\": \"그림 1. 문헌 경로 S1과 S2의 반응 유형[2], 전구체 준비가 생략된 Ugi 총괄 반응 U1[3].\",\n  \"search\": \"AiZynthFinder[4]는 100회 탐색을 수행해 49개 후보를 반환했고, 그중 출발물질이 재고 목록에 있는 23개를 표시했으며 5개 경로를 추출했다. 추출한 경로의 정방향 생성물 구조는 목표 SMILES와 일치했지만, 이는 그래프 수준의 일치이며 실제 합성 성공이나 실험실 수율을 뜻하지 않는다. A1은 S2와 동일한 단계이므로 경로 비교에서 S2를 두 번 세지 않는다.\",\n  \"intro2\": \"A2는 세 성분을 하나의 반응으로 표현하고 A5는 이미 표적 골격의 상당 부분을 포함한 복잡한 전구체에서 출발하므로, 단계 수만 보고 경로의 실용성을 해석하면 안 된다. 이런 표현 차이는 단계 수 비교와 경로 다양성 평가에서 별도로 고려해야 한다.\",\n  \"cap2\": \"그림 2. A2~A5 네 경로만 있다. A1은 그림 1의 S2에 해당한다.\",\n  \"cap3\": \"그림 3. 독립 SynthEx 후보 1의 반응물 이름과 아마이드 결합 형성. 전구체 확보는 미확인.\",\n  \"synthesis\": \"AiZynthFinder 보완 없이 Gemini 3.1 Flash-Lite로 수행한 SynthEx[5]에서는 세 전략 중 둘이 경로를 제안했다. 후보 2는 정방향 S1→S2와 동일한 순서를 보였고 후보 3은 시간 초과로 종료되었다. 이 실행은 검증 목적의 처리이며, 후보 1의 전구체 확보, 상세 조건, 수율은 별도로 확인되지 않았다.\",\n  \"h3\": \"반응 조건과 수율\",\n  \"cap4\": \"그림 4. 일곱 단계의 ASKCOS v2 예측 온도와 모델별 1순위 추천 물질, 금색 S2. DCM, THF, DCE, EtOH, N/A 뜻.\",\n  \"conditions\": \"S2에서 ASKCOS v2 지문 기반 FP는 에탄올을 60.61 °C로, Graph는 디클로로메탄을 3.43 °C로 제안했고 Parrot은 에탄올을 1순위로 추천했다. ASKCOS v1의 온도 단위 해석에는 한계가 있어[6,7] 같은 단계라도 모델별 조건 해석이 달라질 수 있다.\",\n  \"cap5\": \"그림 5. DRFP 입력 조건별 수율 비교와 검증 산점도. U1 FP 추가 물질 미제공. pp는 퍼센트포인트.\",\n  \"yields\": \"Parrot 추천을 반영한 DRFP + ExtraTrees[9] 예측은 S1 63.30%, S2 66.97%이며 온도 입력은 제외했다. 검증 3,199건에서 MAE 20.51%p, R² 0.078로 근소한 예측 차이를 경로 순위 판단에 쓰기 어렵다. Yield-BERT[8]는 역변환 정보가 없어 %로 환산하지 않았다.\",\n  \"cap7\": \"그림 7. 왼쪽은 EPI Suite MPBPWIN 순물질 녹는점과 끓는점, 오른쪽은 MOPAC PM7로 계산한 S1 중간체와 리도카인의 원자별 부분 전하.\",\n  \"benchmark\": \"같은 자료로 각 하네스를 1회씩 실행한 결과, Pi는 S1과 S2의 세 항목을 혼동했고 Feynman은 JSON 코드 블록을 제거해야 했다. 이 비교는 자료 추출 능력을 본 것이며 전체 보고서 재현과는 구분한다.\",\n  \"conclusion\": \"우선 검토할 경로는 문헌과 SynthEx 후보 2가 모두 지지하는 S1→S2이며, A1은 S2만 뒷받침한다. 후보 1의 전구체 확보, 모델 간 온도 불일치, 수율 예측의 큰 검증 오차를 함께 고려하면 이 결과는 실험 검증으로 이어져야 한다.\",\n  \"method\": \"입력은 skill/lidocaine/inputs와 skill/lidocaine/bonus에 두었고, 스킬 지침에 따라 Upstage Solar Pro 4가 본문과 그림 문구를 작성했으며 Python으로 시각화를 생성했다.\"\n}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 42963,
+    "completion_tokens": 930,
+    "total_tokens": 43893,
+    "prompt_tokens_details": {
+      "cached_tokens": 40320,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "system_fingerprint": null
+}

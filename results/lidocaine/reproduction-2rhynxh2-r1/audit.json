@@ -1,0 +1,15 @@
+{
+  "checks": {
+    "attribution": true,
+    "bonus": true,
+    "chronology": true,
+    "conclusion": true,
+    "conditions": true,
+    "harness": true,
+    "presentation": true,
+    "scope": true,
+    "style": true,
+    "yields": true
+  },
+  "issues": []
+}

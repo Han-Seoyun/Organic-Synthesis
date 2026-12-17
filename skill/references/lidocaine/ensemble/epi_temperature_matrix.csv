@@ -1,0 +1,99 @@
+step_id,condition_model,temperature_c,compound_id,compound_name,pure_phase,margin_above_melting_c,margin_below_boiling_c,melting_point_type,boiling_point_type
+S1,ASKCOS v2 FP,3.28,lidocaine,Lidocaine free base,solid,-65.22,383.55120727539065,EVIDENCE,ESTIMATED
+S1,ASKCOS v2 FP,3.28,s1_intermediate,"2-chloro-N-(2,6-dimethylphenyl)acetamide",solid,-130.5694415283203,368.91473266601565,ESTIMATED,ESTIMATED
+S1,ASKCOS v2 FP,3.28,dimethylaniline,"2,6-dimethylaniline",solid,-7.92,211.72,EVIDENCE,EVIDENCE
+S1,ASKCOS v2 FP,3.28,chloroacetyl_chloride,Chloroacetyl chloride,liquid,25.28,102.72,EVIDENCE,EVIDENCE
+S1,ASKCOS v2 FP,3.28,diethylamine,Diethylamine,liquid,53.28,52.22,EVIDENCE,EVIDENCE
+S1,ASKCOS v2 FP,3.28,dcm,Dichloromethane,liquid,98.38,36.72,EVIDENCE,EVIDENCE
+S1,ASKCOS v2 FP,3.28,ethanol,Ethanol,liquid,117.38,74.92,EVIDENCE,EVIDENCE
+S1,ASKCOS v2 Graph,-0.24,lidocaine,Lidocaine free base,solid,-68.74,387.07120727539063,EVIDENCE,ESTIMATED
+S1,ASKCOS v2 Graph,-0.24,s1_intermediate,"2-chloro-N-(2,6-dimethylphenyl)acetamide",solid,-134.08944152832032,372.43473266601563,ESTIMATED,ESTIMATED
+S1,ASKCOS v2 Graph,-0.24,dimethylaniline,"2,6-dimethylaniline",solid,-11.44,215.24,EVIDENCE,EVIDENCE
+S1,ASKCOS v2 Graph,-0.24,chloroacetyl_chloride,Chloroacetyl chloride,liquid,21.76,106.24,EVIDENCE,EVIDENCE
+S1,ASKCOS v2 Graph,-0.24,diethylamine,Diethylamine,liquid,49.76,55.74,EVIDENCE,EVIDENCE
+S1,ASKCOS v2 Graph,-0.24,dcm,Dichloromethane,liquid,94.86,40.24,EVIDENCE,EVIDENCE
+S1,ASKCOS v2 Graph,-0.24,ethanol,Ethanol,liquid,113.86,78.44,EVIDENCE,EVIDENCE
+S2,ASKCOS v2 FP,60.61,lidocaine,Lidocaine free base,solid,-7.890000000000001,326.2212072753906,EVIDENCE,ESTIMATED
+S2,ASKCOS v2 FP,60.61,s1_intermediate,"2-chloro-N-(2,6-dimethylphenyl)acetamide",solid,-73.23944152832031,311.5847326660156,ESTIMATED,ESTIMATED
+S2,ASKCOS v2 FP,60.61,dimethylaniline,"2,6-dimethylaniline",liquid,49.41,154.39,EVIDENCE,EVIDENCE
+S2,ASKCOS v2 FP,60.61,chloroacetyl_chloride,Chloroacetyl chloride,liquid,82.61,45.39,EVIDENCE,EVIDENCE
+S2,ASKCOS v2 FP,60.61,diethylamine,Diethylamine,gas,110.61,-5.109999999999999,EVIDENCE,EVIDENCE
+S2,ASKCOS v2 FP,60.61,dcm,Dichloromethane,gas,155.70999999999998,-20.61,EVIDENCE,EVIDENCE
+S2,ASKCOS v2 FP,60.61,ethanol,Ethanol,liquid,174.70999999999998,17.590000000000003,EVIDENCE,EVIDENCE
+S2,ASKCOS v2 Graph,3.43,lidocaine,Lidocaine free base,solid,-65.07,383.4012072753906,EVIDENCE,ESTIMATED
+S2,ASKCOS v2 Graph,3.43,s1_intermediate,"2-chloro-N-(2,6-dimethylphenyl)acetamide",solid,-130.4194415283203,368.7647326660156,ESTIMATED,ESTIMATED
+S2,ASKCOS v2 Graph,3.43,dimethylaniline,"2,6-dimethylaniline",solid,-7.77,211.57,EVIDENCE,EVIDENCE
+S2,ASKCOS v2 Graph,3.43,chloroacetyl_chloride,Chloroacetyl chloride,liquid,25.43,102.57,EVIDENCE,EVIDENCE
+S2,ASKCOS v2 Graph,3.43,diethylamine,Diethylamine,liquid,53.43,52.07,EVIDENCE,EVIDENCE
+S2,ASKCOS v2 Graph,3.43,dcm,Dichloromethane,liquid,98.53,36.57,EVIDENCE,EVIDENCE
+S2,ASKCOS v2 Graph,3.43,ethanol,Ethanol,liquid,117.53,74.77,EVIDENCE,EVIDENCE
+U1,ASKCOS v2 FP,34.05,lidocaine,Lidocaine free base,solid,-34.45,352.7812072753906,EVIDENCE,ESTIMATED
+U1,ASKCOS v2 FP,34.05,s1_intermediate,"2-chloro-N-(2,6-dimethylphenyl)acetamide",solid,-99.79944152832032,338.1447326660156,ESTIMATED,ESTIMATED
+U1,ASKCOS v2 FP,34.05,dimethylaniline,"2,6-dimethylaniline",liquid,22.849999999999998,180.95,EVIDENCE,EVIDENCE
+U1,ASKCOS v2 FP,34.05,chloroacetyl_chloride,Chloroacetyl chloride,liquid,56.05,71.95,EVIDENCE,EVIDENCE
+U1,ASKCOS v2 FP,34.05,diethylamine,Diethylamine,liquid,84.05,21.450000000000003,EVIDENCE,EVIDENCE
+U1,ASKCOS v2 FP,34.05,dcm,Dichloromethane,liquid,129.14999999999998,5.950000000000003,EVIDENCE,EVIDENCE
+U1,ASKCOS v2 FP,34.05,ethanol,Ethanol,liquid,148.14999999999998,44.150000000000006,EVIDENCE,EVIDENCE
+U1,ASKCOS v2 Graph,14.56,lidocaine,Lidocaine free base,solid,-53.94,372.2712072753906,EVIDENCE,ESTIMATED
+U1,ASKCOS v2 Graph,14.56,s1_intermediate,"2-chloro-N-(2,6-dimethylphenyl)acetamide",solid,-119.28944152832031,357.6347326660156,ESTIMATED,ESTIMATED
+U1,ASKCOS v2 Graph,14.56,dimethylaniline,"2,6-dimethylaniline",liquid,3.360000000000001,200.44,EVIDENCE,EVIDENCE
+U1,ASKCOS v2 Graph,14.56,chloroacetyl_chloride,Chloroacetyl chloride,liquid,36.56,91.44,EVIDENCE,EVIDENCE
+U1,ASKCOS v2 Graph,14.56,diethylamine,Diethylamine,liquid,64.56,40.94,EVIDENCE,EVIDENCE
+U1,ASKCOS v2 Graph,14.56,dcm,Dichloromethane,liquid,109.66,25.439999999999998,EVIDENCE,EVIDENCE
+U1,ASKCOS v2 Graph,14.56,ethanol,Ethanol,liquid,128.66,63.64,EVIDENCE,EVIDENCE
+A2,ASKCOS v2 FP,49.43,lidocaine,Lidocaine free base,solid,-19.07,337.4012072753906,EVIDENCE,ESTIMATED
+A2,ASKCOS v2 FP,49.43,s1_intermediate,"2-chloro-N-(2,6-dimethylphenyl)acetamide",solid,-84.4194415283203,322.7647326660156,ESTIMATED,ESTIMATED
+A2,ASKCOS v2 FP,49.43,dimethylaniline,"2,6-dimethylaniline",liquid,38.230000000000004,165.57,EVIDENCE,EVIDENCE
+A2,ASKCOS v2 FP,49.43,chloroacetyl_chloride,Chloroacetyl chloride,liquid,71.43,56.57,EVIDENCE,EVIDENCE
+A2,ASKCOS v2 FP,49.43,diethylamine,Diethylamine,liquid,99.43,6.07,EVIDENCE,EVIDENCE
+A2,ASKCOS v2 FP,49.43,dcm,Dichloromethane,gas,144.53,-9.43,EVIDENCE,EVIDENCE
+A2,ASKCOS v2 FP,49.43,ethanol,Ethanol,liquid,163.53,28.770000000000003,EVIDENCE,EVIDENCE
+A2,ASKCOS v2 Graph,1.29,lidocaine,Lidocaine free base,solid,-67.21,385.5412072753906,EVIDENCE,ESTIMATED
+A2,ASKCOS v2 Graph,1.29,s1_intermediate,"2-chloro-N-(2,6-dimethylphenyl)acetamide",solid,-132.55944152832032,370.9047326660156,ESTIMATED,ESTIMATED
+A2,ASKCOS v2 Graph,1.29,dimethylaniline,"2,6-dimethylaniline",solid,-9.91,213.71,EVIDENCE,EVIDENCE
+A2,ASKCOS v2 Graph,1.29,chloroacetyl_chloride,Chloroacetyl chloride,liquid,23.29,104.71,EVIDENCE,EVIDENCE
+A2,ASKCOS v2 Graph,1.29,diethylamine,Diethylamine,liquid,51.29,54.21,EVIDENCE,EVIDENCE
+A2,ASKCOS v2 Graph,1.29,dcm,Dichloromethane,liquid,96.39,38.71,EVIDENCE,EVIDENCE
+A2,ASKCOS v2 Graph,1.29,ethanol,Ethanol,liquid,115.39,76.91,EVIDENCE,EVIDENCE
+A3,ASKCOS v2 FP,43.12,lidocaine,Lidocaine free base,solid,-25.380000000000003,343.7112072753906,EVIDENCE,ESTIMATED
+A3,ASKCOS v2 FP,43.12,s1_intermediate,"2-chloro-N-(2,6-dimethylphenyl)acetamide",solid,-90.72944152832031,329.0747326660156,ESTIMATED,ESTIMATED
+A3,ASKCOS v2 FP,43.12,dimethylaniline,"2,6-dimethylaniline",liquid,31.919999999999998,171.88,EVIDENCE,EVIDENCE
+A3,ASKCOS v2 FP,43.12,chloroacetyl_chloride,Chloroacetyl chloride,liquid,65.12,62.88,EVIDENCE,EVIDENCE
+A3,ASKCOS v2 FP,43.12,diethylamine,Diethylamine,liquid,93.12,12.380000000000003,EVIDENCE,EVIDENCE
+A3,ASKCOS v2 FP,43.12,dcm,Dichloromethane,gas,138.22,-3.1199999999999974,EVIDENCE,EVIDENCE
+A3,ASKCOS v2 FP,43.12,ethanol,Ethanol,liquid,157.22,35.080000000000005,EVIDENCE,EVIDENCE
+A3,ASKCOS v2 Graph,11.8,lidocaine,Lidocaine free base,solid,-56.7,375.0312072753906,EVIDENCE,ESTIMATED
+A3,ASKCOS v2 Graph,11.8,s1_intermediate,"2-chloro-N-(2,6-dimethylphenyl)acetamide",solid,-122.04944152832032,360.3947326660156,ESTIMATED,ESTIMATED
+A3,ASKCOS v2 Graph,11.8,dimethylaniline,"2,6-dimethylaniline",liquid,0.6000000000000014,203.2,EVIDENCE,EVIDENCE
+A3,ASKCOS v2 Graph,11.8,chloroacetyl_chloride,Chloroacetyl chloride,liquid,33.8,94.2,EVIDENCE,EVIDENCE
+A3,ASKCOS v2 Graph,11.8,diethylamine,Diethylamine,liquid,61.8,43.7,EVIDENCE,EVIDENCE
+A3,ASKCOS v2 Graph,11.8,dcm,Dichloromethane,liquid,106.89999999999999,28.2,EVIDENCE,EVIDENCE
+A3,ASKCOS v2 Graph,11.8,ethanol,Ethanol,liquid,125.89999999999999,66.4,EVIDENCE,EVIDENCE
+A4,ASKCOS v2 FP,45.8,lidocaine,Lidocaine free base,solid,-22.700000000000003,341.0312072753906,EVIDENCE,ESTIMATED
+A4,ASKCOS v2 FP,45.8,s1_intermediate,"2-chloro-N-(2,6-dimethylphenyl)acetamide",solid,-88.04944152832032,326.3947326660156,ESTIMATED,ESTIMATED
+A4,ASKCOS v2 FP,45.8,dimethylaniline,"2,6-dimethylaniline",liquid,34.599999999999994,169.2,EVIDENCE,EVIDENCE
+A4,ASKCOS v2 FP,45.8,chloroacetyl_chloride,Chloroacetyl chloride,liquid,67.8,60.2,EVIDENCE,EVIDENCE
+A4,ASKCOS v2 FP,45.8,diethylamine,Diethylamine,liquid,95.8,9.700000000000003,EVIDENCE,EVIDENCE
+A4,ASKCOS v2 FP,45.8,dcm,Dichloromethane,gas,140.89999999999998,-5.799999999999997,EVIDENCE,EVIDENCE
+A4,ASKCOS v2 FP,45.8,ethanol,Ethanol,liquid,159.89999999999998,32.400000000000006,EVIDENCE,EVIDENCE
+A4,ASKCOS v2 Graph,8.05,lidocaine,Lidocaine free base,solid,-60.45,378.7812072753906,EVIDENCE,ESTIMATED
+A4,ASKCOS v2 Graph,8.05,s1_intermediate,"2-chloro-N-(2,6-dimethylphenyl)acetamide",solid,-125.79944152832032,364.1447326660156,ESTIMATED,ESTIMATED
+A4,ASKCOS v2 Graph,8.05,dimethylaniline,"2,6-dimethylaniline",solid,-3.1499999999999986,206.95,EVIDENCE,EVIDENCE
+A4,ASKCOS v2 Graph,8.05,chloroacetyl_chloride,Chloroacetyl chloride,liquid,30.05,97.95,EVIDENCE,EVIDENCE
+A4,ASKCOS v2 Graph,8.05,diethylamine,Diethylamine,liquid,58.05,47.45,EVIDENCE,EVIDENCE
+A4,ASKCOS v2 Graph,8.05,dcm,Dichloromethane,liquid,103.14999999999999,31.95,EVIDENCE,EVIDENCE
+A4,ASKCOS v2 Graph,8.05,ethanol,Ethanol,liquid,122.14999999999999,70.15,EVIDENCE,EVIDENCE
+A5,ASKCOS v2 FP,40.98,lidocaine,Lidocaine free base,solid,-27.520000000000003,345.8512072753906,EVIDENCE,ESTIMATED
+A5,ASKCOS v2 FP,40.98,s1_intermediate,"2-chloro-N-(2,6-dimethylphenyl)acetamide",solid,-92.86944152832032,331.2147326660156,ESTIMATED,ESTIMATED
+A5,ASKCOS v2 FP,40.98,dimethylaniline,"2,6-dimethylaniline",liquid,29.779999999999998,174.02,EVIDENCE,EVIDENCE
+A5,ASKCOS v2 FP,40.98,chloroacetyl_chloride,Chloroacetyl chloride,liquid,62.98,65.02000000000001,EVIDENCE,EVIDENCE
+A5,ASKCOS v2 FP,40.98,diethylamine,Diethylamine,liquid,90.97999999999999,14.520000000000003,EVIDENCE,EVIDENCE
+A5,ASKCOS v2 FP,40.98,dcm,Dichloromethane,gas,136.07999999999998,-0.9799999999999969,EVIDENCE,EVIDENCE
+A5,ASKCOS v2 FP,40.98,ethanol,Ethanol,liquid,155.07999999999998,37.220000000000006,EVIDENCE,EVIDENCE
+A5,ASKCOS v2 Graph,4.86,lidocaine,Lidocaine free base,solid,-63.64,381.9712072753906,EVIDENCE,ESTIMATED
+A5,ASKCOS v2 Graph,4.86,s1_intermediate,"2-chloro-N-(2,6-dimethylphenyl)acetamide",solid,-128.9894415283203,367.3347326660156,ESTIMATED,ESTIMATED
+A5,ASKCOS v2 Graph,4.86,dimethylaniline,"2,6-dimethylaniline",solid,-6.339999999999999,210.14,EVIDENCE,EVIDENCE
+A5,ASKCOS v2 Graph,4.86,chloroacetyl_chloride,Chloroacetyl chloride,liquid,26.86,101.14,EVIDENCE,EVIDENCE
+A5,ASKCOS v2 Graph,4.86,diethylamine,Diethylamine,liquid,54.86,50.64,EVIDENCE,EVIDENCE
+A5,ASKCOS v2 Graph,4.86,dcm,Dichloromethane,liquid,99.96,35.14,EVIDENCE,EVIDENCE
+A5,ASKCOS v2 Graph,4.86,ethanol,Ethanol,liquid,118.96,73.34,EVIDENCE,EVIDENCE

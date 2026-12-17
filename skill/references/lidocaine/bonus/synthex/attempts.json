@@ -1,0 +1,37 @@
+[
+  {
+    "directory": "20261215T072505Z",
+    "run_id": "263f217dc5c37f9f",
+    "model": "gemini-3.1-pro-preview",
+    "status": "failed",
+    "note": "HTTP 429, free quota zero"
+  },
+  {
+    "directory": "20261215T072602Z",
+    "run_id": "4d92d5bdfc4374f2",
+    "model": "gemini-3.7-flash",
+    "status": "interrupted",
+    "note": "Stopped after timeout and retry, strategy only"
+  },
+  {
+    "directory": "20261215T073529Z",
+    "run_id": "bee11faf245075ce",
+    "model": "gemini-3.1-flash-lite",
+    "status": "complete",
+    "note": "Empty steps despite complete status"
+  },
+  {
+    "directory": "20261215T073604Z",
+    "run_id": "89e390849332aa93",
+    "model": "gemini-3.5-flash",
+    "status": "failed",
+    "note": "Route generation timeout"
+  },
+  {
+    "directory": "20261215T073751Z",
+    "run_id": "7f412cab4f722e71",
+    "model": "gemini-3.1-flash-lite",
+    "status": "complete",
+    "note": "Two nonempty routes, third strategy timed out"
+  }
+]

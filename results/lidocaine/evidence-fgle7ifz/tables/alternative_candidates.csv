@@ -1,0 +1,16 @@
+﻿반응,모델,1위 · °C,2위 · °C,3위 · °C
+Ugi 다성분 반응,FP,추가 성분 없음 / 34.05,water / 25.55,SOCl₂ / 30.23
+Ugi 다성분 반응,Graph,CHCl₃ / 14.56,DCM / 2.43,THF / 20.83
+Ugi 다성분 반응,Parrot,"용매 1,2-DCE / —","용매 1,2-DME / —","용매 1,4-dioxane / —"
+세 성분 결합,FP,toluene / 49.43,water · K₂CO₃ · DCM / 19.79,water · DCM · Na₂CO₃ / 13.39
+세 성분 결합,Graph,DCM / 1.29,water · DCM / 4.39,DCM · Et₃N / -0.03
+세 성분 결합,Parrot,용매 toluene / —,용매 DCM / —,용매 THF / —
+에스터 아마이드화,FP,toluene / 43.12,EtOH / 31.85,추가 성분 없음 / 36.03
+에스터 아마이드화,Graph,DCM / 11.80,water · CHCl₃ / 21.92,water · DCM / 15.86
+에스터 아마이드화,Parrot,용매 THF / —,용매 pyridine / —,용매 DCM / —
+브로민화물 치환,FP,toluene / 45.80,Et₂O / 20.13,DMF / 20.33
+브로민화물 치환,Graph,DCM / 8.05,DCM · Et₃N / 8.02,THF · [NaH] / 14.25
+브로민화물 치환,Parrot,용매 DCM / —,용매 Et₂O / —,용매 Et₂O / —
+아마이드 환원,FP,EtOH / 40.98,MeOH / 28.84,MeOH · Cl / 31.14
+아마이드 환원,Graph,DCM / 4.86,water · DCM · DIPEA / 2.07,MeOH / 30.80
+아마이드 환원,Parrot,용매 THF / —,촉매 [Pd] · 용매 EtOH / —,촉매 [Pd] · 용매 MeOH / —

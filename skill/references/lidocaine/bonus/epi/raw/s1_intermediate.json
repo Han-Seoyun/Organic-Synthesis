@@ -1,0 +1,110 @@
+{
+  "parameters": {
+    "cas": "1131-01-7",
+    "smiles": "CC1=CC=CC(=C1NC(=O)CCl)C"
+  },
+  "chemicalProperties": {
+    "name": "Acetamide, 2-chloro-N-(2,6-dimethylphenyl)-",
+    "systematicName": "Acetamide, 2-chloro-N-(2,6-dimethylphenyl)-",
+    "cas": "1131-01-7",
+    "smiles": "CC1=CC=CC(=C1NC(=O)CCl)C",
+    "molecularWeight": null,
+    "molecularFormula": null,
+    "molecularFormulaHtml": null,
+    "organic": null,
+    "organicAcid": null,
+    "aminoAcid": null,
+    "nonStandardMetal": null,
+    "flags": null
+  },
+  "meltingPoint": {
+    "parameters": {
+      "vaporPressureTemperatureCelsius": 25.0,
+      "smiles": "CC1=CC=CC(=C1NC(=O)CCl)C",
+      "cas": "1131-01-7"
+    },
+    "estimatedValue": {
+      "value": 133.8494415283203,
+      "units": "celsius",
+      "source": "module:mpbpvp",
+      "valueType": "ESTIMATED"
+    },
+    "experimentalValues": [],
+    "selectedValue": {
+      "value": 133.8494415283203,
+      "units": "celsius",
+      "source": "module:mpbpvp",
+      "valueType": "ESTIMATED"
+    },
+    "output": "MPBPWIN v1.44 Results\nMPBPVP Estimate\nMelting Point (selected, deg C): 133.8494415283203\nMelting Point (adapted Joback, deg C): 224.40997314453125\nMelting Point (Gold/Ogle, deg C): 103.66259765625\nMelting Point (mean, deg C): 164.03628540039062\nBoiling Point (deg C): 372.1947326660156\nBoiling Point (K uncorrected): 756.9500122070312\nBoiling Point (K corrected): 645.354736328125\nVapor Pressure selected (mm Hg): 3.1489512414014067E-6\nVapor Pressure selected (Pa): 4.1982447740611834E-4\nVapor Pressure subcooled (mm Hg): 3.900787851307541E-5\nVapor Pressure subcooled (Pa): 0.00520060837912024\n"
+  },
+  "boilingPoint": {
+    "parameters": {
+      "vaporPressureTemperatureCelsius": 25.0,
+      "smiles": "CC1=CC=CC(=C1NC(=O)CCl)C",
+      "cas": "1131-01-7"
+    },
+    "estimatedValue": {
+      "value": 372.1947326660156,
+      "units": "celsius",
+      "source": "module:mpbpvp",
+      "valueType": "ESTIMATED"
+    },
+    "experimentalValues": [],
+    "selectedValue": {
+      "value": 372.1947326660156,
+      "units": "celsius",
+      "source": "module:mpbpvp",
+      "valueType": "ESTIMATED"
+    },
+    "output": "MPBPWIN v1.44 Results\nMPBPVP Estimate\nMelting Point (selected, deg C): 133.8494415283203\nMelting Point (adapted Joback, deg C): 224.40997314453125\nMelting Point (Gold/Ogle, deg C): 103.66259765625\nMelting Point (mean, deg C): 164.03628540039062\nBoiling Point (deg C): 372.1947326660156\nBoiling Point (K uncorrected): 756.9500122070312\nBoiling Point (K corrected): 645.354736328125\nVapor Pressure selected (mm Hg): 3.1489512414014067E-6\nVapor Pressure selected (Pa): 4.1982447740611834E-4\nVapor Pressure subcooled (mm Hg): 3.900787851307541E-5\nVapor Pressure subcooled (Pa): 0.00520060837912024\n"
+  },
+  "vaporPressure": {
+    "parameters": {
+      "vaporPressureTemperatureCelsius": 25.0,
+      "smiles": "CC1=CC=CC(=C1NC(=O)CCl)C",
+      "cas": "1131-01-7"
+    },
+    "estimatedValue": {
+      "model": [
+        {
+          "type": "Antoine",
+          "mmHg": 1.0746516636572778e-06,
+          "pa": 0.0001432747091021156
+        },
+        {
+          "type": "Grain",
+          "mmHg": 3.1489512414014067e-06,
+          "pa": 0.00041982447740611834
+        },
+        {
+          "type": "Mackay",
+          "mmHg": 6.5854398811431314e-06,
+          "pa": 0.0008779840158337646
+        },
+        {
+          "type": "Selected",
+          "mmHg": 3.1489512414014067e-06,
+          "pa": 0.00041982447740611834
+        },
+        {
+          "type": "SubCooled",
+          "mmHg": 3.900787851307541e-05,
+          "pa": 0.00520060837912024
+        }
+      ],
+      "value": 3.1489512414014067e-06,
+      "units": "mmHg",
+      "source": "module:mpbpvp",
+      "valueType": "ESTIMATED"
+    },
+    "experimentalValues": [],
+    "selectedValue": {
+      "value": 3.1489512414014067e-06,
+      "units": "mmHg",
+      "source": "module:mpbpvp",
+      "valueType": "ESTIMATED"
+    },
+    "output": "MPBPWIN v1.44 Results\nMPBPVP Estimate\nMelting Point (selected, deg C): 133.8494415283203\nMelting Point (adapted Joback, deg C): 224.40997314453125\nMelting Point (Gold/Ogle, deg C): 103.66259765625\nMelting Point (mean, deg C): 164.03628540039062\nBoiling Point (deg C): 372.1947326660156\nBoiling Point (K uncorrected): 756.9500122070312\nBoiling Point (K corrected): 645.354736328125\nVapor Pressure selected (mm Hg): 3.1489512414014067E-6\nVapor Pressure selected (Pa): 4.1982447740611834E-4\nVapor Pressure subcooled (mm Hg): 3.900787851307541E-5\nVapor Pressure subcooled (Pa): 0.00520060837912024\n"
+  }
+}

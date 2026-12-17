@@ -1,0 +1,13 @@
+﻿역할,모델,저장소,버전·설정,실행
+경로,AiZynthFinder,MolecularAI/aizynthfinder,"21ff546d5f
+USPTO 정책·필터 · ZINC 재고 · 100회","실행 · 49경로(23 solved), 5개 추출"
+경로,SynthEx,schwallergroup/synthex,"0.1.0 · e4ff392ef0+dirty
+gemini-3.1-flash-lite · 전략 3개 · 경로 ≤4단계 · completion 끔",독립 생성 2건 · 세 번째 시간 초과
+조건,ASKCOS,mlpds_mit/askcosv2/context_recommender,"d3422bf768
+v1·v2 FP·v2 GRAPH · 각 5건 요청",7개 반응 · 세 모델 완료
+조건,Parrot,wangxr0526/Parrot,"0fb2325567+dirty
+USPTO · beam 15",7개 반응 · 상위 3개 비교
+수율,Yield-BERT,rxn4chemistry/rxn_yields,"d9e6b87ce1
+USPTO mg · 체크포인트 30204 (epoch 2) · 역변환 계수 미확보",실행 · 20개 원시 출력 · 수율 % 아님
+수율,DRFP,reymond-group/drfp,"f3b713446a
+USPTO · 2,048비트 · 반경 3 · ExtraTrees 80개 · seed 42 · 학습 12798, 검증 3199","학습·예측 완료 · MAE 20.51%p, R² 0.078"

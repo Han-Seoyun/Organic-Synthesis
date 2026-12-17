@@ -1,0 +1,181 @@
+{
+  "model_scope": {
+    "course_example": "Buchwald–Hartwig 전용 예시. 아실 치환·알킬 SN2·Ugi에 그 모형의 수율을 적용하지 않는다.",
+    "yieldbert": {
+      "checkpoint": "USPTO milligram checkpoint-30204-epoch-2",
+      "applicable_as_yield_prediction": false,
+      "reason": "역변환 계수 미확보. 원시 회귀 출력은 백분율이 아니다."
+    },
+    "drfp_extratrees": {
+      "training": "별도 USPTO 표본",
+      "sampled": 16000,
+      "train": 12798,
+      "test": 3199,
+      "status": "범용 모델 추정치. 표적의 동일 조건 실측 오차는 미확인."
+    },
+    "input_count": 17,
+    "not_evaluated": "Ugi FP 추가 조건 성분 없음. 누락된 수율을 보간하지 않는다."
+  },
+  "rows": [
+    {
+      "step": "S1",
+      "input": "baseline",
+      "yieldbert_raw": 0.42390045523643494,
+      "yieldbert_applicable_as_yield_prediction": false,
+      "drfp_extratrees_estimate_pct": 63.33253353190656,
+      "measured_yield_pct": null
+    },
+    {
+      "step": "S2",
+      "input": "baseline",
+      "yieldbert_raw": 0.37980252504348755,
+      "yieldbert_applicable_as_yield_prediction": false,
+      "drfp_extratrees_estimate_pct": 67.19478095938592,
+      "measured_yield_pct": null
+    },
+    {
+      "step": "U1",
+      "input": "baseline",
+      "yieldbert_raw": -0.36103948950767517,
+      "yieldbert_applicable_as_yield_prediction": false,
+      "drfp_extratrees_estimate_pct": 66.08851952047739,
+      "measured_yield_pct": null
+    },
+    {
+      "step": "A2",
+      "input": "baseline",
+      "yieldbert_raw": -0.11310834437608719,
+      "yieldbert_applicable_as_yield_prediction": false,
+      "drfp_extratrees_estimate_pct": 61.051332562834794,
+      "measured_yield_pct": null
+    },
+    {
+      "step": "A3",
+      "input": "baseline",
+      "yieldbert_raw": -0.17884212732315063,
+      "yieldbert_applicable_as_yield_prediction": false,
+      "drfp_extratrees_estimate_pct": 61.491719554909174,
+      "measured_yield_pct": null
+    },
+    {
+      "step": "A4",
+      "input": "baseline",
+      "yieldbert_raw": 0.39558833837509155,
+      "yieldbert_applicable_as_yield_prediction": false,
+      "drfp_extratrees_estimate_pct": 57.30935965643384,
+      "measured_yield_pct": null
+    },
+    {
+      "step": "A5",
+      "input": "baseline",
+      "yieldbert_raw": 0.5144818425178528,
+      "yieldbert_applicable_as_yield_prediction": false,
+      "drfp_extratrees_estimate_pct": 68.15854555806149,
+      "measured_yield_pct": null
+    },
+    {
+      "step": "S1",
+      "input": "parrot_top1",
+      "yieldbert_raw": 0.2801918089389801,
+      "yieldbert_applicable_as_yield_prediction": false,
+      "drfp_extratrees_estimate_pct": 63.30385540737452,
+      "measured_yield_pct": null
+    },
+    {
+      "step": "S2",
+      "input": "parrot_top1",
+      "yieldbert_raw": 0.22439174354076385,
+      "yieldbert_applicable_as_yield_prediction": false,
+      "drfp_extratrees_estimate_pct": 66.96950593765703,
+      "measured_yield_pct": null
+    },
+    {
+      "step": "U1",
+      "input": "parrot_top1",
+      "yieldbert_raw": -0.34133419394493103,
+      "yieldbert_applicable_as_yield_prediction": false,
+      "drfp_extratrees_estimate_pct": 66.42374625133341,
+      "measured_yield_pct": null
+    },
+    {
+      "step": "A2",
+      "input": "parrot_top1",
+      "yieldbert_raw": -0.2927109897136688,
+      "yieldbert_applicable_as_yield_prediction": false,
+      "drfp_extratrees_estimate_pct": 61.76848221199761,
+      "measured_yield_pct": null
+    },
+    {
+      "step": "A3",
+      "input": "parrot_top1",
+      "yieldbert_raw": -0.2341950535774231,
+      "yieldbert_applicable_as_yield_prediction": false,
+      "drfp_extratrees_estimate_pct": 60.95285902654864,
+      "measured_yield_pct": null
+    },
+    {
+      "step": "A4",
+      "input": "parrot_top1",
+      "yieldbert_raw": 0.29984185099601746,
+      "yieldbert_applicable_as_yield_prediction": false,
+      "drfp_extratrees_estimate_pct": 58.0596762290388,
+      "measured_yield_pct": null
+    },
+    {
+      "step": "A5",
+      "input": "parrot_top1",
+      "yieldbert_raw": 0.574009358882904,
+      "yieldbert_applicable_as_yield_prediction": false,
+      "drfp_extratrees_estimate_pct": 69.09510685292288,
+      "measured_yield_pct": null
+    },
+    {
+      "step": "S1",
+      "input": "askcos_fp_selected",
+      "yieldbert_raw": 0.2801918089389801,
+      "yieldbert_applicable_as_yield_prediction": false,
+      "drfp_extratrees_estimate_pct": 63.30385540737451,
+      "measured_yield_pct": null
+    },
+    {
+      "step": "S2",
+      "input": "askcos_fp_selected",
+      "yieldbert_raw": 0.22439174354076385,
+      "yieldbert_applicable_as_yield_prediction": false,
+      "drfp_extratrees_estimate_pct": 66.96950593765703,
+      "measured_yield_pct": null
+    },
+    {
+      "step": "A2",
+      "input": "askcos_fp_selected",
+      "yieldbert_raw": -0.2927109897136688,
+      "yieldbert_applicable_as_yield_prediction": false,
+      "drfp_extratrees_estimate_pct": 61.76848221199761,
+      "measured_yield_pct": null
+    },
+    {
+      "step": "A3",
+      "input": "askcos_fp_selected",
+      "yieldbert_raw": -0.23930534720420837,
+      "yieldbert_applicable_as_yield_prediction": false,
+      "drfp_extratrees_estimate_pct": 63.49424122788152,
+      "measured_yield_pct": null
+    },
+    {
+      "step": "A4",
+      "input": "askcos_fp_selected",
+      "yieldbert_raw": 0.3397977650165558,
+      "yieldbert_applicable_as_yield_prediction": false,
+      "drfp_extratrees_estimate_pct": 59.34864037394787,
+      "measured_yield_pct": null
+    },
+    {
+      "step": "A5",
+      "input": "askcos_fp_selected",
+      "yieldbert_raw": 0.46200087666511536,
+      "yieldbert_applicable_as_yield_prediction": false,
+      "drfp_extratrees_estimate_pct": 67.74912432202629,
+      "measured_yield_pct": null
+    }
+  ]
+}

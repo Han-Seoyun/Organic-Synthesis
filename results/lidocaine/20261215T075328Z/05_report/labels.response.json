@@ -1,0 +1,33 @@
+{
+  "id": "2ab40cc3-2196-4f8b-8723-36d4b3d4c562",
+  "object": "chat.completion",
+  "created": 1797321289,
+  "model": "solar-pro4-260806",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"route\": [\n    \"Lidocaine free base synthesis routes\",\n    \"S1: 2,6-dimethylaniline + chloroacetyl chloride\",\n    \"S2: 2-chloro-N-(2,6-dimethylphenyl)acetamide + diethylamine\",\n    \"U1: net Ugi multicomponent comparison\"\n  ],\n  \"alternatives\": [\n    \"AiZynthFinder alternative routes A2-A5\",\n    \"A2: three-component chloroacetamide coupling\",\n    \"A3: ester-to-amide formation\",\n    \"A4: bromo-intermediate nucleophilic substitution\",\n    \"A5: N-acetyl group removal\"\n  ],\n  \"sx\": [\n    \"SynthEx candidate 1\",\n    \"acyl chloride + diethylamino disconnection\"\n  ],\n  \"conditions\": [\n    \"ASKCOS v2 temperature and top agents\",\n    \"v2 FP and Graph temperature by step\",\n    \"first-ranked agents by model\"\n  ],\n  \"yields\": [\n    \"Predicted step yields and holdout error\",\n    \"DRFP/ExtraTrees matrix by step and variant\",\n    \"general holdout prediction vs observed\"\n  ],\n  \"access\": [\n    \"S2 substrate chlorine-axis accessibility\",\n    \"side view opposite chlorine\",\n    \"view opposite chlorine\",\n    \"chlorine side view\"\n  ],\n  \"properties\": [\n    \"Lidocaine intermediate and product properties\",\n    \"melting to boiling range by compound\",\n    \"PM7 reactive-center site charges\"\n  ]\n}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 41871,
+    "completion_tokens": 315,
+    "total_tokens": 42186,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "system_fingerprint": null
+}

@@ -1,0 +1,12 @@
+step_id,condition_model,temperature_c,compound_id,compound_name,role,pure_phase_at_temperature,boiling_point_margin_c,assessment
+S1,ASKCOS v2 FP,3.28,dimethylaniline,"2,6-dimethylaniline",S1 substrate,solid,211.72,pure compound below selected melting point
+S1,ASKCOS v2 FP,3.28,chloroacetyl_chloride,Chloroacetyl chloride,S1 substrate,liquid,102.72,pure compound between selected melting and boiling points
+S1,ASKCOS v2 FP,3.28,dcm,Dichloromethane,predicted S1/S2 condition agent,liquid,36.72,pure compound between selected melting and boiling points
+S2,ASKCOS v2 FP,60.61,s1_intermediate,"2-chloro-N-(2,6-dimethylphenyl)acetamide",S1 product; S2 substrate,solid,311.58,pure compound below selected melting point
+S2,ASKCOS v2 FP,60.61,diethylamine,Diethylamine,S2 substrate,gas,-5.11,temperature at or above selected normal boiling point
+S2,ASKCOS v2 FP,60.61,lidocaine,Lidocaine free base,target,solid,326.22,pure compound below selected melting point
+S2,ASKCOS v2 FP,60.61,ethanol,Ethanol,predicted S2 condition agent,liquid,17.59,pure compound between selected melting and boiling points
+S2,ASKCOS v2 Graph,3.43,s1_intermediate,"2-chloro-N-(2,6-dimethylphenyl)acetamide",S1 product; S2 substrate,solid,368.76,pure compound below selected melting point
+S2,ASKCOS v2 Graph,3.43,diethylamine,Diethylamine,S2 substrate,liquid,52.07,pure compound between selected melting and boiling points
+S2,ASKCOS v2 Graph,3.43,lidocaine,Lidocaine free base,target,solid,383.4,pure compound below selected melting point
+S2,ASKCOS v2 Graph,3.43,dcm,Dichloromethane,predicted S1/S2 condition agent,liquid,36.57,pure compound between selected melting and boiling points

@@ -1,0 +1,43 @@
+{
+  "raw_rows": 499659,
+  "unique_raw": 498721,
+  "sampled": 16000,
+  "rejected": 3,
+  "train": 12798,
+  "test": 3199,
+  "train_products": 12774,
+  "test_products": 3194,
+  "MAE_pp": 20.512206310662066,
+  "baseline_median_MAE_pp": 21.596870029001945,
+  "RMSE_pp": 24.893044323903485,
+  "R2": 0.0776421487040484,
+  "similarity_bins": {
+    "0": {
+      "n": 973,
+      "MAE_pp": 21.284345755083546
+    },
+    "0.3": {
+      "n": 1250,
+      "MAE_pp": 20.153272710474422
+    },
+    "0.5": {
+      "n": 648,
+      "MAE_pp": 19.807226165026837
+    },
+    "0.7": {
+      "n": 328,
+      "MAE_pp": 20.982335747198913
+    }
+  },
+  "source_sha256": {
+    "uspto_yields_above.csv": "79a09dc49aa9c429756045cd97ad79511c36eb8695c3a70e1eb5c16bd0b0d45a",
+    "uspto_yields_below.csv": "228c39a2f3f7e6e0054578dcf2d49294a4a78daff1b42d6b9fc63e70f49ca0b2"
+  },
+  "versions": {
+    "drfp": "0.1.dev1+gf3b713446",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.4.6",
+    "rdkit": "2026.9.2",
+    "joblib": "1.6.0"
+  }
+}

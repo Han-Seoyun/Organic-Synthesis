@@ -1,0 +1,33 @@
+{
+  "id": "66284258-609c-462e-9e11-bc6e915171de",
+  "object": "chat.completion",
+  "created": 1797321382,
+  "model": "solar-pro4-260806",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"route\": [\"Lidocaine free base synthesis routes\", \"S1 amide formation\", \"S2 diethylamine substitution\", \"U1 net Ugi reaction\"],\n  \"alternatives\": [\"AiZynthFinder alternative routes\", \"A2 three-component coupling\", \"A3 ester amide formation\", \"A4 bromo intermediate route\", \"A5 acetyl group removal\"],\n  \"sx\": [\"SynthEx distinct candidate\", \"Amidation with substituted acyl chloride\"],\n  \"conditions\": [\"ASKCOS v2 and Parrot agents\", \"v2 temperature comparison\", \"first ranked agents\"],\n  \"yields\": [\"DRFP yield predictions and holdout\", \"DRFP matrix by step and variant\", \"General holdout scatter\"],\n  \"access\": [\"S2 substrate access views\", \"Side view geometry\", \"Opposite chlorine view\", \"Chlorine side view\"],\n  \"properties\": [\"Lidocaine physical and electronic properties\", \"Melting to boiling range\", \"PM7 site charges\"]\n}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 42266,
+    "completion_tokens": 205,
+    "total_tokens": 42471,
+    "prompt_tokens_details": {
+      "cached_tokens": 40320,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "system_fingerprint": null
+}

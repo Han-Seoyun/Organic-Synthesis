@@ -1,0 +1,206 @@
+"""Offline regression tests. Fragments are test vectors, never a source for Solar."""
+import copy
+from pathlib import Path
+import unittest
+
+from evidence_guard import (REFERENCES, HEADERS, URLS, CHECKS, EvidenceError, load_facts,
+                            validate_manuscript, check_review, check_claims)
+
+
+def sample():
+    facts=load_facts()
+    blocks=[
+        dict(kind='heading',id='summary',text='요약'),
+        dict(kind='paragraph',text='아마이드 형성 후 치환의 조건과 수율 비교.'),
+        dict(kind='heading',id='selection',text='선정 근거'),
+        {'kind':'paragraph','text':'리도카인 유리염기 선정 근거, 두 질소의 결합 차이 [1].'},
+        {'kind':'paragraph','text':'문헌 [2]과 네 성분 Ugi [3]. 세 성분 총괄식은 별도다. 전자쌍 형식전하 환원 원고 Tanimoto 1.08%p. 69% 및 66.09% 차이 2.91%p. 차이 57.18°C. AiZynthFinder [4] 첫 결과는 최종 치환 단계만 일치. 100회, 49개, 재고 23개, 추출 5개.'},
+        {'kind':'paragraph','text':'SynthEx [5] 독립 예측, 두 번째 전략이 두 단계와 일치. 세 번째 시간 초과.'},
+        {'kind':'paragraph','text':'ASKCOS [6] FP 60.61°C와 Graph 3.43°C, Parrot [7] 용매. 상위 3개, 3위 가수분해와 산 포착, 혼합물과 휘발성 5.11°C 검토. 과거 기록.'},
+        {'kind':'paragraph','text':'Yield-BERT [8] 원시값, USPTO 역변환, Buchwald–Hartwig, DRFP [9, 10] ExtraTrees 검증 3,199건 MAE 20.51%p, R² 0.078.'},
+        {'kind':'paragraph','text':'MOPAC PM7 전하, EPI Suite 순물질 고체, Discovery Studio Visualizer 접근 방향.'},
+        {'kind':'paragraph','text':'동일 스킬 각 1회 정보 추출 및 검토. OpenCode, Pi, Feynman. Ugi PM6 pKa 3.487, 12.336 [11]. 디에틸암모늄 10.98 [12], 리도카인 7.86 [13]. 차이 3.12, 7.493, −1.356. 접근점 3.5 Å 이내 3개, 산소 2.326 Å.'},
+    ]
+    for i,(name,caption) in enumerate(zip(
+            ('target','route','alternatives','sx','conditions','yields','properties','access'),
+            ('리도카인','문헌','대안','SynthEx 첫 전략의 아마이드 형성','Parrot 용매','예측 수율','물성','입체 구조')),1):
+        blocks.append(dict(kind='figure',name=name,caption=f'그림 {i}. {caption}'))
+    for i,name in enumerate(['domain','mechanism','literature_yield','ensemble','stock','distance'],9):
+        blocks.append(dict(kind='figure',name=name,caption=f'그림 {i}. 자료'))
+    for i,(name,head) in enumerate(HEADERS.items(),1):
+        blocks.append(dict(kind='table',name=name,caption=f'표 {i}. 자료',rows=[head]+facts[name]))
+    from course_tables import tables
+    for i,name in enumerate(sorted(tables(facts).keys()-HEADERS.keys()),4):
+        blocks.append(dict(kind='table',name=name,caption=f'표 {i}. 자료'+(' (* 추정값)' if name=='phase' else '')))
+    blocks.extend([dict(kind='heading',id='conclusion',text='결론'),
+                   dict(kind='paragraph',text='문헌과 SynthEx가 지지한 아마이드 형성 후 치환을 우선 검토. 전구체 부담, 수율 오차, 휘발성.')])
+    return dict(title='시험',running='시험',blocks=blocks,refheading='참고문헌',
+                refs=copy.deepcopy(REFERENCES))
+
+
+class GuardTests(unittest.TestCase):
+    def test_charge_precision(self):
+        check_claims('아마이드 질소 -0.555141 e, 반올림값 -0.555 e, 중간체 알파 탄소 -0.2916 e')
+        with self.assertRaises(EvidenceError):
+            check_claims('아마이드 질소 -0.555142 e')
+
+    def test_metric_attribution(self):
+        check_claims('Morgan MAE는 20.25%p, R²는 0.105였다. DRFP 평균절대오차(MAE)는 20.51%p, 결정계수(R²)는 0.078이다.')
+        for text in ('Morgan MAE는 20.51%p','Morgan R² 0.078','Morgan과 DRFP MAE 20.25%p','DRFP 결정계수(R²)는 0.105'):
+            with self.subTest(text=text), self.assertRaises(EvidenceError):
+                check_claims(text)
+
+    def test_known_errors(self):
+        for s in ('N-탈아세틸화','세 성분 결합 반응은 Ugi 총괄 반응식','Ugi 반응은 세 성분이다','DRFP 69%', 'AiZynthFinder의 첫 경로는 문헌의 두 단계 서열과 동일하다.',
+                  'SynthEx는 검증 전용이다.', 'SynthEx는 독립적인 Gemini 계획 예측을 새로 수행하지는 않았다.',
+                  'Ugi 반응은 글리신 유래 성분을 사용한다.', 'Graph 3.43°C는 상온에 가깝다.',
+                  '에스터 아마이드화 반응은 테트라하이드로푸란 용매 예측이 일관된다.',
+                  'FP 3.43°C', 'Graph 60.61°C', 'Graph의 용매는 에탄올이다.', '쌍극자 8.914 D', '전하 0.311 e', '60.62°C', '예측 수율 98.87%',
+                  '치환 단계 수율 63.30%', 'MAE 21.51%p', 'R² 0.087', '통계적으로 유의한 차이',
+                  'Parrot은 이 그림에서 시약 정보만 제공한다.'):
+            with self.subTest(s=s), self.assertRaises(EvidenceError):
+                check_claims(s)
+
+    def test_review_discovered_chemistry_and_attribution_errors(self):
+        bad=(
+            '3차 아민 질소는 두 개의 에틸기와 벤질기에 연결된다.',
+            '문헌의 Ugi 반응과 SynthEx가 공통으로 지지한 아마이드 형성 후 치환 경로다.',
+            'Graph 2위와 3위는 디에틸아민을 염기로 포함한다.',
+            '대안 다섯 반응은 AiZynthFinder가 추출한 구조다.',
+            '리도카인 양이온의 문헌 짝산 pKa는 10.98이다.',
+        )
+        for text in bad:
+            with self.subTest(text=text),self.assertRaises(EvidenceError):
+                check_claims(text)
+        for text in (
+            '3차 아민 질소는 두 에틸기와 카보닐 옆 메틸렌 탄소에 연결된다.',
+            '전통 2단계 문헌 [2]과 Ugi 문헌 [3]은 별도 경로다.',
+            'Graph 2위는 Et3N, 3위는 DIPEA를 포함하지만 역할은 미지정이다.',
+            'AiZynthFinder가 추출한 다섯 경로와 문헌 Ugi를 별도로 비교한다.',
+            '양성자화 리도카인의 pKa는 7.86이고 디에틸암모늄은 10.98이다.',
+        ):
+            check_claims(text)
+
+    def test_review_discovered_statistics_and_method_errors(self):
+        bad=(
+            'MAE 20.51%p는 단계별 예측 수율 차이가 작지 않음을 보여준다.',
+            '128개 초기 구조를 요청해 61개를 샘플링하고 27개 구조가 수렴했다.',
+            'PM7 ETKDG 초기 구조 3개에서 중간체와 리도카인의 부분전하를 비교했다.',
+            '17항목에서 Feynman은 코드 블록 제거 오류가 있었다.',
+        )
+        for text in bad:
+            with self.subTest(text=text),self.assertRaises(EvidenceError):
+                check_claims(text)
+        for text in (
+            'MAE 20.51%p는 단계별 예측 수율의 작은 차이를 신뢰하기 어렵게 한다.',
+            '128개 콘포머를 요청해 27개가 수렴했고 각 콘포머의 접근축을 61개 지점에서 표본화했다.',
+            'S1 중간체의 서로 다른 초기 구조 3개를 PM7로 계산했다. 별도로 중간체와 리도카인의 전하를 비교했다.',
+            '17항목 검토에서 Feynman은 Ugi 반응물 O-H 개수를 틀렸다.',
+        ):
+            check_claims(text)
+
+    def test_mopac_reference_scope(self):
+        base=sample()
+        validate_manuscript(base)
+        wrong=copy.deepcopy(base)
+        wrong['blocks'][8]['text']='MOPAC PM7 부분전하와 생성열을 계산했다 [11].'
+        with self.assertRaisesRegex(EvidenceError,'PM7'):
+            validate_manuscript(wrong)
+        missing=copy.deepcopy(base)
+        missing['blocks'][9]['text']=missing['blocks'][9]['text'].replace(' [11]','')
+        with self.assertRaisesRegex(EvidenceError,'PM6 pKa'):
+            validate_manuscript(missing)
+
+    def test_contract(self):
+        base=sample()
+        validate_manuscript(base)
+        for name in HEADERS:
+            for col in range(len(HEADERS[name])):
+                data=copy.deepcopy(base)
+                row=next(b for b in data['blocks'] if b['kind']=='table' and b.get('name')==name)['rows'][1]
+                row[col]='잘못된 값'
+                with self.subTest(name=name,col=col), self.assertRaises(EvidenceError):
+                    validate_manuscript(data)
+        for failure in ['caption','conclusion','orphan','source','contradiction','repeat','label']:
+            data=copy.deepcopy(base)
+            blocks=data['blocks']
+            if failure=='caption':
+                next(b for b in blocks if b.get('name')=='sx')['caption']='그림 4. 두 단계 경로를 함께 제시한다.'
+            if failure=='conclusion': blocks[-1]['text']='아마이드 환원를 우선한다.'
+            if failure=='orphan': blocks[3]['text']=blocks[3]['text'].replace('[1]','')
+            if failure=='source': data['refs'][0][1]='https://example.org'
+            if failure=='contradiction': blocks[-1]['text']+=' AiZynthFinder도 두 단계 모두 일치한다.'
+            if failure=='repeat': blocks.append(blocks[3])
+            if failure=='label': blocks[6]['text']='FP 3.43°C Graph 60.61°C [6, 7]'
+            with self.subTest(failure=failure), self.assertRaises(EvidenceError):
+                validate_manuscript(data)
+
+    def test_valid_numbers_with_korean_particles(self):
+        check_claims('MAE 20.51%p와 결정계수 0.078을 얻었다. PM7 전하는 −0.292 e에서 −0.197 e로 변했다.')
+        check_claims('치환 단계의 FP 60.61°C와 Graph 3.43°C는 57.18°C 차이다.')
+        check_claims('조건 없는 S2와 S1의 차이는 3.86%p이고 FP 입력의 차이는 3.67%p다. 생성물 군집 부트스트랩 95% 구간이다.')
+        with self.assertRaises(EvidenceError):
+            check_claims('문헌 전체 수율은 95%다.')
+
+    def test_mopac_reference_accepts_combined_citations_and_decimals(self):
+        data=sample()
+        data['blocks'][9]['text']=data['blocks'][9]['text'].replace(
+            'Ugi PM6 pKa 3.487, 12.336 [11]. 디에틸암모늄 10.98 [12]',
+            'Ugi O-H의 PM6 pKa는 3.487과 12.336이다 [11, 12]. 디에틸암모늄은 10.98 [12]')
+        validate_manuscript(data)
+
+    def test_mopac_reference_can_share_sentence_when_scope_is_explicit(self):
+        data=sample()
+        data['blocks'][8]['text']=(
+            'MOPAC PM7 부분전하는 자체 계산했다. EPI Suite 순물질 고체와 '
+            'Discovery Studio Visualizer 접근 방향도 검토했다.')
+        data['blocks'][9]['text']=data['blocks'][9]['text'].replace(
+            'Ugi PM6 pKa 3.487, 12.336 [11].',
+            'PM7 생성열은 자체 계산값이며, Ugi O-H의 PM6 pKa 3.487과 12.336은 [11]을 따른다.')
+        validate_manuscript(data)
+
+    def test_scientific_corrections_are_not_false_conflicts(self):
+        for text in (
+            '리도카인 양이온의 pKa는 10.98이 아니라 7.86이다.',
+            '61개 구조를 샘플링한 것이 아니라 각 콘포머의 접근축을 61개 지점에서 표본화했다.',
+            '이 결과만으로 통계적 유의성을 주장하지 않는다.',
+            'MAE 차이가 통계적으로 유의하지는 않았다.',
+        ):
+            with self.subTest(text=text):
+                check_claims(text)
+        for text in ('두 모델 차이는 통계적으로 유의하다.', '통계적 유의성이 있다.'):
+            with self.subTest(text=text), self.assertRaises(EvidenceError):
+                check_claims(text)
+
+    def test_scientific_negation_and_scope(self):
+        for text in ('이는 N-탈아세틸화가 아니다.', 'Graph의 3.43°C는 상온으로 분류하지 않는다.',
+                     '3.43°C는 실온이 아니다.', '3.43°C는 상온 조건에 해당하지 않는다.', '첫 전략에 다른 경로의 수율을 전용하지 않는다.',
+                     'FP와 Graph는 온도와 용매를, Parrot은 용매를 추천했다.',
+                     '두 모델의 MAE 차이는 0.266%p다.'):
+            check_claims(text)
+        for text in ('아마이드 환원은 N-탈아세틸화이다.', '3.43°C는 상온에 가깝다.',
+                     '3.43°C는 상온이 아니다. 3.43°C는 상온이다.',
+                     'Parrot이 추천한 용매와 온도를 비교했다.',
+                     '절대오차 차이 중앙값은 0.266%p다.'):
+            with self.subTest(text=text),self.assertRaises(EvidenceError):
+                check_claims(text)
+
+    def test_distinct_findings_are_not_repeated_disclaimers(self):
+        a=sample()
+        a['blocks'][3]['text']+=' 별도 염을 뜻하지 않는다. 온도는 입력에 포함하지 않는다. 오차는 단조롭게 감소하지 않는다.'
+        validate_manuscript(a)
+        a['blocks'][3]['text']+=' 온도는 입력에 포함하지 않는다.'
+        with self.assertRaisesRegex(EvidenceError,'blocks'):
+            validate_manuscript(a)
+
+    def test_review_must_be_complete(self):
+        checks={key:True for key in CHECKS}
+        check_review(dict(checks=checks,issues=[]))
+        for bad in ({}, dict(checks={},issues=[]),dict(checks=checks,issues=['오류']),
+                    dict(checks=dict(checks,conclusion=False),issues=[])):
+            with self.assertRaises(EvidenceError):
+                check_review(bad)
+
+
+if __name__=='__main__':
+    unittest.main()

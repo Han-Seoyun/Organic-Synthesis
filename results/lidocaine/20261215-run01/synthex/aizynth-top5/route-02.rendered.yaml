@@ -1,0 +1,19 @@
+target: '[CH3:1][CH2:2][N:3]([CH2:4][CH3:5])[CH2:6][C:7](=[O:8])[NH:9][c:10]1[c:11]([CH3:12])[cH:13][cH:14][cH:15][c:16]1[CH3:17]'
+steps:
+- id: S1
+  desc: 'AiZynthFinder route 2: chloroacetyl chloride, diethylamine, and 2,6-dimethylaniline'
+  ops:
+  - {op: break_bond, map_a: 3, map_b: 6}
+  - {op: add_group, map_idx: 6, fragment_smiles: '*Cl', order: 1}
+  - {op: break_bond, map_a: 7, map_b: 9}
+  - {op: add_group, map_idx: 7, fragment_smiles: '*Cl', order: 1}
+  kind: key
+  rendered:
+    frontier:
+    - {smi: '[CH2:6]([C:7](=[O:8])[Cl:19])[Cl:18]', in_stock: false, is_leaf: true}
+    - {smi: '[CH3:1][CH2:2][NH:3][CH2:4][CH3:5]', in_stock: false, is_leaf: true}
+    - {smi: '[NH2:9][c:10]1[c:11]([CH3:12])[cH:13][cH:14][cH:15][c:16]1[CH3:17]', in_stock: false, is_leaf: true}
+    solved: false
+route:
+- {id: S1, smiles: CCN(CC)CC(=O)Nc1c(C)cccc1C>>O=C(Cl)CCl.CCNCC.Cc1cccc(C)c1N}
+

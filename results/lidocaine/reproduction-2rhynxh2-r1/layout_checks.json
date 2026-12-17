@@ -1,0 +1,51 @@
+{
+  "selected": "layout-0",
+  "candidates": {
+    "layout-0": {
+      "pages": 8,
+      "bottom_gap_pt": [
+        17.8,
+        216.2,
+        5.9,
+        8.0,
+        25.9,
+        133.8,
+        98.5,
+        84.9
+      ],
+      "title_midword": false,
+      "short_references": false
+    },
+    "layout-1": {
+      "pages": 8,
+      "bottom_gap_pt": [
+        17.8,
+        216.2,
+        5.9,
+        11.0,
+        193.9,
+        133.8,
+        3.2,
+        180.9
+      ],
+      "title_midword": false,
+      "short_references": false
+    },
+    "layout-2": {
+      "pages": 8,
+      "bottom_gap_pt": [
+        29.4,
+        235.5,
+        7.1,
+        11.6,
+        244.9,
+        149.8,
+        7.2,
+        225.9
+      ],
+      "title_midword": false,
+      "short_references": false
+    }
+  },
+  "visual_review": "pending"
+}

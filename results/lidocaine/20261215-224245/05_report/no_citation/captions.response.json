@@ -1,0 +1,33 @@
+{
+  "id": "a943cc0e-20cb-425b-babc-06ee64427c04",
+  "object": "chat.completion",
+  "created": 1797342423,
+  "model": "solar-pro4-260806",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"cap1\": \"그림 1. 문헌 경로 S1의 아마이드 형성과 S2의 친핵성 치환은 리도카인 합성 경로[2]이며, U1은 전구체 제조를 제외한 Ugi 반응 비교[3]이다.\",\n  \"cap3\": \"그림 3. SynthEx 후보 1은 N,N-디에틸글리실 클로라이드와 2,6-디메틸아닐린으로부터 리도카인을 생성하는 아마이드 형성 경로이다.\",\n  \"cap4\": \"그림 4. 일곱 반응의 온도와 추천 물질 비교에서 노란색 행은 S2이며, DCM은 디클로로메탄, THF는 테트라하이드로푸란, EtOH는 에탄올, DCE는 디클로로에탄, N/A는 추가 물질 미기재를 뜻한다.\",\n  \"synthesis\": \"SynthEx는 Gemini 3.1 Flash-Lite로 AiZynthFinder 도움 없이 세 전략 중 두 경로를 예측했다. 두번째 경로는 S1에서 S2로 이어지며, 세번째 전략은 시간 초과로 실패했다. 첫번째 경로의 전구체 확보와 조건·수율은 미검증이다.\",\n  \"rationale\": \"리도카인 유리염기는 두 질소의 다른 환경과 아마이드 형성·친핵성 치환 비교를 위해 선택했다. 형식 전하 0, CID 3676[1], SMILES는 CCN(CC)CC(=O)Nc1c(C)cccc1C이다.\"\n}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 42681,
+    "completion_tokens": 291,
+    "total_tokens": 42972,
+    "prompt_tokens_details": {
+      "cached_tokens": 41440,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "system_fingerprint": null
+}

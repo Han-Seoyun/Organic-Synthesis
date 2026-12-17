@@ -1,0 +1,8 @@
+id,name,cas,role,resolved_cas,resolved_smiles,melting_point_c,melting_point_type,boiling_point_c,boiling_point_type,vapor_pressure_25c_mmhg,vapor_pressure_type,phase_25c_pure,units_check
+lidocaine,Lidocaine free base,137-58-6,target,137-58-6,CCN(CC)CC(=O)NC1=C(C)C=CC=C1C,68.5,EVIDENCE,386.8312072753906,ESTIMATED,6.759018587090545e-06,ESTIMATED,solid,celsius|celsius|mmHg
+s1_intermediate,"2-chloro-N-(2,6-dimethylphenyl)acetamide",1131-01-7,S1 product; S2 substrate,1131-01-7,CC1=CC=CC(=C1NC(=O)CCl)C,133.8494415283203,ESTIMATED,372.1947326660156,ESTIMATED,3.1489512414014067e-06,ESTIMATED,solid,celsius|celsius|mmHg
+dimethylaniline,"2,6-dimethylaniline",87-62-7,S1 substrate,87-62-7,CC1=CC=CC(=C1N)C,11.2,EVIDENCE,215.0,EVIDENCE,0.13,EXPERIMENTAL,liquid,celsius|celsius|mmHg
+chloroacetyl_chloride,Chloroacetyl chloride,79-04-9,S1 substrate,79-04-9,C(C(=O)Cl)Cl,-22.0,EVIDENCE,106.0,EVIDENCE,25.2,EXPERIMENTAL,liquid,celsius|celsius|mmHg
+diethylamine,Diethylamine,109-89-7,S2 substrate,109-89-7,CCNCC,-50.0,EVIDENCE,55.5,EVIDENCE,237.0,EXPERIMENTAL,liquid,celsius|celsius|mmHg
+dcm,Dichloromethane,75-09-2,predicted S1/S2 condition agent,75-09-2,C(Cl)Cl,-95.1,EVIDENCE,40.0,EVIDENCE,435.0,EXPERIMENTAL,liquid,celsius|celsius|mmHg
+ethanol,Ethanol,64-17-5,predicted S2 condition agent,64-17-5,CCO,-114.1,EVIDENCE,78.2,EVIDENCE,59.3,EXPERIMENTAL,liquid,celsius|celsius|mmHg

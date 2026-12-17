@@ -1,0 +1,12 @@
+[
+  {
+    "id": "S1",
+    "reaction": "Cc1cccc(C)c1N.O=C(Cl)CCl>>Cc1cccc(C)c1NC(=O)CCl",
+    "description": "2,6-dimethylaniline chloroacetylation"
+  },
+  {
+    "id": "S2",
+    "reaction": "Cc1cccc(C)c1NC(=O)CCl.CCNCC>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "description": "diethylamine substitution to lidocaine"
+  }
+]

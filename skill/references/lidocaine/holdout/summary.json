@@ -1,0 +1,28 @@
+{
+  "algorithm": "Morgan reactants + products (1024 bits each, radius 2), ExtraTrees 80, max_depth 32, min_samples_leaf 4, max_features 0.15, seed 42, grouped product split",
+  "seed": 42,
+  "rdkit": "2026.03.6",
+  "sklearn": "1.8.0",
+  "source_sha256": {
+    "uspto_yields_above.csv": "79a09dc49aa9c429756045cd97ad79511c36eb8695c3a70e1eb5c16bd0b0d45a",
+    "uspto_yields_below.csv": "228c39a2f3f7e6e0054578dcf2d49294a4a78daff1b42d6b9fc63e70f49ca0b2"
+  },
+  "sample": 16000,
+  "rejected": 3,
+  "target_product_rows_excluded": 0,
+  "train": 12798,
+  "training_median_pct": 67.2,
+  "test": 3199,
+  "shared_test_reactions": 3199,
+  "mae_pp": 20.246293731077415,
+  "r2": 0.10474666294705937,
+  "predictions": {
+    "S1": 67.85376609864116,
+    "S2": 71.04631074529686,
+    "U1": 70.3987041472674,
+    "A2": 66.92773216163009,
+    "A3": 64.10251137317243,
+    "A4": 69.9787365836491,
+    "A5": 71.65579067780794
+  }
+}

@@ -1,0 +1,356 @@
+{
+  "format_version": "run-manifest-1.0",
+  "run_id": "bee11faf245075ce",
+  "target": "CCN(CC)CC(=O)Nc1c(C)cccc1C",
+  "target_id": "lidocaine",
+  "constraint": null,
+  "input_sha256": "5cf48f7a86c86766c05b3ebaebbfdb1e733b3b10109252eee14fb46753fc7c03",
+  "config": {
+    "format_version": "synthex-config-1.0",
+    "profile": "manuscript",
+    "llm": {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "use_vertex_ai": false,
+      "timeout_seconds": 90.0,
+      "max_attempts": 1,
+      "thinking_level": null
+    },
+    "agents": {
+      "strategy_count": 1,
+      "route_step_limit": 3,
+      "route_proposal_attempts": 3,
+      "edit_iteration_limit": 0,
+      "editor_turn_limit": 60,
+      "strategy_temperature": 0.1,
+      "route_temperature": 0.3,
+      "critic_temperature": 0.1,
+      "editor_temperature": 0.3,
+      "analyst_temperature": 0.3,
+      "strategy_thinking_level": null,
+      "route_thinking_level": "low",
+      "critic_thinking_level": "medium",
+      "editor_thinking_level": "medium",
+      "analyst_thinking_level": null
+    },
+    "completion": {
+      "enabled": false,
+      "aizynthfinder_config": null,
+      "stocks": null,
+      "expansion_policies": null,
+      "filter_policies": null,
+      "budget": {
+        "max_transforms": 6,
+        "iteration_limit": 500,
+        "time_limit": 1200,
+        "return_first": true
+      }
+    },
+    "external_asset_manifest": null
+  },
+  "config_sha256": "cc48bd7ff70456fd841b6d5ed9b0e509863f732cc259e276bc20989ccbbc71e3",
+  "code_revision": "e4ff392ef0e9bdd58799922444901d6e76e5e6fd+dirty",
+  "dependency_versions": {
+    "synthex": "0.1.0",
+    "aizynthfinder": "4.4.1",
+    "google-genai": "1.75.0",
+    "pydantic": "2.13.4",
+    "rdkit": "2023.9.6"
+  },
+  "dependency_lock_sha256": "18cfbdff277ea7ec6b65132f77c1370c345873d0ae5aace7444e562e9c900f8b",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "prompt_versions": {
+    "strategy_generator": "strategy-generator-v1",
+    "route_builder": "route-builder-reactionjson-v2",
+    "critic": "critic-v2-atom-accounting",
+    "editor": "editor-v1",
+    "analyst": "analyst-v1"
+  },
+  "prompt_sha256": {
+    "strategy_generator": "1357100a1e2e13cf8c98c2388c213c061384573e9dec13c2a7a60c56c45226fb",
+    "route_builder": "71395d2ae33f8170627c26bb3f2e20edd37ae3ada2b6a47a7a1b06937ca4c76f",
+    "critic": "d9427d05be57c3d5649c811f0a4be0ad64de683985be7865c16fca6b675c4089",
+    "editor": "42cab75931032edd136585c4d6f4efa56f259a40045154143bf16c6cfbd284ed",
+    "analyst": "d0b8323c1bdffbe0ee6a2cc28cd0a984ec20b127e5c296bdaea6d53c683e871f"
+  },
+  "external_assets": {},
+  "stage_configs": {
+    "strategies": {
+      "format_version": "synthex-config-1.0",
+      "profile": "manuscript",
+      "llm": {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "use_vertex_ai": false,
+        "timeout_seconds": 90.0,
+        "max_attempts": 1,
+        "thinking_level": null
+      },
+      "agents": {
+        "strategy_count": 1,
+        "route_step_limit": 3,
+        "route_proposal_attempts": 3,
+        "edit_iteration_limit": 0,
+        "editor_turn_limit": 60,
+        "strategy_temperature": 0.1,
+        "route_temperature": 0.3,
+        "critic_temperature": 0.1,
+        "editor_temperature": 0.3,
+        "analyst_temperature": 0.3,
+        "strategy_thinking_level": null,
+        "route_thinking_level": "low",
+        "critic_thinking_level": "medium",
+        "editor_thinking_level": "medium",
+        "analyst_thinking_level": null
+      },
+      "completion": {
+        "enabled": false,
+        "aizynthfinder_config": null,
+        "stocks": null,
+        "expansion_policies": null,
+        "filter_policies": null,
+        "budget": {
+          "max_transforms": 6,
+          "iteration_limit": 500,
+          "time_limit": 1200,
+          "return_first": true
+        }
+      },
+      "external_asset_manifest": null
+    },
+    "routes": {
+      "format_version": "synthex-config-1.0",
+      "profile": "manuscript",
+      "llm": {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "use_vertex_ai": false,
+        "timeout_seconds": 90.0,
+        "max_attempts": 1,
+        "thinking_level": null
+      },
+      "agents": {
+        "strategy_count": 1,
+        "route_step_limit": 3,
+        "route_proposal_attempts": 3,
+        "edit_iteration_limit": 0,
+        "editor_turn_limit": 60,
+        "strategy_temperature": 0.1,
+        "route_temperature": 0.3,
+        "critic_temperature": 0.1,
+        "editor_temperature": 0.3,
+        "analyst_temperature": 0.3,
+        "strategy_thinking_level": null,
+        "route_thinking_level": "low",
+        "critic_thinking_level": "medium",
+        "editor_thinking_level": "medium",
+        "analyst_thinking_level": null
+      },
+      "completion": {
+        "enabled": false,
+        "aizynthfinder_config": null,
+        "stocks": null,
+        "expansion_policies": null,
+        "filter_policies": null,
+        "budget": {
+          "max_transforms": 6,
+          "iteration_limit": 500,
+          "time_limit": 1200,
+          "return_first": true
+        }
+      },
+      "external_asset_manifest": null
+    },
+    "reviewed_routes": {
+      "format_version": "synthex-config-1.0",
+      "profile": "manuscript",
+      "llm": {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "use_vertex_ai": false,
+        "timeout_seconds": 90.0,
+        "max_attempts": 1,
+        "thinking_level": null
+      },
+      "agents": {
+        "strategy_count": 1,
+        "route_step_limit": 3,
+        "route_proposal_attempts": 3,
+        "edit_iteration_limit": 0,
+        "editor_turn_limit": 60,
+        "strategy_temperature": 0.1,
+        "route_temperature": 0.3,
+        "critic_temperature": 0.1,
+        "editor_temperature": 0.3,
+        "analyst_temperature": 0.3,
+        "strategy_thinking_level": null,
+        "route_thinking_level": "low",
+        "critic_thinking_level": "medium",
+        "editor_thinking_level": "medium",
+        "analyst_thinking_level": null
+      },
+      "completion": {
+        "enabled": false,
+        "aizynthfinder_config": null,
+        "stocks": null,
+        "expansion_policies": null,
+        "filter_policies": null,
+        "budget": {
+          "max_transforms": 6,
+          "iteration_limit": 500,
+          "time_limit": 1200,
+          "return_first": true
+        }
+      },
+      "external_asset_manifest": null
+    },
+    "analyses": {
+      "format_version": "synthex-config-1.0",
+      "profile": "manuscript",
+      "llm": {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "use_vertex_ai": false,
+        "timeout_seconds": 90.0,
+        "max_attempts": 1,
+        "thinking_level": null
+      },
+      "agents": {
+        "strategy_count": 1,
+        "route_step_limit": 3,
+        "route_proposal_attempts": 3,
+        "edit_iteration_limit": 0,
+        "editor_turn_limit": 60,
+        "strategy_temperature": 0.1,
+        "route_temperature": 0.3,
+        "critic_temperature": 0.1,
+        "editor_temperature": 0.3,
+        "analyst_temperature": 0.3,
+        "strategy_thinking_level": null,
+        "route_thinking_level": "low",
+        "critic_thinking_level": "medium",
+        "editor_thinking_level": "medium",
+        "analyst_thinking_level": null
+      },
+      "completion": {
+        "enabled": false,
+        "aizynthfinder_config": null,
+        "stocks": null,
+        "expansion_policies": null,
+        "filter_policies": null,
+        "budget": {
+          "max_transforms": 6,
+          "iteration_limit": 500,
+          "time_limit": 1200,
+          "return_first": true
+        }
+      },
+      "external_asset_manifest": null
+    },
+    "stitched_routes": {
+      "format_version": "synthex-config-1.0",
+      "profile": "manuscript",
+      "llm": {
+        "provider": "gemini",
+        "model": "gemini-3.1-flash-lite",
+        "use_vertex_ai": false,
+        "timeout_seconds": 90.0,
+        "max_attempts": 1,
+        "thinking_level": null
+      },
+      "agents": {
+        "strategy_count": 1,
+        "route_step_limit": 3,
+        "route_proposal_attempts": 3,
+        "edit_iteration_limit": 0,
+        "editor_turn_limit": 60,
+        "strategy_temperature": 0.1,
+        "route_temperature": 0.3,
+        "critic_temperature": 0.1,
+        "editor_temperature": 0.3,
+        "analyst_temperature": 0.3,
+        "strategy_thinking_level": null,
+        "route_thinking_level": "low",
+        "critic_thinking_level": "medium",
+        "editor_thinking_level": "medium",
+        "analyst_thinking_level": null
+      },
+      "completion": {
+        "enabled": false,
+        "aizynthfinder_config": null,
+        "stocks": null,
+        "expansion_policies": null,
+        "filter_policies": null,
+        "budget": {
+          "max_transforms": 6,
+          "iteration_limit": 500,
+          "time_limit": 1200,
+          "return_first": true
+        }
+      },
+      "external_asset_manifest": null
+    }
+  },
+  "stage_config_sha256": {
+    "strategies": "cc48bd7ff70456fd841b6d5ed9b0e509863f732cc259e276bc20989ccbbc71e3",
+    "routes": "cc48bd7ff70456fd841b6d5ed9b0e509863f732cc259e276bc20989ccbbc71e3",
+    "reviewed_routes": "cc48bd7ff70456fd841b6d5ed9b0e509863f732cc259e276bc20989ccbbc71e3",
+    "analyses": "cc48bd7ff70456fd841b6d5ed9b0e509863f732cc259e276bc20989ccbbc71e3",
+    "stitched_routes": "cc48bd7ff70456fd841b6d5ed9b0e509863f732cc259e276bc20989ccbbc71e3"
+  },
+  "llm_usage": {
+    "calls": 3,
+    "input_tokens": 6436,
+    "cached_input_tokens": 0,
+    "output_tokens": 1290,
+    "thought_tokens": 1241,
+    "total_tokens": 8967
+  },
+  "stage_durations_seconds": {
+    "strategies": 1.448277,
+    "routes": 5.152218,
+    "reviewed_routes": 0.010027,
+    "analyses": 3.215201,
+    "stitched_routes": 0.006361
+  },
+  "status": "complete",
+  "current_stage": "complete",
+  "completed_stages": [
+    "strategies",
+    "routes",
+    "reviewed_routes",
+    "analyses",
+    "stitched_routes"
+  ],
+  "artifacts": {
+    "strategies": {
+      "path": "strategies.json",
+      "sha256": "279b49cde84399fa003f2ed6a4c375daa169076d5f26afb1ee6ce183172844f4",
+      "parent_sha256": null
+    },
+    "routes": {
+      "path": "routes.json",
+      "sha256": "74cc471ec88c66f89b22aa5c23d09b91eb505e190c81df198267ce08f040f6e9",
+      "parent_sha256": "279b49cde84399fa003f2ed6a4c375daa169076d5f26afb1ee6ce183172844f4"
+    },
+    "reviewed_routes": {
+      "path": "reviewed_routes.json",
+      "sha256": "68156bd5d588def3508844f546fcb4fc896e02eb07a0757f774e65b6777d020d",
+      "parent_sha256": "74cc471ec88c66f89b22aa5c23d09b91eb505e190c81df198267ce08f040f6e9"
+    },
+    "analyses": {
+      "path": "analyses.json",
+      "sha256": "681a3dd0d42bc4f51365c67bc33244b7212c9cc0bd1f333190ab78cd1a55f578",
+      "parent_sha256": "68156bd5d588def3508844f546fcb4fc896e02eb07a0757f774e65b6777d020d"
+    },
+    "stitched_routes": {
+      "path": "stitched_routes.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "parent_sha256": "681a3dd0d42bc4f51365c67bc33244b7212c9cc0bd1f333190ab78cd1a55f578"
+    }
+  },
+  "failure": null,
+  "created_at": "2026-12-15T07:35:31.423931+00:00",
+  "updated_at": "2026-12-15T07:35:41.398098+00:00"
+}

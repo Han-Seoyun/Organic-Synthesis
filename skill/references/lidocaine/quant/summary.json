@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "quant/reproduce_quant.py",
+  "seed": 20261216,
+  "inputs": {
+    "evaluation_csv_sha256": "2ad1539233453d676017119b435f38ae386f80749da706523f88ee90d4cc250f",
+    "metrics_json_sha256": "a57633bb35e65753e55344e8fa595b7036a67652a82dc504b6dc6cec1b31a454",
+    "yield_summary_csv_sha256": "c26bfde328e6472e8fe096e8676e0fc6385483a38df3108212c37962dd5c047f"
+  },
+  "evaluation": {
+    "n": 3199,
+    "mae_pp": 20.512206310662066,
+    "mae_95pct_bootstrap_ci_pp": [
+      20.023964326048254,
+      20.99665717418386
+    ],
+    "rmse_pp": 24.893044323903485,
+    "r2": 0.0776421487040484,
+    "median_baseline_prediction_pct": 67.2,
+    "median_baseline_mae_pp": 21.596870029001945,
+    "absolute_mae_improvement_pp": 1.084663718339879,
+    "relative_mae_improvement_pct": 5.022319053100328,
+    "matches_frozen_metrics": true,
+    "similarity_bins": [
+      {
+        "range": "[0.0, 0.3)",
+        "n": 973,
+        "mae_pp": 21.284345755083546,
+        "baseline_mae_pp": 21.775775995159346
+      },
+      {
+        "range": "[0.3, 0.5)",
+        "n": 1250,
+        "mae_pp": 20.153272710474422,
+        "baseline_mae_pp": 21.128419076923077
+      },
+      {
+        "range": "[0.5, 0.7)",
+        "n": 648,
+        "mae_pp": 19.807226165026837,
+        "baseline_mae_pp": 21.193801440329217
+      },
+      {
+        "range": "[0.7, 1.0]",
+        "n": 328,
+        "mae_pp": 20.982335747198913,
+        "baseline_mae_pp": 23.647713414634147
+      }
+    ]
+  },
+  "target_applicability": [
+    {
+      "step_id": "S1",
+      "display_name_ko": "아마이드 형성",
+      "predicted_yield_pct": 63.33253353190656,
+      "max_train_tanimoto": 0.48717948717948717,
+      "local_bin_n": 1250,
+      "local_bin_mae_pp": 20.153272710474422
+    },
+    {
+      "step_id": "S2",
+      "display_name_ko": "디에틸아민 치환",
+      "predicted_yield_pct": 67.19478095938592,
+      "max_train_tanimoto": 0.2978723404255319,
+      "local_bin_n": 973,
+      "local_bin_mae_pp": 21.284345755083546
+    },
+    {
+      "step_id": "U1",
+      "display_name_ko": "Ugi 반응",
+      "predicted_yield_pct": 66.08851952047739,
+      "max_train_tanimoto": 0.1566265060240964,
+      "local_bin_n": 973,
+      "local_bin_mae_pp": 21.284345755083546
+    },
+    {
+      "step_id": "A2",
+      "display_name_ko": "3성분 총괄",
+      "predicted_yield_pct": 61.051332562834794,
+      "max_train_tanimoto": 0.2857142857142857,
+      "local_bin_n": 973,
+      "local_bin_mae_pp": 21.284345755083546
+    },
+    {
+      "step_id": "A3",
+      "display_name_ko": "에스터 아마이드화",
+      "predicted_yield_pct": 61.491719554909174,
+      "max_train_tanimoto": 0.3673469387755102,
+      "local_bin_n": 1250,
+      "local_bin_mae_pp": 20.153272710474422
+    },
+    {
+      "step_id": "A4",
+      "display_name_ko": "브로민화물 치환",
+      "predicted_yield_pct": 57.30935965643384,
+      "max_train_tanimoto": 0.3673469387755102,
+      "local_bin_n": 1250,
+      "local_bin_mae_pp": 20.153272710474422
+    },
+    {
+      "step_id": "A5",
+      "display_name_ko": "아마이드 환원",
+      "predicted_yield_pct": 68.15854555806149,
+      "max_train_tanimoto": 0.23529411764705882,
+      "local_bin_n": 973,
+      "local_bin_mae_pp": 21.284345755083546
+    }
+  ],
+  "literature_comparison": {
+    "ugi": {
+      "literature_isolated_yield_pct": 69.0,
+      "drfp_reactants_only_prediction_pct": 66.08851952047739,
+      "absolute_difference_pp": 2.9114804795226092,
+      "citation": "Cerra et al., React. Chem. Eng. 2023, 8, 656–660, DOI 10.1039/D2RE00454B, Scheme 5",
+      "conditions": "CHCl3, 80 °C, residence time 66 min; automated flash chromatography; throughput 0.1 mmol h−1",
+      "direct_model_validation": false,
+      "reason": "모델 입력은 조건과 phthalide 부산물을 생략한 주생성물 중심 표현이며 문헌 실험 조건과 동일하지 않다."
+    },
+    "traditional_flow": {
+      "reported_overall_yields_pct": [
+        85.0,
+        90.0
+      ],
+      "citation": "Fitzpatrick et al., Angew. Chem. Int. Ed. 2018, DOI 10.1002/anie.201809080",
+      "source_level": "secondary citation in Fitzpatrick et al.; original Raston and Jamison reports were not independently verified in this packet",
+      "drfp_step_predictions_pct": [
+        63.33253353190656,
+        67.19478095938592
+      ],
+      "product_of_step_point_estimates_pct": 42.55615718279426,
+      "direct_model_validation": false,
+      "reason": "문헌값은 최적화된 flow 공정의 단계 또는 전체 수율이며 DRFP 값은 서로 다른 개별 반응의 점 추정치다."
+    }
+  },
+  "report_rules": [
+    "DRFP의 기준 모델 대비 MAE 개선은 1.08%p이며 R²는 0.078이다.",
+    "표적 반응의 최대 학습 Tanimoto는 각 경로와 함께 제시한다.",
+    "U1의 69% 문헌 수율과 66.09% 예측의 근접성은 비동일 조건의 사례 비교로만 해석한다.",
+    "전통 flow 전체 수율 85%와 90%는 Fitzpatrick et al.이 재인용한 값으로 표시하며 직접 검증값처럼 쓰지 않는다.",
+    "Yield-BERT raw output은 역변환 계수가 확보될 때까지 수율 백분율 또는 모델 성능 비교에 사용하지 않는다."
+  ]
+}

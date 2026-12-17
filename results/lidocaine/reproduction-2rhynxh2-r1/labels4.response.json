@@ -1,0 +1,34 @@
+{
+  "id": "26297ab3-710b-48f4-9b82-cd0c92e8a2a0",
+  "object": "chat.completion",
+  "created": 1797394543,
+  "model": "solar-pro4-260806",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"target\": [\n    \"리도카인 구조와 두 결합\",\n    \"아마이드 결합\",\n    \"3차 아민 탄소-질소 결합\"\n  ],\n  \"route\": [\n    \"문헌 합성 경로와 반응 단계\",\n    \"아마이드 형성 단계\",\n    \"디에틸아민 친핵성 치환\",\n    \"Ugi 다성분 반응\"\n  ],\n  \"alternatives\": [\n    \"AiZynthFinder 대안 경로 구조\",\n    \"세 성분 결합 반응\",\n    \"에스터 아마이드화\",\n    \"브로민화 중간체 치환\",\n    \"N-탈아세틸화\"\n  ],\n  \"sx\": [\n    \"SynthEx 독립 실행 첫 전략\",\n    \"산 염화물-아닐린 아마이드\"\n  ],\n  \"conditions\": [\n    \"합성 조건 예측 비교\",\n    \"ASKCOS 예측 온도\",\n    \"세 모델 추천 용매\"\n  ],\n  \"yields\": [\n    \"수율 예측 및 검증 결과\",\n    \"입력 조건별 수율 예측\",\n    \"예측값과 관측값 비교\"\n  ],\n  \"access\": [\n    \"치환 중심 입체 구조 분석\",\n    \"반응 중심 측면 시야\",\n    \"염소 반대편 접근 방향\",\n    \"염소 방향 입체 가림\"\n  ],\n  \"properties\": [\n    \"물성과 PM7 원자별 전하\",\n    \"녹는점과 끓는점 비교\",\n    \"PM7 부분 전하 분포\"\n  ]\n}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 44902,
+    "completion_tokens": 6851,
+    "total_tokens": 51753,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 6555,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "system_fingerprint": null,
+  "reasoning_verified": true
+}

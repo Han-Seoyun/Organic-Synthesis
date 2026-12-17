@@ -1,0 +1,149 @@
+[
+  {
+    "step_id": "S1",
+    "model": "v1",
+    "status": "completed",
+    "candidate_count": 5,
+    "error": null
+  },
+  {
+    "step_id": "S1",
+    "model": "v2_fp",
+    "status": "completed",
+    "candidate_count": 5,
+    "error": null
+  },
+  {
+    "step_id": "S1",
+    "model": "v2_graph",
+    "status": "completed",
+    "candidate_count": 5,
+    "error": null
+  },
+  {
+    "step_id": "S2",
+    "model": "v1",
+    "status": "completed",
+    "candidate_count": 5,
+    "error": null
+  },
+  {
+    "step_id": "S2",
+    "model": "v2_fp",
+    "status": "completed",
+    "candidate_count": 5,
+    "error": null
+  },
+  {
+    "step_id": "S2",
+    "model": "v2_graph",
+    "status": "completed",
+    "candidate_count": 5,
+    "error": null
+  },
+  {
+    "step_id": "U1",
+    "model": "v1",
+    "status": "completed",
+    "candidate_count": 5,
+    "error": null
+  },
+  {
+    "step_id": "U1",
+    "model": "v2_fp",
+    "status": "completed",
+    "candidate_count": 5,
+    "error": null
+  },
+  {
+    "step_id": "U1",
+    "model": "v2_graph",
+    "status": "completed",
+    "candidate_count": 5,
+    "error": null
+  },
+  {
+    "step_id": "A2",
+    "model": "v1",
+    "status": "completed",
+    "candidate_count": 5,
+    "error": null
+  },
+  {
+    "step_id": "A2",
+    "model": "v2_fp",
+    "status": "completed",
+    "candidate_count": 5,
+    "error": null
+  },
+  {
+    "step_id": "A2",
+    "model": "v2_graph",
+    "status": "completed",
+    "candidate_count": 5,
+    "error": null
+  },
+  {
+    "step_id": "A3",
+    "model": "v1",
+    "status": "completed",
+    "candidate_count": 5,
+    "error": null
+  },
+  {
+    "step_id": "A3",
+    "model": "v2_fp",
+    "status": "completed",
+    "candidate_count": 5,
+    "error": null
+  },
+  {
+    "step_id": "A3",
+    "model": "v2_graph",
+    "status": "completed",
+    "candidate_count": 5,
+    "error": null
+  },
+  {
+    "step_id": "A4",
+    "model": "v1",
+    "status": "completed",
+    "candidate_count": 5,
+    "error": null
+  },
+  {
+    "step_id": "A4",
+    "model": "v2_fp",
+    "status": "completed",
+    "candidate_count": 5,
+    "error": null
+  },
+  {
+    "step_id": "A4",
+    "model": "v2_graph",
+    "status": "completed",
+    "candidate_count": 5,
+    "error": null
+  },
+  {
+    "step_id": "A5",
+    "model": "v1",
+    "status": "completed",
+    "candidate_count": 5,
+    "error": null
+  },
+  {
+    "step_id": "A5",
+    "model": "v2_fp",
+    "status": "completed",
+    "candidate_count": 5,
+    "error": null
+  },
+  {
+    "step_id": "A5",
+    "model": "v2_graph",
+    "status": "completed",
+    "candidate_count": 5,
+    "error": null
+  }
+]

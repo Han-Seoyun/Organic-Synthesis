@@ -1,0 +1,18 @@
+{
+  "target_id": "lidocaine",
+  "step_count": 7,
+  "askcos": {
+    "repository": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
+    "commit": "d3422bf7681d6dd62abec214ac2ddbb319d6031f",
+    "models": ["v1", "v2 FP", "v2 GRAPH"],
+    "v1_weights_sha256": "35956B83E42748E229579DCEDF9B485788F0B9B3076686868770CF247F610B6F"
+  },
+  "parrot": {
+    "repository": "https://github.com/wangxr0526/Parrot",
+    "commit": "0fb2325567e21011589641544e32427c8244e2a9",
+    "configuration": "configs/config_inference_use_uspto.yaml",
+    "checkpoint_config_sha256": "8C5BF2B88086AE435CFB6FE276EAF1802BDD46FE97DA18310ABCD85F94101091",
+    "gpu": 0,
+    "beam_candidates_per_step": 15
+  }
+}

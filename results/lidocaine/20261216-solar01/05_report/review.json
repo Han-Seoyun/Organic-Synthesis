@@ -1,0 +1,28 @@
+{
+  "model": "solar-pro4-260806",
+  "responses": {
+    "labels4": "01276201-2114-41cc-9106-cd4349c45f4d",
+    "reviewed": "e176c9ac-f7e5-4434-b873-bacb62f0f88b",
+    "polish": "1abe5d10-721c-4984-8f59-7758e69c80e2"
+  },
+  "sha256": "9adde6d6d6114f3e1e126318088a3614424ab50f57f8b4e63e973ec7c93be198",
+  "output": "report/03_2026-12-16_리도카인_유기합성학_기말보고서_20261216_v2.docx",
+  "skill_sources": 24,
+  "checks": {
+    "body_pt": 11,
+    "line_pt": 15,
+    "figures": 7,
+    "tables": 1,
+    "links": 9,
+    "visual_review": [
+      "target and route",
+      "alternatives and SynthEx",
+      "conditions and yield comparison",
+      "steric views and properties",
+      "harness, conclusion and references"
+    ],
+    "pages": 5,
+    "submitted_report_comparison": "Earlier Korean draft agrees on S1 to S2, A1, yields, limitations.",
+    "evidence": "S1 to S2 supported by literature and SynthEx candidate 2. A1 matches S2. Predictions cannot resolve small yield differences."
+  }
+}

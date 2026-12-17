@@ -1,0 +1,7 @@
+/skill/** -text
+/report/** -text
+/results/** -text
+/AGENTS.md text eol=lf
+/.agents/** text eol=lf
+/.opencode/** text eol=lf
+/opencode.json text eol=lf

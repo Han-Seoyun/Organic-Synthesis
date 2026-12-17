@@ -1,0 +1,75 @@
+{
+  "checked_at": "2026-12-15T06:42:14.155603+00:00",
+  "versions": {
+    "opencode": "2.3.2",
+    "pi": "1.10.0",
+    "feynman": "0.5.84"
+  },
+  "transport_only": true,
+  "live_solar_verified": false,
+  "tests": {
+    "pi": {
+      "harness": "pi",
+      "live": false,
+      "input_sha256": "aafa5b80678806840d674cf7e26a31ec9eeec48d5e5d7434a35a4df6428b1ffc",
+      "paths": [
+        "/v1/chat/completions"
+      ],
+      "model": "solar-pro4-260806",
+      "packet_present": true,
+      "user_chars": 93810,
+      "system_chars": 1741,
+      "tool_count": 0,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "messages_sha256": "bc4050cb9ac2952c47e5e0fc2e5a341f5310bd6cb7d651afbabaa16f0d31d43e",
+      "exit_code": 0,
+      "seconds": 0.44,
+      "ok": true
+    },
+    "feynman": {
+      "harness": "feynman",
+      "live": false,
+      "input_sha256": "aafa5b80678806840d674cf7e26a31ec9eeec48d5e5d7434a35a4df6428b1ffc",
+      "paths": [
+        "/v1/chat/completions"
+      ],
+      "model": "solar-pro4-260806",
+      "packet_present": true,
+      "user_chars": 93810,
+      "system_chars": 14347,
+      "tool_count": 21,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "messages_sha256": "e6f1b515a729f6c4e8bda4425a94a1b93db43624e390a84b220c4311f844d43c",
+      "exit_code": 0,
+      "seconds": 6.72,
+      "ok": true
+    },
+    "opencode": {
+      "harness": "opencode",
+      "live": false,
+      "input_sha256": "aafa5b80678806840d674cf7e26a31ec9eeec48d5e5d7434a35a4df6428b1ffc",
+      "paths": [
+        "/v1/chat/completions"
+      ],
+      "model": "solar-pro4-260806",
+      "packet_present": true,
+      "user_chars": 93810,
+      "system_chars": 1520,
+      "tool_count": 1,
+      "roles": [
+        "system",
+        "user"
+      ],
+      "messages_sha256": "cd845b753eaa6035d2e8e81575b7905b2c737f35bd6e03d15c89cf4afc3a4694",
+      "exit_code": 0,
+      "seconds": 1.47,
+      "ok": true
+    }
+  }
+}

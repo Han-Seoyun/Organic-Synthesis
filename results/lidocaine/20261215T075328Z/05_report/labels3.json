@@ -1,0 +1,40 @@
+{
+  "route": [
+    "Lidocaine free base synthesis routes",
+    "S1 amide formation",
+    "S2 diethylamine substitution",
+    "U1 net Ugi reaction"
+  ],
+  "alternatives": [
+    "AiZynthFinder alternative routes",
+    "A2 three component coupling",
+    "A3 ester amide formation",
+    "A4 bromo intermediate route",
+    "A5 acetyl group removal"
+  ],
+  "sx": [
+    "SynthEx distinct candidate",
+    "Amidation with substituted acyl chloride"
+  ],
+  "conditions": [
+    "ASKCOS v2 temperature and agents",
+    "v2 temperature comparison",
+    "v2 first ranked agents"
+  ],
+  "yields": [
+    "DRFP yield predictions and holdout",
+    "DRFP matrix by step and variant",
+    "General holdout scatter"
+  ],
+  "access": [
+    "S2 substrate access views",
+    "Side view geometry",
+    "Opposite chlorine view",
+    "Chlorine side view"
+  ],
+  "properties": [
+    "Lidocaine physical and electronic properties",
+    "Melting to boiling range",
+    "PM7 site charges"
+  ]
+}

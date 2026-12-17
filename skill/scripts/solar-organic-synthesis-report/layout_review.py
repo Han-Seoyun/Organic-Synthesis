@@ -1,0 +1,254 @@
+"""Render every report page and perform deterministic, non-human layout checks."""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+import unicodedata
+from collections import Counter
+from pathlib import Path
+
+from docx import Document
+
+
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def _normal(text: str) -> str:
+    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", text or ""))
+
+
+def _tokens(text: str) -> list[str]:
+    """Return stable visible tokens across DOCX and PDF font substitutions."""
+    return re.findall(r"[0-9A-Za-z가-힣]+", unicodedata.normalize("NFKC", text or "").casefold())
+
+
+def _cell_present(expected: str, visible: str) -> bool:
+    """Match a table cell after PDF line wrapping without ignoring missing content."""
+    expected_normal, visible_normal = _normal(expected).casefold(), _normal(visible).casefold()
+    if expected_normal and expected_normal in visible_normal:
+        return True
+    expected_tokens = _tokens(expected)
+    if not expected_tokens:
+        return bool(expected_normal and expected_normal in visible_normal)
+    visible_tokens = set(_tokens(visible))
+    # PDF extraction can detach punctuation and subscripts, but it preserves the
+    # words and numbers. Every meaningful cell token must remain in its column.
+    hits=[token in visible_tokens or token in visible_normal for token in expected_tokens]
+    if len(expected_tokens)<=3:
+        return all(hits)
+    # Wrapped rows can split one Korean word around a neighbouring line. Long
+    # cells still need nearly all tokens, including hashes and numeric values.
+    matched=sum(len(token) for token,ok in zip(expected_tokens,hits) if ok)
+    return sum(hits)>=len(hits)-2 and matched/sum(map(len,expected_tokens))>=.82
+
+
+def _page_text(pdf: Path) -> list[str]:
+    raw = subprocess.check_output(
+        ["pdftotext", "-layout", "-enc", "UTF-8", str(pdf), "-"],
+        timeout=60,
+    ).decode("utf-8", errors="replace")
+    return raw.split("\f")[:-1]
+
+
+def _image_pages(pdf: Path) -> Counter:
+    """Return the number of raster images on each one-based PDF page."""
+    raw = subprocess.check_output(["pdfimages", "-list", str(pdf)], timeout=60).decode(
+        "utf-8", errors="replace"
+    )
+    pages = Counter()
+    for line in raw.splitlines():
+        match = re.match(r"^\s*(\d+)\s+\d+\s+(?:image|stencil)\b", line)
+        if match:
+            pages[int(match.group(1))] += 1
+    return pages
+
+
+def _caption_pages(docx: Path, pages: list[str], prefix="그림"):
+    document = Document(docx)
+    captions = [
+        paragraph.text.strip()
+        for paragraph in document.paragraphs
+        if paragraph.style.name == "Caption" and paragraph.text.strip().startswith(prefix)
+    ]
+    normalized_pages = [_normal(page) for page in pages]
+    located = []
+    for caption in captions:
+        # Use a stable prefix because PDF line wrapping does not preserve DOCX runs.
+        key = _normal(caption)[:32]
+        matches = [index + 1 for index, page in enumerate(normalized_pages) if key in page]
+        located.append({"caption": caption, "pages": matches})
+    return located
+
+
+def _wrapped_last_row(pdf, page_number, table, caption):
+    """Read each cell by horizontal position when wrapped columns are interleaved."""
+    import xml.etree.ElementTree as ET
+    page=str(page_number)
+    raw=subprocess.check_output(["pdftotext","-f",page,"-l",page,"-bbox",str(pdf),"-"],timeout=60)
+    tree=ET.fromstring(raw).find(".//{*}page")
+    if tree is None:
+        return False
+    words=sorted(tree.findall(".//{*}word"),key=lambda w:(round(float(w.get("yMin"))),float(w.get("xMin"))))
+    stream=""
+    offsets=[]
+    for w in words:
+        part=_normal(w.text)
+        stream+=part
+        offsets.extend([float(w.get("yMin"))]*len(part))
+    idx=stream.find(_normal(caption)[:32])
+    if idx<0:
+        return False
+    top=offsets[idx]
+    widths=[col.width.pt for col in table.columns]
+    left=(float(tree.get("width"))-sum(widths))/2
+    for cell,width in zip(table.rows[-1].cells,widths):
+        text=" ".join(w.text or "" for w in words if float(w.get("yMin"))<top-2
+                      and left-1<=(float(w.get("xMin"))+float(w.get("xMax")))/2<left+width+1)
+        if not _cell_present(cell.text,text):
+            return False
+        left+=width
+    return True
+
+
+def review_layout(docx: Path, pdf: Path, out: Path, metrics: dict) -> dict:
+    """Create page PNGs and return an automatic review distinct from human review."""
+    out = Path(out)
+    page_dir = out / "rendered_pages"
+    page_dir.mkdir(parents=True, exist_ok=True)
+    for old in page_dir.glob("page-*.png"):
+        old.unlink()
+    subprocess.run(
+        ["pdftoppm", "-r", "144", "-png", str(pdf), str(page_dir / "page")],
+        check=True,
+        timeout=180,
+    )
+    page_pngs = sorted(page_dir.glob("page-*.png"))
+    texts = _page_text(pdf)
+    images = _image_pages(pdf)
+    captions = _caption_pages(docx, texts)
+    errors = []
+    warnings = []
+    document=Document(docx)
+    tables=_caption_pages(docx,texts,"표")
+    if len(tables)!=len(document.tables):
+        errors.append("표와 캡션 수가 다르다.")
+    for p in document.paragraphs:
+        if p.style.name!="Caption":
+            continue
+        prev=p._p.getprevious()
+        is_table=p.text.strip().startswith("표")
+        if p.alignment!=1 or prev is None or not (
+                prev.tag.endswith("}tbl") if is_table else prev.xpath(".//w:drawing")):
+            errors.append("자료 바로 아래 가운데 정렬 캡션 확인 "+p.text[:18])
+    for table,item in zip(document.tables,tables):
+        if len(item["pages"])!=1:
+            errors.append("표 캡션 위치 확인 "+item["caption"][:18])
+            continue
+        page=_normal(texts[item["pages"][0]-1])
+        before=page.split(_normal(item["caption"])[:32],1)[0]
+        # A long first-column name can wrap across other cells in PDF reading order.
+        if not all(_normal(c.text) in before for c in table.rows[-1].cells) and not _wrapped_last_row(
+                pdf,item["pages"][0],table,item["caption"]):
+            errors.append("표 마지막 행과 캡션이 다른 쪽에 배치됨 "+item["caption"][:18])
+
+    if len(page_pngs) != metrics["pages"] or len(texts) != metrics["pages"]:
+        errors.append("PDF 페이지 수, 추출 텍스트 페이지 수, 렌더링 PNG 수가 일치하지 않는다.")
+    if metrics["pages"] > 20:
+        errors.append("보고서가 최대 20쪽을 초과한다.")
+    if metrics.get("title_midword"):
+        errors.append("문서 제목이 단어 중간에서 분리되었다.")
+    if metrics.get("short_references"):
+        errors.append("참고문헌만 남은 정보 밀도가 낮은 마지막 페이지가 생성되었다.")
+
+    large_gaps = [
+        {"page": index + 1, "bottom_gap_pt": gap}
+        for index, gap in enumerate(metrics.get("bottom_gap_pt", [])[:-1])
+        if gap > 190
+    ]
+    severe_gaps = [item for item in large_gaps if item["bottom_gap_pt"] > 260]
+    if severe_gaps:
+        errors.append("본문 페이지에 260pt를 넘는 과도한 하단 공백이 있다.")
+    elif large_gaps:
+        warnings.append("본문 페이지에 190pt를 넘는 하단 공백이 있어 사람의 시각 검토가 필요하다.")
+
+    missing_captions = [item["caption"] for item in captions if len(item["pages"]) != 1]
+    if missing_captions:
+        errors.append("그림 캡션 일부를 PDF의 정확한 한 페이지에서 찾지 못했다.")
+    caption_counts = Counter(item["pages"][0] for item in captions if len(item["pages"]) == 1)
+    image_caption_mismatch = []
+    for page, count in sorted(images.items()):
+        if caption_counts[page] < count:
+            image_caption_mismatch.append({
+                "page": page,
+                "raster_images": count,
+                "figure_captions": caption_counts[page],
+            })
+    if image_caption_mismatch:
+        errors.append("그림과 해당 캡션이 같은 페이지에 존재한다는 조건을 충족하지 못했다.")
+
+    empty_pages = [index + 1 for index, text in enumerate(texts) if len(_normal(text)) < 35]
+    if empty_pages:
+        errors.append("제목 또는 그림만 배치되었을 가능성이 있는 정보량 부족 페이지가 있다.")
+
+    status = "pass" if not errors else "fail"
+    return {
+        "schema_version": "1.0",
+        "automatic_review": {
+            "status": status,
+            "method": "PDF text geometry, raster-image inventory, and full-page PNG rendering",
+            "errors": errors,
+            "warnings": warnings,
+        },
+        "human_visual_review": {
+            "status": "not_performed",
+            "required_before_submission": True,
+            "scope": "겹침, 잘림, 글자 가독성, 구조식 해상도와 전체 페이지 정보 밀도",
+        },
+        "checks": {
+            "pages": metrics["pages"],
+            "bottom_gap_pt": metrics.get("bottom_gap_pt", []),
+            "large_bottom_gaps": large_gaps,
+            "empty_pages": empty_pages,
+            "figure_captions": captions,
+            "table_captions": tables,
+            "raster_images_by_page": dict(sorted(images.items())),
+            "image_caption_mismatch": image_caption_mismatch,
+        },
+        "artifacts": {
+            "docx": docx.name,
+            "docx_sha256": _sha256(docx),
+            "pdf": pdf.name,
+            "pdf_sha256": _sha256(pdf),
+            "page_pngs": [str(path.relative_to(out)).replace("\\", "/") for path in page_pngs],
+        },
+    }
+
+
+def write_review(review: dict, out: Path) -> None:
+    out = Path(out)
+    (out / "review.json").write_text(
+        json.dumps(review, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    automatic = review["automatic_review"]
+    lines = ["# 자동 조판 검토", "", f"- 상태: `{automatic['status']}`", ""]
+    if automatic["errors"]:
+        lines += ["## 발행 차단 항목", ""] + [f"- {item}" for item in automatic["errors"]] + [""]
+    else:
+        lines += ["- 발행 차단 항목 없음.", ""]
+    if automatic["warnings"]:
+        lines += ["## 경고", ""] + [f"- {item}" for item in automatic["warnings"]] + [""]
+    lines += [
+        "## 사람의 시각 검토",
+        "",
+        "- 자동 검토와 별개로 제출 전 전체 페이지 PNG를 사람이 확인해야 한다.",
+        "",
+    ]
+    (out / "failed_items.md").write_text("\n".join(lines), encoding="utf-8")

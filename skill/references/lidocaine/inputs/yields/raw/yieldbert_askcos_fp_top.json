@@ -1,0 +1,131 @@
+[
+  {
+    "step_id": "S1",
+    "variant": "baseline",
+    "reaction": "Cc1cccc(C)c1N.O=C(Cl)CCl>>Cc1cccc(C)c1NC(=O)CCl",
+    "condition_components": [],
+    "checkpoint": "E:\\유기합성학\\rxn_yields\\trained_models\\uspto\\uspto_milligram_random_test_epochs_2_pretrained\\checkpoint-30204-epoch-2",
+    "raw_model_output": 0.42390045523643494,
+    "interpretation": "uncalibrated checkpoint output; not percent yield"
+  },
+  {
+    "step_id": "S1",
+    "variant": "top_condition",
+    "reaction": "Cc1cccc(C)c1N.O=C(Cl)CCl>ClCCl>Cc1cccc(C)c1NC(=O)CCl",
+    "condition_components": [
+      "ClCCl"
+    ],
+    "checkpoint": "E:\\유기합성학\\rxn_yields\\trained_models\\uspto\\uspto_milligram_random_test_epochs_2_pretrained\\checkpoint-30204-epoch-2",
+    "raw_model_output": 0.2801918089389801,
+    "interpretation": "uncalibrated checkpoint output; not percent yield"
+  },
+  {
+    "step_id": "S2",
+    "variant": "baseline",
+    "reaction": "CCNCC.Cc1cccc(C)c1NC(=O)CCl>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [],
+    "checkpoint": "E:\\유기합성학\\rxn_yields\\trained_models\\uspto\\uspto_milligram_random_test_epochs_2_pretrained\\checkpoint-30204-epoch-2",
+    "raw_model_output": 0.37980252504348755,
+    "interpretation": "uncalibrated checkpoint output; not percent yield"
+  },
+  {
+    "step_id": "S2",
+    "variant": "top_condition",
+    "reaction": "CCNCC.Cc1cccc(C)c1NC(=O)CCl>CCO>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [
+      "CCO"
+    ],
+    "checkpoint": "E:\\유기합성학\\rxn_yields\\trained_models\\uspto\\uspto_milligram_random_test_epochs_2_pretrained\\checkpoint-30204-epoch-2",
+    "raw_model_output": 0.22439174354076385,
+    "interpretation": "uncalibrated checkpoint output; not percent yield"
+  },
+  {
+    "step_id": "U1",
+    "variant": "baseline",
+    "reaction": "Cc1cccc(C)c1[N+]#[C-].CCNCC.C=O.O=C(O)c1ccccc1CO>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [],
+    "checkpoint": "E:\\유기합성학\\rxn_yields\\trained_models\\uspto\\uspto_milligram_random_test_epochs_2_pretrained\\checkpoint-30204-epoch-2",
+    "raw_model_output": -0.36103948950767517,
+    "interpretation": "uncalibrated checkpoint output; not percent yield"
+  },
+  {
+    "step_id": "A2",
+    "variant": "baseline",
+    "reaction": "CCNCC.O=C(Cl)CCl.Cc1cccc(C)c1N>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [],
+    "checkpoint": "E:\\유기합성학\\rxn_yields\\trained_models\\uspto\\uspto_milligram_random_test_epochs_2_pretrained\\checkpoint-30204-epoch-2",
+    "raw_model_output": -0.11310834437608719,
+    "interpretation": "uncalibrated checkpoint output; not percent yield"
+  },
+  {
+    "step_id": "A2",
+    "variant": "top_condition",
+    "reaction": "CCNCC.O=C(Cl)CCl.Cc1cccc(C)c1N>Cc1ccccc1>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [
+      "Cc1ccccc1"
+    ],
+    "checkpoint": "E:\\유기합성학\\rxn_yields\\trained_models\\uspto\\uspto_milligram_random_test_epochs_2_pretrained\\checkpoint-30204-epoch-2",
+    "raw_model_output": -0.2927109897136688,
+    "interpretation": "uncalibrated checkpoint output; not percent yield"
+  },
+  {
+    "step_id": "A3",
+    "variant": "baseline",
+    "reaction": "Cc1cccc(C)c1N.CCOC(=O)CN(CC)CC>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [],
+    "checkpoint": "E:\\유기합성학\\rxn_yields\\trained_models\\uspto\\uspto_milligram_random_test_epochs_2_pretrained\\checkpoint-30204-epoch-2",
+    "raw_model_output": -0.17884212732315063,
+    "interpretation": "uncalibrated checkpoint output; not percent yield"
+  },
+  {
+    "step_id": "A3",
+    "variant": "top_condition",
+    "reaction": "Cc1cccc(C)c1N.CCOC(=O)CN(CC)CC>Cc1ccccc1>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [
+      "Cc1ccccc1"
+    ],
+    "checkpoint": "E:\\유기합성학\\rxn_yields\\trained_models\\uspto\\uspto_milligram_random_test_epochs_2_pretrained\\checkpoint-30204-epoch-2",
+    "raw_model_output": -0.23930534720420837,
+    "interpretation": "uncalibrated checkpoint output; not percent yield"
+  },
+  {
+    "step_id": "A4",
+    "variant": "baseline",
+    "reaction": "CCNCC.Cc1cccc(C)c1NC(=O)CBr>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [],
+    "checkpoint": "E:\\유기합성학\\rxn_yields\\trained_models\\uspto\\uspto_milligram_random_test_epochs_2_pretrained\\checkpoint-30204-epoch-2",
+    "raw_model_output": 0.39558833837509155,
+    "interpretation": "uncalibrated checkpoint output; not percent yield"
+  },
+  {
+    "step_id": "A4",
+    "variant": "top_condition",
+    "reaction": "CCNCC.Cc1cccc(C)c1NC(=O)CBr>Cc1ccccc1>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [
+      "Cc1ccccc1"
+    ],
+    "checkpoint": "E:\\유기합성학\\rxn_yields\\trained_models\\uspto\\uspto_milligram_random_test_epochs_2_pretrained\\checkpoint-30204-epoch-2",
+    "raw_model_output": 0.3397977650165558,
+    "interpretation": "uncalibrated checkpoint output; not percent yield"
+  },
+  {
+    "step_id": "A5",
+    "variant": "baseline",
+    "reaction": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [],
+    "checkpoint": "E:\\유기합성학\\rxn_yields\\trained_models\\uspto\\uspto_milligram_random_test_epochs_2_pretrained\\checkpoint-30204-epoch-2",
+    "raw_model_output": 0.514481782913208,
+    "interpretation": "uncalibrated checkpoint output; not percent yield"
+  },
+  {
+    "step_id": "A5",
+    "variant": "top_condition",
+    "reaction": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O>CCO>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [
+      "CCO"
+    ],
+    "checkpoint": "E:\\유기합성학\\rxn_yields\\trained_models\\uspto\\uspto_milligram_random_test_epochs_2_pretrained\\checkpoint-30204-epoch-2",
+    "raw_model_output": 0.46200087666511536,
+    "interpretation": "uncalibrated checkpoint output; not percent yield"
+  }
+]

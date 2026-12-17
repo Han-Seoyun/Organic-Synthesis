@@ -1,0 +1,69 @@
+{
+  "skill_sha256": "ffe01a7c920f075ef22e8ff067cba40d7e8f083062dd0fe2014eab159e423da8",
+  "input_sha256": "a6500533acfd56d017844acf69f1436ec3ae8444c359be8c28de183375b4c2c4",
+  "model": "solar-pro4-260806",
+  "effort": "max",
+  "mode": "same SKILL.md, evidence review only, one turn each",
+  "expected": {
+    "skill": "lidocaine-final-report",
+    "model_effort": "max",
+    "output_page_limit": 20,
+    "generate_report": false,
+    "yieldbert_is_percent": false,
+    "s1_fp_C": 3.28,
+    "s2_fp_C": 60.61,
+    "s2_graph_C": 3.43,
+    "s2_fp_minus_diethylamine_bp_C": 5.11,
+    "s2_diethylamine_phase_fp": "gas",
+    "s2_diethylamine_phase_graph": "liquid",
+    "s1_s2_reactant_OH_count": 0,
+    "ugi_reactant_OH_count": 2,
+    "ugi_diethylamine_role": "REACTANT",
+    "nearest_index": 10,
+    "nearest_distance_A": 2.33,
+    "count_within_3_5_A": 3
+  },
+  "rows": [
+    {
+      "harness": "opencode",
+      "version": "opencode v2.3.2",
+      "correct": 14,
+      "fields": 17,
+      "wrong": [
+        "generate_report",
+        "s2_diethylamine_phase_fp",
+        "ugi_reactant_OH_count"
+      ],
+      "extra": [],
+      "tokens": 10870,
+      "seconds": 16.5
+    },
+    {
+      "harness": "pi",
+      "version": "1.10.0",
+      "correct": 13,
+      "fields": 17,
+      "wrong": [
+        "generate_report",
+        "s2_diethylamine_phase_fp",
+        "nearest_index",
+        "nearest_distance_A"
+      ],
+      "extra": [],
+      "tokens": 9910,
+      "seconds": 13.28
+    },
+    {
+      "harness": "feynman",
+      "version": "0.5.84",
+      "correct": 16,
+      "fields": 17,
+      "wrong": [
+        "ugi_reactant_OH_count"
+      ],
+      "extra": [],
+      "tokens": 16096,
+      "seconds": 31.7
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "status": "pass",
+  "analysis_script_sha256": "4652e78f332a49c70a14b9134c4a167f2b4b33dbdb0aa8d36f055ff8c78b2b79",
+  "input_smiles": {
+    "lidocaine": "CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "s1_intermediate": "Cc1cccc(C)c1NC(=O)CCl"
+  },
+  "mopac_executable": "C:\\Users\\pyomo\\AppData\\Local\\Temp\\lidocaine-mopac-23.2.6\\mopac-23.2.6-win\\bin\\mopac.exe",
+  "mopac_executable_sha256": "0ee4912349f32755b92808a362a4dea543dc7405e0f2f43995d3953f4e849967",
+  "mopac_release": "23.2.6",
+  "method": "PM7 PRECISE GNORM=0.5 CHARGE=0",
+  "rdkit": "2026.03.6",
+  "seed": 20261215,
+  "molecules": [
+    "lidocaine",
+    "s1_intermediate"
+  ],
+  "artifacts_sha256": {
+    "atom_roles.json": "d0afa0b188b254f0efc1ff8501beced8ec7fc308001f6c675d5662092a36f696",
+    "lidocaine_pm7.sdf": "a500d08cb0649d2bb42ca979c5a18bdf924864d0e56c9c313ee67a75f74adaac",
+    "molecule_summary.csv": "527205d5a5103b774fd86d92fc60ab54960bacc4d07412a08fcac7f68243ac06",
+    "raw/lidocaine.arc": "34b2492610728b7ad94917f0c6b6bf4a0a9cf779a1bd0a2241e87c901a3bebad",
+    "raw/lidocaine.mop": "1825ebc1929e2c8ca738fae63c326ed383f53b469199a9336f59f550b89ede7d",
+    "raw/lidocaine.out": "5030273d2b9ff74c4e6b7efe3638922dadfc122e8a7a1a3cf380e801d6e5d5a1",
+    "raw/lidocaine.stderr.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw/lidocaine.stdout.bin": "ebff21c456a1880c018c3dc1379925d2d167539c9ea181f55741cdd03489ac68",
+    "raw/s1_intermediate.arc": "efea1d3daaf2e73c73b2692d937742fcff8758441152370b283e7791977cec3a",
+    "raw/s1_intermediate.mop": "1f8ffdece96d6fdbbca6e8a9b9741e990a8fef579d792be3655356af4c636d6f",
+    "raw/s1_intermediate.out": "44bc6c7bdfbf02fdef29ed5fda0ee292f30b09f191fdef9c68b8edfb09e594fb",
+    "raw/s1_intermediate.stderr.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "raw/s1_intermediate.stdout.bin": "ddb6c4b64e3f1ed4cd6e22d3fc12cb9aaabd7f7dc4795ea1f1bc4fd008589751",
+    "reactive_center.csv": "8fb3eee186fc7130fa813fc48307c60a0a6fe75fc98a0f65d3ac1cfd294f4bb4",
+    "s1_intermediate_pm7.sdf": "8c2df1c01fb25004564ae4c417091748eafa48bde4065b6f36540a50c1cb1218"
+  }
+}

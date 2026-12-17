@@ -1,0 +1,7 @@
+{
+  "directory": "20261215T072602Z",
+  "run_id": "4d92d5bdfc4374f2",
+  "model": "gemini-3.7-flash",
+  "status": "interrupted",
+  "note": "Stopped after timeout and retry, strategy only"
+}

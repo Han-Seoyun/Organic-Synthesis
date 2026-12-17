@@ -1,0 +1,78 @@
+{
+  "selected": "layout-3",
+  "candidates": {
+    "layout-0": {
+      "pages": 11,
+      "bottom_gap_pt": [
+        199.2,
+        231.8,
+        10.4,
+        37.3,
+        10.8,
+        79.0,
+        4.6,
+        35.9,
+        141.5,
+        9.9,
+        633.9
+      ],
+      "title_midword": false,
+      "short_references": true
+    },
+    "layout-1": {
+      "pages": 11,
+      "bottom_gap_pt": [
+        199.2,
+        231.8,
+        10.4,
+        37.3,
+        17.8,
+        123.0,
+        4.6,
+        59.9,
+        141.5,
+        9.9,
+        633.9
+      ],
+      "title_midword": false,
+      "short_references": true
+    },
+    "layout-2": {
+      "pages": 11,
+      "bottom_gap_pt": [
+        199.2,
+        243.4,
+        2.1,
+        100.3,
+        42.5,
+        138.6,
+        37.0,
+        69.1,
+        165.5,
+        9.6,
+        646.9
+      ],
+      "title_midword": false,
+      "short_references": true
+    },
+    "layout-3": {
+      "pages": 10,
+      "bottom_gap_pt": [
+        7.9,
+        129.7,
+        8.5,
+        9.2,
+        9.2,
+        18.4,
+        78.3,
+        189.4,
+        9.3,
+        659.9
+      ],
+      "title_midword": false,
+      "short_references": true
+    }
+  },
+  "automatic_visual_review": "fail",
+  "human_visual_review": "not_performed"
+}

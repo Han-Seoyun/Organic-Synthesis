@@ -1,0 +1,15 @@
+D:\chemistry-envs\rxn_yields\lib\site-packages\rxnfp\models.py:15: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+This extension has only been tested with simpletransformers==0.34.4
+D:\chemistry-envs\rxn_yields\lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+
+  0%|          | 0/2 [00:00<?, ?it/s]D:\chemistry-envs\rxn_yields\lib\site-packages\torch\nn\modules\loss.py:630: UserWarning: Using a target size (torch.Size([8])) that is different to the input size (torch.Size([8, 1])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  return F.mse_loss(input, target, reduction=self.reduction)
+
+ 50%|█████     | 1/2 [00:00<00:00,  5.00it/s]D:\chemistry-envs\rxn_yields\lib\site-packages\torch\nn\modules\loss.py:630: UserWarning: Using a target size (torch.Size([6])) that is different to the input size (torch.Size([6, 1])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  return F.mse_loss(input, target, reduction=self.reduction)
+
+100%|██████████| 2/2 [00:00<00:00,  5.72it/s]
+100%|██████████| 2/2 [00:00<00:00,  5.60it/s]
+{"status": "completed", "predictions": 14}

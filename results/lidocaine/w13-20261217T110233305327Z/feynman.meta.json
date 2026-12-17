@@ -1,0 +1,23 @@
+{
+  "harness": "feynman",
+  "live": false,
+  "input_sha256": "a6500533acfd56d017844acf69f1436ec3ae8444c359be8c28de183375b4c2c4",
+  "paths": [
+    "/v1/chat/completions"
+  ],
+  "model": "solar-pro4-260806",
+  "packet_present": true,
+  "user_chars": 10927,
+  "system_chars": 14347,
+  "tool_count": 21,
+  "roles": [
+    "system",
+    "user"
+  ],
+  "messages_sha256": "a56745f9be529d9759fa46c13bbf428c2fc932a3ed47ab43ad69fbe75bd44e9e",
+  "exit_code": 0,
+  "seconds": 9.11,
+  "ok": true,
+  "skill_sha256": "ffe01a7c920f075ef22e8ff067cba40d7e8f083062dd0fe2014eab159e423da8",
+  "version": "0.5.84"
+}

@@ -1,0 +1,100 @@
+[
+  {
+    "step_id": "S1",
+    "variant": "baseline",
+    "reaction": "Cc1cccc(C)c1N.O=C(Cl)CCl>>Cc1cccc(C)c1NC(=O)CCl",
+    "condition_components": []
+  },
+  {
+    "step_id": "S1",
+    "variant": "top_condition",
+    "reaction": "Cc1cccc(C)c1N.O=C(Cl)CCl>ClCCl>Cc1cccc(C)c1NC(=O)CCl",
+    "condition_components": [
+      "ClCCl"
+    ]
+  },
+  {
+    "step_id": "S2",
+    "variant": "baseline",
+    "reaction": "CCNCC.Cc1cccc(C)c1NC(=O)CCl>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": []
+  },
+  {
+    "step_id": "S2",
+    "variant": "top_condition",
+    "reaction": "CCNCC.Cc1cccc(C)c1NC(=O)CCl>CCO>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [
+      "CCO"
+    ]
+  },
+  {
+    "step_id": "U1",
+    "variant": "baseline",
+    "reaction": "Cc1cccc(C)c1[N+]#[C-].CCNCC.C=O.O=C(O)c1ccccc1CO>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": []
+  },
+  {
+    "step_id": "U1",
+    "variant": "top_condition",
+    "reaction": "Cc1cccc(C)c1[N+]#[C-].CCNCC.C=O.O=C(O)c1ccccc1CO>ClCCCl>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [
+      "ClCCCl"
+    ]
+  },
+  {
+    "step_id": "A2",
+    "variant": "baseline",
+    "reaction": "CCNCC.O=C(Cl)CCl.Cc1cccc(C)c1N>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": []
+  },
+  {
+    "step_id": "A2",
+    "variant": "top_condition",
+    "reaction": "CCNCC.O=C(Cl)CCl.Cc1cccc(C)c1N>Cc1ccccc1>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [
+      "Cc1ccccc1"
+    ]
+  },
+  {
+    "step_id": "A3",
+    "variant": "baseline",
+    "reaction": "Cc1cccc(C)c1N.CCOC(=O)CN(CC)CC>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": []
+  },
+  {
+    "step_id": "A3",
+    "variant": "top_condition",
+    "reaction": "Cc1cccc(C)c1N.CCOC(=O)CN(CC)CC>C1CCOC1>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [
+      "C1CCOC1"
+    ]
+  },
+  {
+    "step_id": "A4",
+    "variant": "baseline",
+    "reaction": "CCNCC.Cc1cccc(C)c1NC(=O)CBr>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": []
+  },
+  {
+    "step_id": "A4",
+    "variant": "top_condition",
+    "reaction": "CCNCC.Cc1cccc(C)c1NC(=O)CBr>ClCCl>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [
+      "ClCCl"
+    ]
+  },
+  {
+    "step_id": "A5",
+    "variant": "baseline",
+    "reaction": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": []
+  },
+  {
+    "step_id": "A5",
+    "variant": "top_condition",
+    "reaction": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O>C1CCOC1>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [
+      "C1CCOC1"
+    ]
+  }
+]

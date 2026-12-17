@@ -1,0 +1,28 @@
+{
+  "target": {
+    "name": "Lidocaine free base",
+    "cid": 3676,
+    "smiles": "CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "formal_charge": 0
+  },
+  "mode": "offline evidence replay",
+  "source_root": "skill/references/lidocaine",
+  "candidate_records": 84,
+  "files": {
+    "acid_base.csv": "2670af060d438d2033f0fc18eff4694d7a0d00bdcaf1a0eb37170ca62649c076",
+    "all_candidates.csv": "21893f1074c27ca7f734589a2f52674439f883cf73be8557cd07e4ee76fce8f7",
+    "all_candidates.json": "7efc81a855ad27d8306955a7e276be1f5275242586873fbaf1a99d4438568a21",
+    "alternative_candidates.csv": "81507cae7f167956202c8f05bdee28aed984d03bfaa489ada0cf0a9e868de8e7",
+    "condition_candidates.csv": "f41536c6be8ff06b67a4fcdec8beddd2532bd5fb5b2f37a8a45230c7e15b82c8",
+    "conditions.csv": "4fbf847bafb08fc6233846801f5d5cd4759135ee97c7f4a7da738d026d4f0f39",
+    "electron_flow.csv": "120ef060979f7826ff2adfe4921bb18861515357658fefce720257d8593f8abf",
+    "harness.csv": "6b6f5af72e9728cfcad03b4b187429d9f016d63b74be707c6478e9ebdb9bd9da",
+    "model_settings.csv": "31829ae088a6db6f116156da96f4df235b5a8791b5cb92e06da991aced9d2195",
+    "model_sources.json": "fafda6dc04075b22d5340def6f82e8fcbb895719ec4765b33d11257c6d686e65",
+    "neighbors.csv": "de12c7b8e8a6e4af95e94edf27df80ceab941120aad17dda17da67eb2cd78798",
+    "phase.csv": "1286e236f823b33744802beef114366994c69a17f12b8415a98c95c9e741ee33",
+    "route_reactions.json": "666c60cb759846e8903b6273ff61ca0bc0375928c3e5a8dc37d07b7d8f9d5132",
+    "yield_applicability.json": "6522cd7e19ceedfaf5b7cecb750efa85b7b082039b86243c5a096e16b5d47e73",
+    "yields.csv": "2ab2f7d29dc74caa227de99fc712ce4623281bb084c62bb964395ebae04bccbd"
+  }
+}

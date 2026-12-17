@@ -1,0 +1,4 @@
+﻿harness,version,score,tokens,seconds,incorrect
+OpenCode,opencode v2.3.2,14/17,10870,16.5,generate_report | s2_diethylamine_phase_fp | ugi_reactant_OH_count
+Pi,1.10.0,13/17,9910,13.28,generate_report | s2_diethylamine_phase_fp | nearest_index | nearest_distance_A
+Feynman,0.5.84,16/17,16096,31.7,ugi_reactant_OH_count

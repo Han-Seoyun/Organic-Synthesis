@@ -1,0 +1,33 @@
+{
+  "id": "64f4d9e9-8a63-4d90-b9a2-69cc89e5da4a",
+  "object": "chat.completion",
+  "created": 1797342203,
+  "model": "solar-pro4-260806",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"route\": [\n    \"리도카인 합성 경로 구조 비교\",\n    \"S1: 아미드 결합 형성\",\n    \"S2 (A1): 디에틸아민 친핵성 치환\",\n    \"U1: Ugi 다성분 반응\"\n  ],\n  \"alternatives\": [\n    \"AiZynthFinder 대안 경로 구조\",\n    \"A2: 세 성분 한 반응\",\n    \"A3: 에스터에서 아마이드 형성\",\n    \"A4: 브로민 치환 중간체 이용\",\n    \"A5: N-아세틸기 제거\"\n  ],\n  \"sx\": [\n    \"SynthEx 독립 후보 1 구조\",\n    \"S1: 아실 클로라이드 + 디에틸아미노기\"\n  ],\n  \"conditions\": [\n    \"ASKCOS·Parrot 조건 예측 비교\",\n    \"ASKCOS v2 온도\",\n    \"모델별 1순위 시약·용매\"\n  ],\n  \"yields\": [\n    \"DRFP 수율 예측과 검증 오차\",\n    \"단계별 DRFP/ExtraTrees 행렬\",\n    \"일반 검증 산점도\"\n  ],\n  \"access\": [\n    \"S2 기질 반응 중심 접근성\",\n    \"염소 반대쪽 시야\",\n    \"염소 쪽 시야\"\n  ],\n  \"properties\": [\n    \"물성 범위와 PM7 반응 중심 전하\",\n    \"녹는점~끓는점 범위\",\n    \"PM7 자리 전하\"\n  ]\n}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 42611,
+    "completion_tokens": 295,
+    "total_tokens": 42906,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "system_fingerprint": null
+}

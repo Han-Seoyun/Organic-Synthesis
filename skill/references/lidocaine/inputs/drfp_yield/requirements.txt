@@ -1,0 +1,5 @@
+drfp @ git+https://github.com/reymond-group/drfp.git@f3b713446a3c869d56d1f40ae4884e5ade796c83
+joblib==1.6.0
+numpy==2.4.6
+rdkit==2026.9.2
+scikit-learn==1.9.1

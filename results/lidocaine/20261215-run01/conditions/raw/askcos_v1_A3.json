@@ -1,0 +1,156 @@
+{
+  "step_id": "A3",
+  "model": "v1",
+  "endpoint": "/api/v1/condition",
+  "payload": {
+    "smiles": "Cc1cccc(C)c1N.CCOC(=O)CN(CC)CC>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "reagents": [],
+    "n_conditions": 5
+  },
+  "status": "completed",
+  "error": null,
+  "recommendations": [
+    {
+      "agents": [
+        {
+          "smi_or_name": "Cc1cccc(C)c1N",
+          "role": "REACTANT"
+        },
+        {
+          "smi_or_name": "CCOC(=O)CN(CC)CC>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+          "role": "REACTANT"
+        },
+        {
+          "smi_or_name": "",
+          "role": "REAGENT"
+        },
+        {
+          "smi_or_name": "",
+          "role": "SOLVENT"
+        },
+        {
+          "smi_or_name": "",
+          "role": "CATALYST"
+        }
+      ],
+      "temperature": 175.99554443359375,
+      "score": 0.1804223656654358
+    },
+    {
+      "agents": [
+        {
+          "smi_or_name": "Cc1cccc(C)c1N",
+          "role": "REACTANT"
+        },
+        {
+          "smi_or_name": "CCOC(=O)CN(CC)CC>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+          "role": "REACTANT"
+        },
+        {
+          "smi_or_name": "",
+          "role": "REAGENT"
+        },
+        {
+          "smi_or_name": "c1ccccc1",
+          "role": "SOLVENT"
+        },
+        {
+          "smi_or_name": "",
+          "role": "CATALYST"
+        }
+      ],
+      "temperature": 154.31173706054688,
+      "score": 0.05684135854244232
+    },
+    {
+      "agents": [
+        {
+          "smi_or_name": "Cc1cccc(C)c1N",
+          "role": "REACTANT"
+        },
+        {
+          "smi_or_name": "CCOC(=O)CN(CC)CC>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+          "role": "REACTANT"
+        },
+        {
+          "smi_or_name": "",
+          "role": "REAGENT"
+        },
+        {
+          "smi_or_name": "CCO",
+          "role": "SOLVENT"
+        },
+        {
+          "smi_or_name": "CC[O-]",
+          "role": "SOLVENT"
+        },
+        {
+          "smi_or_name": "[Na+]",
+          "role": "SOLVENT"
+        },
+        {
+          "smi_or_name": "",
+          "role": "CATALYST"
+        }
+      ],
+      "temperature": 121.3353042602539,
+      "score": 0.03493465855717659
+    },
+    {
+      "agents": [
+        {
+          "smi_or_name": "Cc1cccc(C)c1N",
+          "role": "REACTANT"
+        },
+        {
+          "smi_or_name": "CCOC(=O)CN(CC)CC>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+          "role": "REACTANT"
+        },
+        {
+          "smi_or_name": "CCO",
+          "role": "REAGENT"
+        },
+        {
+          "smi_or_name": "CC[O-]",
+          "role": "SOLVENT"
+        },
+        {
+          "smi_or_name": "[Na+]",
+          "role": "SOLVENT"
+        },
+        {
+          "smi_or_name": "",
+          "role": "CATALYST"
+        }
+      ],
+      "temperature": 71.46775817871094,
+      "score": 0.0071335737593472
+    },
+    {
+      "agents": [
+        {
+          "smi_or_name": "Cc1cccc(C)c1N",
+          "role": "REACTANT"
+        },
+        {
+          "smi_or_name": "CCOC(=O)CN(CC)CC>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+          "role": "REACTANT"
+        },
+        {
+          "smi_or_name": "c1ccccc1",
+          "role": "REAGENT"
+        },
+        {
+          "smi_or_name": "",
+          "role": "SOLVENT"
+        },
+        {
+          "smi_or_name": "",
+          "role": "CATALYST"
+        }
+      ],
+      "temperature": 100.25135040283203,
+      "score": 0.006897313985973597
+    }
+  ]
+}

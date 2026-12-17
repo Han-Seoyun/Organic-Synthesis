@@ -1,0 +1,34 @@
+{
+  "id": "ee17be38-cf9a-453c-8193-b181d7e7937b",
+  "object": "chat.completion",
+  "created": 1797396288,
+  "model": "solar-pro4-260806",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"checks\": {\n    \"attribution\": true,\n    \"bonus\": true,\n    \"chronology\": true,\n    \"conclusion\": true,\n    \"conditions\": true,\n    \"harness\": true,\n    \"presentation\": true,\n    \"scope\": true,\n    \"style\": true,\n    \"yields\": true\n  },\n  \"issues\": []\n}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 8012,
+    "completion_tokens": 13613,
+    "total_tokens": 21625,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 13532,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "system_fingerprint": null,
+  "reasoning_verified": true
+}

@@ -1,0 +1,15 @@
+﻿molecule,smiles,expected_charge,mopac_charge,mopac_message
+s1_dimethylaniline,Cc1cccc(C)c1N,0,0,NO CHARGES FOUND
+s1_chloroacetyl_chloride,O=C(Cl)CCl,0,0,NO CHARGES FOUND
+s1_intermediate,Cc1cccc(C)c1NC(=O)CCl,0,0,NO CHARGES FOUND
+triethylamine,CCN(CC)CC,0,0,NO CHARGES FOUND
+triethylammonium,CC[NH+](CC)CC,1,1,charged atoms printed
+lidocaine,CCN(CC)CC(=O)Nc1c(C)cccc1C,0,0,NO CHARGES FOUND
+lidocaine_conjugate_acid,CC[NH+](CC)CC(=O)Nc1c(C)cccc1C,1,1,charged atoms printed
+u1_dimethylphenyl_isocyanide,Cc1cccc(C)c1[N+]#[C-],0,0,NO CHARGES FOUND
+u1_formaldehyde,C=O,0,0,NO CHARGES FOUND
+u1_acid,O=C(O)c1ccccc1CO,0,0,NO CHARGES FOUND
+u1_carboxylate,O=C([O-])c1ccccc1CO,-1,-1,charged atoms printed
+u1_alcoholate,O=C(O)c1ccccc1C[O-],-1,-1,charged atoms printed
+diethylamine,CCNCC,0,0,NO CHARGES FOUND
+diethylammonium,CC[NH2+]CC,1,1,charged atoms printed

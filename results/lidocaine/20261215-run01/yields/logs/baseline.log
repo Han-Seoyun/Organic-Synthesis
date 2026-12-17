@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "E:\유기합성학\기말고사\runs\lidocaine\20261215-run01\yields\scripts\run_yields.py", line 92, in <module>
+    main()
+  File "E:\유기합성학\기말고사\runs\lidocaine\20261215-run01\yields\scripts\run_yields.py", line 70, in main
+    drfp = run_json([str(args.drfp_python), str(args.drfp_script), "--reaction", reaction])
+  File "E:\유기합성학\기말고사\runs\lidocaine\20261215-run01\yields\scripts\run_yields.py", line 36, in run_json
+    raise RuntimeError(f"command failed ({completed.returncode}): {' '.join(command)}\n{completed.stderr}")
+RuntimeError: command failed (1): E:\유기합성학\drfp\.venv-win\Scripts\python.exe E:\유기합성학\기말고사\drfp_yield\model.py --reaction Cc1cccc(C)c1N.O=C(Cl)CCl>>Cc1cccc(C)c1NC(=O)CCl
+Traceback (most recent call last):
+  File "E:\유기합성학\기말고사\drfp_yield\model.py", line 11, in <module>
+    import joblib
+ModuleNotFoundError: No module named 'joblib'
+

@@ -1,0 +1,18 @@
+{
+  "lidocaine": {
+    "amide_N": 9,
+    "carbonyl_C": 7,
+    "carbonyl_O": 8,
+    "alpha_C": 6,
+    "tertiary_N": 3,
+    "aryl_ipso_C": 10
+  },
+  "s1_intermediate": {
+    "amide_N": 9,
+    "carbonyl_C": 10,
+    "carbonyl_O": 11,
+    "alpha_C": 12,
+    "leaving_Cl": 13,
+    "aryl_ipso_C": 8
+  }
+}

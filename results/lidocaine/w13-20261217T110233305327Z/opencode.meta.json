@@ -1,0 +1,23 @@
+{
+  "harness": "opencode",
+  "live": false,
+  "input_sha256": "a6500533acfd56d017844acf69f1436ec3ae8444c359be8c28de183375b4c2c4",
+  "paths": [
+    "/v1/chat/completions"
+  ],
+  "model": "solar-pro4-260806",
+  "packet_present": true,
+  "user_chars": 10927,
+  "system_chars": 1520,
+  "tool_count": 1,
+  "roles": [
+    "system",
+    "user"
+  ],
+  "messages_sha256": "eb3331eae0f141b7561775d739416b82e95f4bdf3e90000bf0a53b520fb2c840",
+  "exit_code": 0,
+  "seconds": 2.2,
+  "ok": true,
+  "skill_sha256": "ffe01a7c920f075ef22e8ff067cba40d7e8f083062dd0fe2014eab159e423da8",
+  "version": "opencode v2.3.2"
+}

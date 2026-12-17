@@ -1,0 +1,42 @@
+{
+  "png_sha256": {
+    "route": "9aaeba3c115bf53d159ee558e671d604ee94af45f7f214be73b0db88eb589564",
+    "alternatives": "a379df39a216b26511d427e2133fb3d31482e5d329bb16923ab64a0c46b2750c",
+    "conditions": "f65e43ca9eddb83b2b1b3b2ce25c998c2d1711bb4ddb6917244f77181c16eba6",
+    "yields": "f31f2861eb161e086e8dafd3f106c2354db17989d714604956e2c6b999792404"
+  },
+  "inputs_sha256": "628deaca830a047137a2ef3567940b7cd7762f3a6952bd9c1201fe70bd41a6c3",
+  "script_sha256": "abbb00637f7f47b46207620c225ac4dcd233ea01b27b023f2157addb08e00a02",
+  "labels": {
+    "route": [
+      "\ub9ac\ub3c4\uce74\uc778\uc758 \ud569\uc131 \uacbd\ub85c",
+      "S1 \uc911\uac04\uccb4 \ud615\uc131",
+      "S2 \uce58\ud658 \ubc18\uc751 (A1)",
+      "U1 \uc6b0\uae30 \ubc18\uc751"
+    ],
+    "alternatives": [
+      "AiZynthFinder\uc758 \ub300\uc548 \uacbd\ub85c",
+      "A2 \uc138 \uc131\ubd84 \ubc18\uc751",
+      "A3 \uc5d0\uc2a4\ud130\uc758 \uc544\ub9c8\uc774\ub4dc\ud654",
+      "A4 \ube0c\ub85c\ubbfc\ud654 \uc911\uac04\uccb4",
+      "A5 \uc544\ub9c8\uc774\ub4dc \ud658\uc6d0"
+    ],
+    "conditions": [
+      "\ub2e8\uacc4\ubcc4 \ubc18\uc751 \uc870\uac74 \uc608\uce21",
+      "ASKCOS v2 \uc628\ub3c4",
+      "\ubaa8\ub378\ubcc4 \ucd94\ucc9c \ubb3c\uc9c8"
+    ],
+    "yields": [
+      "\ub2e8\uacc4\ubcc4 \uc608\uce21 \uc218\uc728\uacfc \ubaa8\ub378 \uc131\ub2a5",
+      "\uc785\ub825\ubcc4 \uc608\uce21 \uc218\uc728",
+      "\uac80\uc99d \uc790\ub8cc\uc758 \uc218\uc728 \ube44\uad50"
+    ]
+  },
+  "identical_runs": 2,
+  "python": "3.12.1",
+  "matplotlib": "3.10.8",
+  "numpy": "2.4.1",
+  "pillow": "12.1.0",
+  "rdkit": "2026.03.6",
+  "mode": "preview"
+}

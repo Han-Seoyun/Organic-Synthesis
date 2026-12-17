@@ -1,0 +1,163 @@
+{
+  "step_id": "A2",
+  "model": "v2_fp",
+  "endpoint": "/api/v2/condition/FP",
+  "payload": {
+    "smiles": "CCNCC.O=C(Cl)CCl.Cc1cccc(C)c1N>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "reagents": [],
+    "n_conditions": 5
+  },
+  "status": "completed",
+  "error": null,
+  "recommendations": [
+    {
+      "agents": [
+        {
+          "smi_or_name": "CCNCC",
+          "role": "REACTANT",
+          "amt": 1.9498581886291504
+        },
+        {
+          "smi_or_name": "O=C(Cl)CCl",
+          "role": "REACTANT",
+          "amt": 1.1601622104644775
+        },
+        {
+          "smi_or_name": "Cc1cccc(C)c1N",
+          "role": "REACTANT",
+          "amt": 1.0
+        },
+        {
+          "smi_or_name": "Cc1ccccc1",
+          "amt": 16.206056594848633
+        }
+      ],
+      "temperature": 322.5759188354015,
+      "score": 0.011251351074463178
+    },
+    {
+      "agents": [
+        {
+          "smi_or_name": "CCNCC",
+          "role": "REACTANT",
+          "amt": 1.8592545986175537
+        },
+        {
+          "smi_or_name": "O=C(Cl)CCl",
+          "role": "REACTANT",
+          "amt": 1.1601622104644775
+        },
+        {
+          "smi_or_name": "Cc1cccc(C)c1N",
+          "role": "REACTANT",
+          "amt": 1.0
+        },
+        {
+          "smi_or_name": "O",
+          "amt": 89.96886444091797
+        },
+        {
+          "smi_or_name": "O=C(O[K])O[K]",
+          "amt": 1.2133265733718872
+        },
+        {
+          "smi_or_name": "ClCCl",
+          "amt": 35.24917221069336
+        }
+      ],
+      "temperature": 292.93927304148673,
+      "score": 0.008969273216331241
+    },
+    {
+      "agents": [
+        {
+          "smi_or_name": "CCNCC",
+          "role": "REACTANT",
+          "amt": 1.8880788087844849
+        },
+        {
+          "smi_or_name": "O=C(Cl)CCl",
+          "role": "REACTANT",
+          "amt": 1.1601622104644775
+        },
+        {
+          "smi_or_name": "Cc1cccc(C)c1N",
+          "role": "REACTANT",
+          "amt": 1.0
+        },
+        {
+          "smi_or_name": "O",
+          "amt": 86.36268615722656
+        },
+        {
+          "smi_or_name": "ClCCl",
+          "amt": 28.572067260742188
+        },
+        {
+          "smi_or_name": "O=C(O[Na])O[Na]",
+          "amt": 0.9755979180335999
+        }
+      ],
+      "temperature": 286.5366361141205,
+      "score": 0.008611743319057393
+    },
+    {
+      "agents": [
+        {
+          "smi_or_name": "CCNCC",
+          "role": "REACTANT",
+          "amt": 2.0351366996765137
+        },
+        {
+          "smi_or_name": "O=C(Cl)CCl",
+          "role": "REACTANT",
+          "amt": 1.1601622104644775
+        },
+        {
+          "smi_or_name": "Cc1cccc(C)c1N",
+          "role": "REACTANT",
+          "amt": 1.0
+        },
+        {
+          "smi_or_name": "ClCCl",
+          "amt": 36.06256866455078
+        }
+      ],
+      "temperature": 293.97682916522024,
+      "score": 0.007731337588701148
+    },
+    {
+      "agents": [
+        {
+          "smi_or_name": "CCNCC",
+          "role": "REACTANT",
+          "amt": 1.7577388286590576
+        },
+        {
+          "smi_or_name": "O=C(Cl)CCl",
+          "role": "REACTANT",
+          "amt": 1.1601622104644775
+        },
+        {
+          "smi_or_name": "Cc1cccc(C)c1N",
+          "role": "REACTANT",
+          "amt": 1.0
+        },
+        {
+          "smi_or_name": "O",
+          "amt": 52.1458740234375
+        },
+        {
+          "smi_or_name": "O=C(O[K])O[K]",
+          "amt": 1.0607352256774902
+        },
+        {
+          "smi_or_name": "CC(C)=O",
+          "amt": 9.014497756958008
+        }
+      ],
+      "temperature": 299.136476200819,
+      "score": 0.006129598439155854
+    }
+  ]
+}

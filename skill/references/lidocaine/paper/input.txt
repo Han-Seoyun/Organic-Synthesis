@@ -1,0 +1,177 @@
+---
+name: solar-report
+description: Solar Pro 4 과학 보고서의 공통 양식·근거 검증·자연스러운 학술 문체·Python/Matplotlib 시각화를 정의한다. 리도카인 보고서용 공통 지침이다.
+---
+
+# Solar 과학 보고서 공통 기반
+
+과학적 분석과 추적 가능한 근거를 유지하면서 불필요한 번역투·상투어·반복을 줄인다. 과목별 규칙은 파생 스킬에서 확장한다. 스킬 시스템의 자동 상속을 가정하지 않고 공통 문서를 실제로 결합한다.
+
+## 불변 규칙 — Solar Pro 4 최대 추론
+
+보고서의 그림 문구, 초안, 본문, 검토에 따른 교정, 재작성 및 재현에 Upstage Solar Pro 4를 호출할 때는 모든 요청의 최상위에 `"reasoning_effort": "max"`를 명시한다. 하네스가 바뀌어도 실제 요청에서 확인한다. 설정 누락·하향, 다른 모델로의 자동 전환을 금지한다. 지원 오류가 발생하면 원인을 알리고 발행을 보류한다. 요청 설정과 모델 ID, 응답 ID, 완료 상태 및 추론 사용 여부를 기록한다. 조판에는 최종 응답 content만 사용한다. 내부 추론문은 저장하거나 보고서에 싣지 않는다. 과거 기본 설정의 원고를 새 max 실행으로 표시하지 않는다.
+
+## 모든 보고서의 작성·재현 원칙
+
+최종 보고서의 제목부터 본문, 표 설명, 그림 캡션, 결론까지 OpenCode 또는 과목별 공식 API 실행기로 Upstage Solar Pro 4가 작성한다. 이 원칙은 모든 과목의 초안과 수정본에 적용한다. 제출본은 보존한 Solar 응답과 입력 자료로 다시 조판할 수 있어야 한다.
+
+문체가 어색하면 검토자는 문제를 기록하고 스킬 안의 작성 프롬프트를 고친다. 사람이나 다른 모델이 제출 문장을 직접 편집하지 않는다. 수정한 스킬과 동일한 근거로 같은 실행기로 Solar Pro 4를 다시 실행하고, 새 응답으로 보고서를 만든다. 실행 기록과 검증 기준은 [근거·분석·재현성](references/scientific-evidence.md)을 따른다.
+
+## 보고서 목적과 결과의 단일 제시
+
+보고서의 목적은 해당 과목의 필수 질문에 근거로 답하는 것이다. 프로젝트 전체의 관련 수집·분석 결과와 실행 기록을 확인하고, 필수 항목마다 근거와 제시 위치를 정한다. 과거 보고서의 주제·폴더·목차·그림 번호를 현재 과제의 범위로 자동 채택하지 않는다. 필수 근거가 빠졌으면 누락을 기록하고 수행 가능한 수집·분석을 진행한 뒤 보고서를 생성한다. 과제 충족 검수는 생성·조판 검수와 함께 수행한다.
+
+동일한 수치와 결과는 보고서 전체에서 가장 명확한 자료 한 곳에만 제시한다. 본문·초록·결론의 수치 나열, 같은 값을 담은 표, 같은 값을 다시 그린 플롯을 중복 게재하지 않는다. 본문은 선택한 표·그림을 참조해 의미와 한계만 설명한다. 구체적인 기준은 공통 보고서 구성 문서에 있다.
+
+## 서술 분량과 구조의 자유
+
+본문의 단어·글자 수, 문단 수, 문장 수, 섹션 수, 섹션별 문단 수와 섹션별 지면 상한을 미리 정하지 않는다. 연구 질문과 근거의 복잡도에 따라 Solar Pro 4가 충분한 논증에 필요한 구조와 길이를 결정한다. 하나의 주장에는 근거, 비교, 해석과 불확실성을 필요한 만큼 연결하고, 서로 다른 논점은 독자가 추론을 따라갈 수 있도록 나눈다.
+
+이 자유는 분량 확대 지시가 아니다. 같은 사실·수치·한계·결론을 다른 문장이나 도표로 반복하지 않고, 작업 현황·내부 코드·체크리스트·지시문·공백 채우기용 문장을 본문에 넣지 않는다. 전체 20쪽 상한과 과목별 고정 서식 안에서 필수 질문을 충분히 논증한 지점에서 끝낸다.
+
+## 제출본 진입점
+
+이 제출본에서는 [유기합성학 보고서 스킬](../solar-organic-synthesis-report/SKILL.md)만 결합한다. 기말고사 폴더를 실행 기준으로 사용한다.
+
+## 필수 공통 문서
+
+1. [근거·분석·재현성](references/scientific-evidence.md)
+2. [공통 보고서 구성과 과정 기록·분량 규칙](references/report-format.md)
+3. [과학 보고서 문체](references/scientific-writing.md)
+4. [수집 자료의 탐색 플롯과 보고서용 표·그림 선택](references/visualization.md) — 수집한 자료를 Python·Matplotlib로 그려 확인하고, 트리형 분기·산점도 등에서 각 연구 질문과 데이터에 맞는 표현을 스킬이 선택한다. 특정 차트 형식을 고정하지 않는다.
+
+현재 사용자 지시와 확인된 과제 규격을 우선한다. 공통의 수치 중복 금지와 근거 보존 규칙을 모든 과목에 적용한다. 과목별 언어·산출 형식·필수 절은 파생 스킬에서 명시한다.
+
+## 작성 주체와 실행 경계
+
+- Python은 데이터 검사·계산·그림·서식 변환·검증을 맡는다. 그래프의 값과 문구를 근거 없이 생성하지 않는다.
+- 프로젝트 루트는 분석 자료가 있는 폴더다. 스킬 루트와 구분하고 `.env`/API 키를 지침 묶음·해시 목록·배포물에 포함하지 않는다.
+- 스킬 정비나 진단 요청만으로 생성 API를 호출하지 않는다.
+
+## 공통 지침의 실제 결합
+
+`scripts/build_instructions.py`는 공통 문서와 선택한 과목 문서만 결합하고 해시를 남긴다. 링크만 걸어 둔 것을 읽었다고 간주하지 않는다.
+
+```powershell
+python skill/solar-report/scripts/build_instructions.py --course organic-synthesis --output runs/instructions.json
+```
+
+이 제출본의 과목은 `organic-synthesis`로 고정한다. 출력 JSON의 `instructions`를 모델에 전달한다. 확인된 과제 지침과 프로젝트 근거는 별도로 추가한다.
+
+## 출처와 유지보수
+
+`im-not-ai`의 전체 스킬 진입점과 분류 체계를 검토해 과학 보고서용 문체 규칙을 재구성했다. [적용·제외 기준](references/upstream-adaptation.md), [MIT 고지](third-party/im-not-ai-LICENSE.txt)를 참고한다. 제출본은 외부 스킬 설치나 원본 폴더를 요구하지 않는다.
+
+## 보고서 실행·검수의 필수 확장
+
+- [두 종류의 재현](references/reproduction.md)을 모든 과목에 적용한다. 저장 응답의 재조판(A)과 새 Solar 세션의 근거·수치·결론 재현(B)을 각각 기록한다. final/progress를 구분한다.
+- [외부 스킬 참고 범위](references/source-adaptation.md)는 K-Dense·Anthropic·OpenAI의 채택 기능과 고정 원문 위치를 설명한다.
+- 본문은 **11pt 고정**, 최종 보고서는 **20쪽 이하**다. 그림은 Python·Matplotlib로 자료별로 선별하며 위쪽 학술형 제목과 아래쪽 Figure 번호·캡션을 갖춘다. 제목·캡션도 Solar 작성 규칙을 적용한다.
+- 제출 패키지의 `skill/`에는 이 공통 폴더와 해당 과목 폴더를 나란히 포함한다. T9의 다른 폴더·이전 대화·절대경로가 없어도 지침과 근거를 찾을 수 있어야 한다.
+
+---
+name: solar-organic-synthesis-report
+description: 공통 Solar 보고서 양식에서 파생해 유기합성학의 목표 구조·역합성 경로·예측과 문헌 근거를 보고한다. 실제 합성 수행과 계산 경로 제안을 구분한다.
+---
+
+# 유기합성학 Solar 보고서
+
+먼저 [공통 스킬](../solar-report/SKILL.md)과 그 필수 공통 문서를 읽는다. 과목별 규칙은 [합성 경로 보고 계약](references/synthesis-report.md)에 있다.
+
+[지면 구성과 결론 재현 검수](references/layout.md)를 작성·조판·발행 전에 반드시 적용한다.
+
+## 한국어 작성 원칙
+
+이 과목의 초안과 제출본은 모두 한국어로 작성한다. 과거 실행 자료의 언어 안내보다 이 규칙이 우선한다. Solar Pro 4가 처음부터 자연스러운 한국어 논문체(‘~다’)로 제목, 머리말, 본문, 결론, 표 머리글, 그림 제목과 패널명, 캡션, 출처 설명을 작성한다. 그림과 표는 ‘그림 1.’, ‘표 1.’ 형식으로 번호를 매긴다. 모델명, 구조식, SMILES, 단계 ID, 단위, URL, 저장소명과 서지 원제는 원문을 유지한다. 영어 고유명칭은 원어 표기를 유지한다.
+
+본문은 맑은 고딕 11pt로 조판한다. 표와 그림의 한글 누락·겹침과 쪽 넘김을 검수한다. 기존 영문 응답을 번역하거나 재사용하지 않는다. 문구 오류는 스킬을 수정한 뒤 Solar Pro 4로 다시 작성한다.
+
+## 리도카인 보고서 재현
+
+리도카인은 [한국어 작성·그림 재현 지침](../solar-organic-synthesis-report/references/figure-replay.md)을 적용한다. [그림 코드](../lidocaine/figures.py)로 동봉 자료를 검증한다. 준비 모드에서는 미리보기까지만 생성한다. 보고서 요청 시 Solar Pro 4가 한국어 제목·캡션·본문을 작성한다.
+
+- 고정 표적은 [리도카인 유리염기](https://pubchem.ncbi.nlm.nih.gov/compound/3676)다. ID `lidocaine`, CID 3676, SMILES `CCN(CC)CC(=O)Nc1c(C)cccc1C`, InChIKey `NNJVILVZKWQKPM-UHFFFAOYSA-N`, 형식전하 0이다. 염산염의 물성이나 양성자화 구조를 표적 자료와 혼합하지 않는다.
+- 교수자 재현은 공통 지침의 재현 B를 적용한다. 새 물질 탐색, 합성 모델 재실행, 재학습은 제외한다. 재현 A는 저장 응답의 조판을 점검하는 보조 절차다.
+- 최초 제출 준비 시 `skill/lidocaine/inputs/`에 `run_manifest.json`, 근거 인덱스·차단 목록, 선정 이유와 주장 근거표, 경로·조건·수율 원본과 검증표, 다양성 요약, 그림 목록과 이미지, 인용 자료, 수행한 추가 분석을 동봉한다. 상대경로와 SHA-256을 기록한다.
+- 독립된 새 Solar Pro 4 세션에는 같은 스킬 지침과 승인 자료만 전달한다. 이전 보고서, 응답, 대화, 비교 정답은 제외한다. 작성 모델·설정·입력 해시·응답을 보존한다.
+- 검수자는 원본과 재생성본에서 경로와 단계, 구조 그림, 조건·단위, 수율 종류와 값, 실패·미제공 항목, 인용과 결론의 일치 여부를 비교한다. 문장 표현은 달라도 된다. 근거 없는 수치나 결론 변경은 실패다. 모델 확인, 내용 비교, 20쪽 이내 렌더 검수를 각각 기록한다.
+
+## 이 과목의 제출 형식과 작성 주체
+
+보고서 형식은 한국어 DOCX 한 개로 고정한다. 공통 형식보다 이 지침이 우선한다. 표지나 PDF를 별도 제출하지 않는다. 렌더 검수 파일, API 로그와 입력 자료는 report 폴더 밖에서 관리한다. 초안 요청 시 새 초안 한 개만 추가하고 기존 파일은 보존한다. Upstage Solar Pro 4만 최신 스킬과 검증된 실행 자료를 읽고 제목·본문·표·그림 문구·캡션·참고문헌을 작성한다. 코드는 저장된 응답을 조판하며 내용을 직접 수정하지 않는다.
+
+## 분량과 가독성 우선 원칙
+
+- 한국어 보고서 본문은 DOCX에서 **11pt 고정**이다. 그림·표·참고문헌·부록까지 합쳐 **최대 20쪽**이다. 최소 분량은 없다. 필수 근거와 결론이 충분히 전달되면 그 지점에서 끝낸다. 남은 지면을 채우거나 글꼴을 줄이지 않는다.
+- 본문 분량, 문단 수, 문장 수, 섹션 수, 섹션별 문단 수와 섹션별 지면 상한은 두지 않는다. 각 절의 핵심 질문과 그림·표의 역할을 먼저 정하되, 근거·비교·반론·불확실성과 결론을 독자가 따라갈 수 있을 만큼 충분히 논증한다. 구조와 경로는 반응 도식으로, 조건·수율의 정확한 값은 단계별 통합표로, 모델 간 차이는 비교 그림으로 제시한다. 같은 결과를 반복하는 자료는 가장 명확한 하나만 남긴다.
+- 생성한 그림은 선택 후보로 관리한다. 서로 다른 질문에 답할 때만 그림이나 표를 추가한다. 본문은 자료 번호를 인용해 핵심 의미와 한계를 필요한 만큼 설명한다. 캡션에 있는 내용과 수치 나열을 반복하지 않는다.
+- 수정할 때마다 직전 판의 쪽수와 그림·표 개수를 비교한다. 늘어난 항목은 필수 근거 보완이나 가독성 개선에 필요한지 확인한다. 중복 설명과 불필요한 패널을 먼저 덜어내고, 상세 로그와 전체 후보 목록은 저장소에 둔다. 필수 구조식·선정 이유·실패 사례·출처·결론은 유지한다.
+
+## 보고서 필수 내용
+
+1. 합성 경로 예측 대상으로 선택한 약물의 구조와 선택 이유를 설명한다.
+2. AI가 예측한 합성 경로, 단계별 합성 조건과 수율을 제시한다. 실제 출력·출처에 연결해 예측값과 관측값을 구분한다. 조건·수율이 제공되지 않은 항목은 미제공으로 표시한다.
+3. 실제 사용한 각 모델의 추론 결과를 취합해 경로의 공통점·차이·실행 가능성을 검토하고 합성 실험에 대한 결론을 정리한다.
+4. AI 모델의 성능과 한계, 예측 실패 사례와 원인을 실제 평가·출력에 근거해 설명한다.
+
+경로 도식에 조건·수율을 통합해 충분히 설명할 수 있으면 같은 내용을 표·본문에 반복하지 않는다. 모델 비교표에는 경로 도식에서 제공하지 않는 성능·실패·선정 판단에 필요한 항목을 담는다.
+
+## 반응 중심의 3차원 분석
+
+선택한 경로의 반응 중심 접근성·입체장애를 설명할 때 Discovery Studio Visualizer에서 실제 3D 구조를 확인하고, 반응 중심 표시 → CPK 공간 채움 → 접근 방향별 비교를 하나의 그림으로 구성해 보고서에 직접 삽입한다. 원자 번호·강조색·시야와 구조 출처를 보존한다. 구체적인 절차와 해석 기준은 [합성 경로 보고 계약](references/synthesis-report.md)의 Discovery Studio 절을 따른다.
+
+## 모델별 실행 계약
+
+[모델별 입력·실행·출력·해석](references/models.md)의 독립된 여섯 절을 읽는다. AiZynthFinder·SynthEx는 경로, ASKCOS context_recommender·Parrot는 조건, Yield-BERT(rxn_yields)·DRFP + 회귀는 수율을 담당한다. 실제 사용한 모델마다 저장소·입력 형식·실행 방법·출력 파일·해석 주의를 기록한다. 채택하지 못한 출력은 이유와 근거를 보고서의 모델 한계에 연결한다.
+
+## 확인된 과제와 적용 범위
+
+이 기말 프로젝트에서는 [과제 기준](../../README.md)과 [보고서 지침 적용 순서](../README.md#보고서-지침-적용-순서)를 우선한다. [프로젝트 검수 스킬](../organic-synthesis-report-review/SKILL.md)이 공통·과목 지침을 결합해 Solar Pro 4에 전달한다. 공통 지침의 OpenCode 사용은 선택 사항이며 Discovery Studio 분석은 추가 점수 항목이다. 실행 여부는 실제 로그로 확인한다.
+
+기본 구성은 목표·선정 이유 → 경로 탐색 방법 → 제안 경로와 비교 → 문헌 대조 → 실패/한계 → 재현 정보다. 구조·입체화학·원자 매핑·반응 방향을 유지하고 모델 점수를 수율이나 합성 성공률로 해석하지 않는다.
+
+지침 묶음은 공통 `build_instructions.py --course organic-synthesis`로 만든다. 딥러닝의 ADMET/GNINA 필수 role이나 데이터마이닝의 펜타닐 결과는 포함하지 않는다. 아직 유기합성학 전용 API 생성기나 실험 실행기를 구현했다고 보고하지 않는다.
+
+## 이번 과제의 실행·보고서 계약
+
+[과목별 전체 워크플로](references/target-workflow.md)를 읽고 입력 선정·계산 결과·필수 보고 내용을 연결한다. 공통 [재현 A/B](../solar-report/references/reproduction.md)와 [Matplotlib 그림 선정·제목·Figure 캡션](../solar-report/references/visualization.md)을 적용한다. 지침은 build_instructions.py가 실제 결합한다. 스킬 파일 존재와 전체 실행 검증 완료를 구분한다.
+
+## 채점 전 문체·판단 검수
+
+- 첫 문단에 우선 검토할 경로와 독립적인 근거를 제시한다. 절마다 관찰값, 비교 대상, 연구 판단을 연결한다. 각 한계는 해석이 달라지는 위치에 한 번만 쓴다. 실패한 예측은 대상과 원인, 그 결과 비교에서 제외한 항목으로 짧게 밝힌다.
+- ‘할 수 없다’, ‘한계가 있다’, ‘검증이 필요하다’로 문단을 반복해서 끝내지 않는다. 불확실성을 숨기지 말고 어떤 변수가 판단을 좌우하는지 쓴다. 수치를 비교할 때 단위를 명시한다. 표의 일치 건수에는 분모와 채점 대상을 명시한다.
+- 경로와 단계를 구분하고, S1과 S2를 대안처럼 비교하지 않는다. 용매별 온도와 단계 수율을 연결하되 온도가 수율 모델에 입력됐다고 쓰지 않는다. 예측 수율이 높은 대안의 출발물질 부담까지 고려해 결론을 내린다.
+- 물성은 중간체와 최종 생성물의 상온 상태까지, 전하는 어느 원자의 값이 어떻게 달라졌는지까지 해석한다. 한 구조의 시야 관찰과 실제 반응 속도를 구분한다. 하네스 비교는 동일 입력으로 수행한 검증 범위만 밝힌다.
+
+## 원자료 일치 게이트
+
+Solar 원고를 조판하기 전에 자동 검증기가 현재 `skill/lidocaine/`의 원자료에서 사실표를 다시 만들고 원고의 표·그림·본문·결론과 대조한다. 과거 보고서나 과거 프롬프트를 정답으로 사용하지 않는다. `solar-bundle.json`과 과거 로컬 검증은 이력 자료이며, 최신 `solar-bundle-live.json`과 `origin: generated`가 확인된 독립 실행을 현재 결과로 사용한다.
+
+- 모델마다 실행 ID·입력·출력·상태·예측 범위를 분리한다. AiZynthFinder의 첫 추출 결과는 최종 디에틸아민 치환 한 단계와의 일치로만 기록한다. 문헌의 두 단계 전체와 일치한 현재 독립 결과는 SynthEx의 두 번째 전략이다. SynthEx의 과거 RouteJSON 검증과 최신 Gemini 생성 실행을 한 실행처럼 서술하지 않는다.
+- Ugi 총괄 반응의 성분은 고정 reaction SMILES에서 추출한다. 2,6-dimethylphenyl isocyanide, diethylamine, formaldehyde와 `O=C(O)c1ccccc1CO`를 다른 전구체로 바꾸거나 전구체 준비 단계를 한 단계 반응에 포함하지 않는다.
+- 조건 표는 반응별 ASKCOS v2 FP 용매·온도, ASKCOS v2 Graph 용매·온도, Parrot 용매를 각각 귀속한다. 같은 용매 열을 이름만 바꿔 중복하지 않는다. 일치·불일치 평가는 세 모델의 실제 값을 대조해 산출한다. 3.43 °C를 상온으로 분류하지 않는다.
+- 수율 표는 반응과 조건 출처별 DRFP 예측값 및 Yield-BERT 원출력을 원자료 순서대로 대조한다. Yield-BERT 원출력은 역스케일링 근거가 없으면 백분율로 쓰지 않는다. MAE와 경로 간 차이의 크기 비교를 통계적 유의성 검정으로 표현하지 않는다.
+- 추가 분석은 최신 MOPAC, EPI Suite, Discovery Studio Visualizer와 하네스 실행만 사용한다. 순물질 상태와 용액 속 상태, 한 콘포머의 시야와 반응 접근성, 정보 추출 비교와 전체 보고서 비교를 구분한다.
+- 참고문헌 URL은 `PubChem CID 3676` → 연속흐름 합성 문헌 → Ugi 반응 문헌 → AiZynthFinder → SynthEx submission → ASKCOS context_recommender → Parrot → rxn_yields → DRFP 순서의 검증된 9개만 사용한다. 각 출처를 본문의 관련 주장과 번호로 연결한다. 근거가 동봉된 추가 분석에 추정 URL을 만들지 않는다.
+
+리도카인 재현판의 시각 근거는 `target`, `route`, `alternatives`, `sx`, `conditions`, `yields`, `access`, `properties` 그림 8개다. 정량값은 원자료에서 생성한 표 3개로 제시한다. `conditions` 표는 7개 반응행, `yields` 표는 20개 반응·조건행, `harness` 표는 3개 실행행을 갖는다. 행 수를 맞추기 위해 근거 없는 값이나 중복 열을 만들지 않는다. 마지막 절 제목의 id는 `conclusion`으로 고정한다. 원자료가 달라져 계약을 충족하지 못하면 발행을 중단하고 변경 사유를 기록한다.
+
+로컬 검증을 통과한 원고는 별도의 Solar Pro 4 MAX 의미 검사를 한 번 수행한다. 이 검사는 같은 정규 사실표와 원고만 읽어 모델 귀속, 실행 이력, 반응 성분, 수치, 인용, 그림·캡션 일치와 결론 근거를 판정하며 원고를 다시 쓰지 않는다. 응답은 `checks`(항목별 참·거짓)와 `issues`(지적 사항 배열)로 제한하고 각 지적에 범주, 원고 위치, 원자료 키와 어긋난 내용을 기록한다. 실패 항목은 해당 작성 단계에 전달하고 단계별 최대 두 번 다시 작성한다. 코드로 Solar 문장을 치환하지 않는다. 재작성 후 로컬 검증과 의미 검사를 다시 통과하지 못하면 DOCX 조판을 시작하지 않는다.
+
+## 논문형 한국어 보고서 작성 규칙 (이전 형식보다 우선)
+
+- 유기화학을 배운 독자가 원자료 없이 논증을 따라갈 수 있게 연구 질문, 대상 선정의 근거, 비교 방법, 결과와 해석, 모델 평가, 결론을 연결한다. 연구 결과를 먼저 밝힌다. 내부 코드, 파일 경로, 작업 상태, 체크리스트, SMILES 나열, 과제명 꼬리글을 인쇄하지 않는다. 머리말은 주제만, 꼬리말은 쪽 번호만 허용한다.
+- 내부 단계 ID는 코드와 검증 자료에서만 사용한다. 본문, 표, 캡션, 범례와 축에는 구체적 반응명이나 물질명을 사용한다. 처음 소개하는 물질과 결합을 구조 그림에 연결한다. 리도카인의 서로 다른 두 질소와 결합 형성 순서, 알려진 경로와의 대조 가능성을 근거로 선정 이유를 설명한다.
+- 과도한 압축을 피한다. 모델별 결과를 비교할 때 입력과 예측 대상의 차이를 구분한다. 경로 수, 정방향 구조 검증, 실측 예측 정확도를 구별하고 평가하지 않은 항목, 시간 초과와 역변환 문제는 해당 결과에서만 설명한다. 결론에서는 경로 선택 이유, 대안의 전구체 부담, 조건 선택을 좌우하는 물성과 검증 오차를 종합한다.
+- 본문은 Solar Pro 4가 직접 작성한다. 그림은 Python으로 생성하고 원고 수정도 Solar에만 요청한다. 입력은 skill 내부만 사용한다. 새 실행 폴더에서 `python scripts/solar_draft.py RUN labels4`, `python scripts/draft_figures.py RUN`, `python scripts/solar_draft.py RUN manuscript`, 원자료 일치 게이트와 Solar 의미 검사, `python scripts/typeset.py RUN` 순서로 실행하며 `RUN`은 실행 폴더다. `manuscript` 응답은 고정된 절 이름이나 개수 대신 순서가 있는 동적 `blocks` 배열로 제목과 문단, 표, 그림을 전달하고 참고문헌은 별도 `refs` 배열로 제공한다. 조판기는 배열 순서와 요소 유형에 따라 배치하며 섹션·문단 개수를 가정하지 않는다. 모든 Solar 호출은 `reasoning_effort: max`를 사용한다. 검수 지적은 프롬프트에 반영해 새 Solar 응답으로 교정한다. 제출 전 전 페이지를 대조한다. 기존 버전은 보존하고 새 파일명을 쓴다. 평가나 스킬 수정만 요청된 경우에는 생성하지 않는다.
+
+## 최우선 문체와 용어 규칙
+
+- 설명은 한국어로 쓴다. 공식 명칭이 영어인 고유명사와 고유 기술 용어는 원자료의 영어 철자, 대소문자, 공백과 기호를 유지한다. 예를 들어 AiZynthFinder, SynthEx, ASKCOS, Parrot, Yield-BERT, DRFP, ExtraTrees, EPI Suite, Discovery Studio Visualizer를 음역하거나 임의 번역하지 않는다. 전문용어와 모델명의 첫 등장에 정의나 역할 설명을 붙일 의무는 없다. 해석에 필요한 경우에만 설명한다. 본문·표·그림·캡션에서 표기를 통일하고 표 머리글과 패널에는 영어 명칭만 써도 된다.
+- ‘~지만 ~가 아니다’, ‘~일 뿐이다’, ‘~를 의미하지 않는다’, ‘~를 입증하지 않는다’, ‘~를 검증하지 않는다’와 같은 방어적 종결을 피한다. 각 한계는 해당 결과를 해석할 때 한 번만 다룬다. 무엇을 비교했고 어떤 근거가 빠졌으며 그 공백이 결론의 범위를 어떻게 좁히는지 밝힌다. 예측 실패와 실측값 부재를 숨기거나 모델 출력을 실험 결과로 단정하지 않는다.
+- ‘재고 해결’은 출발물질이 모두 지정 재고 목록에 포함된 경로로, ‘정성적 투영’은 실제로 관찰한 구조와 관찰 방향으로 풀어 쓴다. ‘유의미하다’, ‘우수하다’, ‘높다’ 같은 평가는 비교 대상, 지표, 단위와 차이를 근거로 제시한다. 통계 검정이 없으면 통계적 유의성을 주장하지 않는다. 경로 발견, 생성물 구조 일치, 실험 수율을 구분한다.
+- [자동 검사 규칙](scripts/korean_check.py)의 author_check와 RULES를 그림 문구와 원고의 첫 요청부터 함께 제공한다. Solar가 최종 JSON을 반환하기 전에 모든 인쇄 문구를 스스로 점검한다. 내부 단계 코드는 제목·표·캡션·괄호에서도 금지한다. 인용 문헌 원제와 URL은 그대로 보존한다.
+- 자동 문구 검사에 걸리면 해당 단계만 같은 Solar Pro 4 MAX가 최대 두 번 더 작성한다. 재요청에는 같은 실행에서 직전 Solar가 쓴 응답과 자동 검사 위치·표현·오류를 전달해 Solar가 완전한 원고를 다시 반환하게 한다. 이전 실행의 원고와 외부 보고서를 입력하지 않으며 코드로 내용을 치환하지 않는다. 반복 실패 시 원응답을 보관하고 발행을 중단한다.
+
+{"schema_version": 1, "target": {"name": "Lidocaine free base", "cid": 3676, "smiles": "CCN(CC)CC(=O)Nc1c(C)cccc1C", "formal_charge": 0}, "references": {"aizynthfinder": "21ff546", "synthex": "e4ff392", "context_recommender": "d3422bf", "Parrot": "0fb2325", "rxn_yields": "d9e6b87", "drfp": "f3b7134"}, "discovery": "Discovery Studio Visualizer 2025, 같은 CPK 구조의 측면, 염소 반대쪽, 염소 쪽. 중심 탄소는 반대쪽에서 일부 보임. PM7 최적화 좌표와 별개.", "interpretation": "합성 실측 수율 없음. DRFP+ExtraTrees는 물질 입력, 온도 입력 없음. Yield-BERT 역스케일 정보 없음. ASKCOS 점수는 순위. 하네스는 각 1회, Pi는 치환에 앞 단계 값 대입, Feynman은 코드 블록 제거.", "conditions": [["아마이드 형성", "DCM", "3.28", "DCM", "-0.24", "DCM"], ["디에틸아민 친핵성 치환", "EtOH", "60.61", "DCM", "3.43", "EtOH"], ["Ugi 다성분 반응", "미기재", "34.05", "Chloroform", "14.56", "1,2-DCE"], ["세 성분 결합", "Toluene", "49.43", "DCM", "1.29", "Toluene"], ["에스터 아마이드화", "Toluene", "43.12", "DCM", "11.80", "THF"], ["브로민화물 치환", "Toluene", "45.80", "DCM", "8.05", "DCM"], ["아마이드 환원", "EtOH", "40.98", "DCM", "4.86", "THF"]], "condition_columns": ["반응", "ASKCOS FP 용매", "ASKCOS FP 온도(°C)", "ASKCOS Graph 용매", "ASKCOS Graph 온도(°C)", "Parrot 용매"], "yields": [["아마이드 형성", "반응만", "63.33", "0.424"], ["디에틸아민 친핵성 치환", "반응만", "67.19", "0.380"], ["Ugi 다성분 반응", "반응만", "66.09", "-0.361"], ["세 성분 결합", "반응만", "61.05", "-0.113"], ["에스터 아마이드화", "반응만", "61.49", "-0.179"], ["브로민화물 치환", "반응만", "57.31", "0.396"], ["아마이드 환원", "반응만", "68.16", "0.514"], ["아마이드 형성", "Parrot", "63.30", "0.280"], ["디에틸아민 친핵성 치환", "Parrot", "66.97", "0.224"], ["Ugi 다성분 반응", "Parrot", "66.42", "-0.341"], ["세 성분 결합", "Parrot", "61.77", "-0.293"], ["에스터 아마이드화", "Parrot", "60.95", "-0.234"], ["브로민화물 치환", "Parrot", "58.06", "0.300"], ["아마이드 환원", "Parrot", "69.10", "0.574"], ["아마이드 형성", "ASKCOS FP", "63.30", "0.280"], ["디에틸아민 친핵성 치환", "ASKCOS FP", "66.97", "0.224"], ["세 성분 결합", "ASKCOS FP", "61.77", "-0.293"], ["에스터 아마이드화", "ASKCOS FP", "63.49", "-0.239"], ["브로민화물 치환", "ASKCOS FP", "59.35", "0.340"], ["아마이드 환원", "ASKCOS FP", "67.75", "0.462"]], "yield_columns": ["반응", "입력 조건", "DRFP 예측 수율(%)", "Yield-BERT 원출력"], "aizynthfinder": {"iterations": 100, "candidates": 49, "stock_solved": 23, "exported": 5, "first_export_scope": "디에틸아민 친핵성 치환 한 단계", "first_export_id": "S2", "forward_matches": 5}, "synthex": {"historical_run": {"run_id": "20261215-run01", "status": "validation_only", "revision": "e4ff392"}, "latest_independent_run": {"run_id": "7f412cab4f722e71", "failure": "TimeoutError", "origin": "generated", "model": "gemini-3.1-flash-lite", "valid_routes": 2, "failed_strategy": 3, "route_scopes": ["산 염화물 아마이드 형성 한 단계", "문헌과 같은 두 단계 경로"]}}, "ugi": {"reactant_smiles": ["Cc1cccc(C)c1[N+]#[C-]", "CCNCC", "C=O", "O=C(O)c1ccccc1CO"], "reactants": ["2,6-dimethylphenyl isocyanide", "diethylamine", "formaldehyde", "2-(hydroxymethyl)benzoic acid"]}, "yield_validation": {"test_n": 3199, "MAE_pp": "20.51", "R2": "0.078", "median_baseline_MAE_pp": "21.60"}, "mopac": {"charges_e": {"lidocaine charge_amide_N": "-0.555141", "lidocaine charge_carbonyl_C": "0.577509", "lidocaine charge_carbonyl_O": "-0.545302", "lidocaine charge_alpha_C": "-0.197418", "lidocaine charge_tertiary_N": "-0.450733", "lidocaine charge_aryl_ipso_C": "0.117601", "s1_intermediate charge_amide_N": "-0.56177", "s1_intermediate charge_carbonyl_C": "0.564605", "s1_intermediate charge_carbonyl_O": "-0.483584", "s1_intermediate charge_alpha_C": "-0.2916", "s1_intermediate charge_leaving_Cl": "-0.116269", "s1_intermediate charge_aryl_ipso_C": "0.091545"}, "lidocaine_dipole_D": "4.768", "intermediate_dipole_D": "2.798", "lidocaine_alpha_C_charge_e": "-0.197418", "intermediate_alpha_C_charge_e": "-0.2916"}, "epi": {"pure_values": {"lidocaine": {"melting_point_c": "68.5", "melting_point_type": "EVIDENCE", "boiling_point_c": "386.8312072753906", "boiling_point_type": "ESTIMATED"}, "s1_intermediate": {"melting_point_c": "133.8494415283203", "melting_point_type": "ESTIMATED", "boiling_point_c": "372.1947326660156", "boiling_point_type": "ESTIMATED"}, "dimethylaniline": {"melting_point_c": "11.2", "melting_point_type": "EVIDENCE", "boiling_point_c": "215.0", "boiling_point_type": "EVIDENCE"}, "chloroacetyl_chloride": {"melting_point_c": "-22.0", "melting_point_type": "EVIDENCE", "boiling_point_c": "106.0", "boiling_point_type": "EVIDENCE"}, "diethylamine": {"melting_point_c": "-50.0", "melting_point_type": "EVIDENCE", "boiling_point_c": "55.5", "boiling_point_type": "EVIDENCE"}, "dcm": {"melting_point_c": "-95.1", "melting_point_type": "EVIDENCE", "boiling_point_c": "40.0", "boiling_point_type": "EVIDENCE"}, "ethanol": {"melting_point_c": "-114.1", "melting_point_type": "EVIDENCE", "boiling_point_c": "78.2", "boiling_point_type": "EVIDENCE"}}, "lidocaine_mp_C": "68.5", "intermediate_mp_C": "133.8494415283203", "diethylamine_bp_C": "55.5", "state_checks": [{"step_id": "S1", "condition_model": "ASKCOS v2 FP", "temperature_c": "3.28", "compound_name": "2,6-dimethylaniline", "pure_phase_at_temperature": "solid", "assessment": "pure compound below selected melting point"}, {"step_id": "S1", "condition_model": "ASKCOS v2 FP", "temperature_c": "3.28", "compound_name": "Chloroacetyl chloride", "pure_phase_at_temperature": "liquid", "assessment": "pure compound between selected melting and boiling points"}, {"step_id": "S1", "condition_model": "ASKCOS v2 FP", "temperature_c": "3.28", "compound_name": "Dichloromethane", "pure_phase_at_temperature": "liquid", "assessment": "pure compound between selected melting and boiling points"}, {"step_id": "S2", "condition_model": "ASKCOS v2 FP", "temperature_c": "60.61", "compound_name": "2-chloro-N-(2,6-dimethylphenyl)acetamide", "pure_phase_at_temperature": "solid", "assessment": "pure compound below selected melting point"}, {"step_id": "S2", "condition_model": "ASKCOS v2 FP", "temperature_c": "60.61", "compound_name": "Diethylamine", "pure_phase_at_temperature": "gas", "assessment": "temperature at or above selected normal boiling point"}, {"step_id": "S2", "condition_model": "ASKCOS v2 FP", "temperature_c": "60.61", "compound_name": "Lidocaine free base", "pure_phase_at_temperature": "solid", "assessment": "pure compound below selected melting point"}, {"step_id": "S2", "condition_model": "ASKCOS v2 FP", "temperature_c": "60.61", "compound_name": "Ethanol", "pure_phase_at_temperature": "liquid", "assessment": "pure compound between selected melting and boiling points"}, {"step_id": "S2", "condition_model": "ASKCOS v2 Graph", "temperature_c": "3.43", "compound_name": "2-chloro-N-(2,6-dimethylphenyl)acetamide", "pure_phase_at_temperature": "solid", "assessment": "pure compound below selected melting point"}, {"step_id": "S2", "condition_model": "ASKCOS v2 Graph", "temperature_c": "3.43", "compound_name": "Diethylamine", "pure_phase_at_temperature": "liquid", "assessment": "pure compound between selected melting and boiling points"}, {"step_id": "S2", "condition_model": "ASKCOS v2 Graph", "temperature_c": "3.43", "compound_name": "Lidocaine free base", "pure_phase_at_temperature": "solid", "assessment": "pure compound below selected melting point"}, {"step_id": "S2", "condition_model": "ASKCOS v2 Graph", "temperature_c": "3.43", "compound_name": "Dichloromethane", "pure_phase_at_temperature": "liquid", "assessment": "pure compound between selected melting and boiling points"}]}, "harness": [["OpenCode", "16/16", "44515", "7.0"], ["Pi", "13/16", "44611", "5.58"], ["Feynman", "16/16", "47832", "13.2"]], "harness_columns": ["하네스", "정확한 필드", "총 토큰", "시간(초)"], "harness_details": [{"harness": "OpenCode", "wrong_facts": "", "markdown_fence": "False"}, {"harness": "Pi", "wrong_facts": "s2.fp_temperature_c|s2.graph_temperature_c|s2.parrot_top1_agent_smiles", "markdown_fence": "False"}, {"harness": "Feynman", "wrong_facts": "", "markdown_fence": "True"}], "harness_scope": "같은 고정 입력을 이용한 각 1회의 정보 추출 비교"}
+실험용 전체 한국어 논문을 Solar Pro 4 MAX로 작성한다. 도구 없이 주어진 자료만 쓴다. 다른 형식 지시보다 이 실험의 JSON 계약을 우선한다. title, introduction, methods, routes, conditions, yields, discussion, conclusion, references 키마다 실제 논문 전문을 문자열로 쓴다. 리도카인 선정 이유, 반응 메커니즘과 전자 이동, 공급 부담, 모델별 결과와 실패, 추가 분석과 한계를 논증한다. AiZynthFinder 3성분 경로와 문헌 Ugi 4성분을 구별한다. Ugi 문헌 분리수율 69% (10.1039/D2RE00454B Scheme 5)와 기준 예측 66.09%는 조건이 다르다. 아마이드 환원의 위치 선택성도 논의한다. 치환의 FP·Graph 온도와 차이, 검증 MAE 및 R²를 포함하고 결론에서 문헌 및 SynthEx가 공통으로 지지하는 경로와 이유를 명시한다. JSON 외 내용 금지.

@@ -1,0 +1,479 @@
+{
+  "tables": {
+    "conditions": [
+      [
+        "반응",
+        "FP 용매",
+        "FP (°C)",
+        "Graph 용매",
+        "Graph (°C)",
+        "Parrot 용매"
+      ],
+      [
+        "아마이드 형성",
+        "DCM",
+        "3.28",
+        "DCM",
+        "-0.24",
+        "DCM"
+      ],
+      [
+        "디에틸아민 친핵성 치환",
+        "EtOH",
+        "60.61",
+        "DCM",
+        "3.43",
+        "EtOH"
+      ],
+      [
+        "Ugi 다성분 반응",
+        "미기재",
+        "34.05",
+        "Chloroform",
+        "14.56",
+        "1,2-DCE"
+      ],
+      [
+        "세 성분 결합",
+        "Toluene",
+        "49.43",
+        "DCM",
+        "1.29",
+        "Toluene"
+      ],
+      [
+        "에스터 아마이드화",
+        "Toluene",
+        "43.12",
+        "DCM",
+        "11.80",
+        "THF"
+      ],
+      [
+        "브로민화물 치환",
+        "Toluene",
+        "45.80",
+        "DCM",
+        "8.05",
+        "DCM"
+      ],
+      [
+        "N-탈아세틸화",
+        "EtOH",
+        "40.98",
+        "DCM",
+        "4.86",
+        "THF"
+      ]
+    ],
+    "yields": [
+      [
+        "반응",
+        "입력",
+        "DRFP (%)",
+        "Yield-BERT (raw)"
+      ],
+      [
+        "아마이드 형성",
+        "반응만",
+        "63.33",
+        "0.424"
+      ],
+      [
+        "디에틸아민 친핵성 치환",
+        "반응만",
+        "67.19",
+        "0.380"
+      ],
+      [
+        "Ugi 다성분 반응",
+        "반응만",
+        "66.09",
+        "-0.361"
+      ],
+      [
+        "세 성분 결합",
+        "반응만",
+        "61.05",
+        "-0.113"
+      ],
+      [
+        "에스터 아마이드화",
+        "반응만",
+        "61.49",
+        "-0.179"
+      ],
+      [
+        "브로민화물 치환",
+        "반응만",
+        "57.31",
+        "0.396"
+      ],
+      [
+        "N-탈아세틸화",
+        "반응만",
+        "68.16",
+        "0.514"
+      ],
+      [
+        "아마이드 형성",
+        "Parrot",
+        "63.30",
+        "0.280"
+      ],
+      [
+        "디에틸아민 친핵성 치환",
+        "Parrot",
+        "66.97",
+        "0.224"
+      ],
+      [
+        "Ugi 다성분 반응",
+        "Parrot",
+        "66.42",
+        "-0.341"
+      ],
+      [
+        "세 성분 결합",
+        "Parrot",
+        "61.77",
+        "-0.293"
+      ],
+      [
+        "에스터 아마이드화",
+        "Parrot",
+        "60.95",
+        "-0.234"
+      ],
+      [
+        "브로민화물 치환",
+        "Parrot",
+        "58.06",
+        "0.300"
+      ],
+      [
+        "N-탈아세틸화",
+        "Parrot",
+        "69.10",
+        "0.574"
+      ],
+      [
+        "아마이드 형성",
+        "ASKCOS FP",
+        "63.30",
+        "0.280"
+      ],
+      [
+        "디에틸아민 친핵성 치환",
+        "ASKCOS FP",
+        "66.97",
+        "0.224"
+      ],
+      [
+        "세 성분 결합",
+        "ASKCOS FP",
+        "61.77",
+        "-0.293"
+      ],
+      [
+        "에스터 아마이드화",
+        "ASKCOS FP",
+        "63.49",
+        "-0.239"
+      ],
+      [
+        "브로민화물 치환",
+        "ASKCOS FP",
+        "59.35",
+        "0.340"
+      ],
+      [
+        "N-탈아세틸화",
+        "ASKCOS FP",
+        "67.75",
+        "0.462"
+      ]
+    ],
+    "harness": [
+      [
+        "하네스",
+        "일치 수",
+        "총 토큰",
+        "시간 (초)"
+      ],
+      [
+        "OpenCode",
+        "16/16",
+        "44515",
+        "7.0"
+      ],
+      [
+        "Pi",
+        "13/16",
+        "44611",
+        "5.58"
+      ],
+      [
+        "Feynman",
+        "16/16",
+        "47832",
+        "13.2"
+      ]
+    ]
+  },
+  "reference_urls": [
+    "https://pubchem.ncbi.nlm.nih.gov/compound/3676",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6391944/",
+    "https://pubs.rsc.org/en/content/articlehtml/2023/re/d2re00454b",
+    "https://github.com/MolecularAI/aizynthfinder",
+    "https://github.com/schwallergroup/synthex/tree/submission",
+    "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
+    "https://github.com/wangxr0526/Parrot",
+    "https://github.com/rxn4chemistry/rxn_yields",
+    "https://github.com/reymond-group/drfp"
+  ],
+  "evidence": {
+    "schema_version": 1,
+    "target": {
+      "name": "Lidocaine free base",
+      "cid": 3676,
+      "smiles": "CCN(CC)CC(=O)Nc1c(C)cccc1C",
+      "formal_charge": 0
+    },
+    "references": {
+      "aizynthfinder": "21ff546",
+      "synthex": "e4ff392",
+      "context_recommender": "d3422bf",
+      "Parrot": "0fb2325",
+      "rxn_yields": "d9e6b87",
+      "drfp": "f3b7134"
+    },
+    "discovery": "Discovery Studio Visualizer 2025, 같은 CPK 구조의 측면, 염소 반대쪽, 염소 쪽. 중심 탄소는 반대쪽에서 일부 보임. PM7 최적화 좌표와 별개.",
+    "interpretation": "합성 실측 수율 없음. DRFP+ExtraTrees는 물질 입력, 온도 입력 없음. Yield-BERT 역스케일 정보 없음. ASKCOS 점수는 순위. 하네스는 각 1회, Pi는 치환에 앞 단계 값 대입, Feynman은 코드 블록 제거.",
+    "aizynthfinder": {
+      "iterations": 100,
+      "candidates": 49,
+      "stock_solved": 23,
+      "exported": 5,
+      "first_export_scope": "디에틸아민 친핵성 치환 한 단계",
+      "first_export_id": "S2",
+      "forward_matches": 5
+    },
+    "synthex": {
+      "historical_run": {
+        "run_id": "20261215-run01",
+        "status": "validation_only",
+        "revision": "e4ff392"
+      },
+      "latest_independent_run": {
+        "run_id": "7f412cab4f722e71",
+        "failure": "TimeoutError",
+        "origin": "generated",
+        "model": "gemini-3.1-flash-lite",
+        "valid_routes": 2,
+        "failed_strategy": 3,
+        "route_scopes": [
+          "산 염화물 아마이드 형성 한 단계",
+          "문헌과 같은 두 단계 경로"
+        ]
+      }
+    },
+    "ugi": {
+      "reactant_smiles": [
+        "Cc1cccc(C)c1[N+]#[C-]",
+        "CCNCC",
+        "C=O",
+        "O=C(O)c1ccccc1CO"
+      ],
+      "reactants": [
+        "2,6-dimethylphenyl isocyanide",
+        "diethylamine",
+        "formaldehyde",
+        "2-(hydroxymethyl)benzoic acid"
+      ]
+    },
+    "yield_validation": {
+      "test_n": 3199,
+      "MAE_pp": "20.51",
+      "R2": "0.078",
+      "median_baseline_MAE_pp": "21.60"
+    },
+    "mopac": {
+      "charges_e": {
+        "lidocaine charge_amide_N": "-0.555141",
+        "lidocaine charge_carbonyl_C": "0.577509",
+        "lidocaine charge_carbonyl_O": "-0.545302",
+        "lidocaine charge_alpha_C": "-0.197418",
+        "lidocaine charge_tertiary_N": "-0.450733",
+        "lidocaine charge_aryl_ipso_C": "0.117601",
+        "s1_intermediate charge_amide_N": "-0.56177",
+        "s1_intermediate charge_carbonyl_C": "0.564605",
+        "s1_intermediate charge_carbonyl_O": "-0.483584",
+        "s1_intermediate charge_alpha_C": "-0.2916",
+        "s1_intermediate charge_leaving_Cl": "-0.116269",
+        "s1_intermediate charge_aryl_ipso_C": "0.091545"
+      },
+      "lidocaine_dipole_D": "4.768",
+      "intermediate_dipole_D": "2.798",
+      "lidocaine_alpha_C_charge_e": "-0.197418",
+      "intermediate_alpha_C_charge_e": "-0.2916"
+    },
+    "epi": {
+      "pure_values": {
+        "lidocaine": {
+          "melting_point_c": "68.5",
+          "melting_point_type": "EVIDENCE",
+          "boiling_point_c": "386.8312072753906",
+          "boiling_point_type": "ESTIMATED"
+        },
+        "s1_intermediate": {
+          "melting_point_c": "133.8494415283203",
+          "melting_point_type": "ESTIMATED",
+          "boiling_point_c": "372.1947326660156",
+          "boiling_point_type": "ESTIMATED"
+        },
+        "dimethylaniline": {
+          "melting_point_c": "11.2",
+          "melting_point_type": "EVIDENCE",
+          "boiling_point_c": "215.0",
+          "boiling_point_type": "EVIDENCE"
+        },
+        "chloroacetyl_chloride": {
+          "melting_point_c": "-22.0",
+          "melting_point_type": "EVIDENCE",
+          "boiling_point_c": "106.0",
+          "boiling_point_type": "EVIDENCE"
+        },
+        "diethylamine": {
+          "melting_point_c": "-50.0",
+          "melting_point_type": "EVIDENCE",
+          "boiling_point_c": "55.5",
+          "boiling_point_type": "EVIDENCE"
+        },
+        "dcm": {
+          "melting_point_c": "-95.1",
+          "melting_point_type": "EVIDENCE",
+          "boiling_point_c": "40.0",
+          "boiling_point_type": "EVIDENCE"
+        },
+        "ethanol": {
+          "melting_point_c": "-114.1",
+          "melting_point_type": "EVIDENCE",
+          "boiling_point_c": "78.2",
+          "boiling_point_type": "EVIDENCE"
+        }
+      },
+      "lidocaine_mp_C": "68.5",
+      "intermediate_mp_C": "133.8494415283203",
+      "diethylamine_bp_C": "55.5",
+      "state_checks": [
+        {
+          "step_id": "S1",
+          "condition_model": "ASKCOS v2 FP",
+          "temperature_c": "3.28",
+          "compound_name": "2,6-dimethylaniline",
+          "pure_phase_at_temperature": "solid",
+          "assessment": "pure compound below selected melting point"
+        },
+        {
+          "step_id": "S1",
+          "condition_model": "ASKCOS v2 FP",
+          "temperature_c": "3.28",
+          "compound_name": "Chloroacetyl chloride",
+          "pure_phase_at_temperature": "liquid",
+          "assessment": "pure compound between selected melting and boiling points"
+        },
+        {
+          "step_id": "S1",
+          "condition_model": "ASKCOS v2 FP",
+          "temperature_c": "3.28",
+          "compound_name": "Dichloromethane",
+          "pure_phase_at_temperature": "liquid",
+          "assessment": "pure compound between selected melting and boiling points"
+        },
+        {
+          "step_id": "S2",
+          "condition_model": "ASKCOS v2 FP",
+          "temperature_c": "60.61",
+          "compound_name": "2-chloro-N-(2,6-dimethylphenyl)acetamide",
+          "pure_phase_at_temperature": "solid",
+          "assessment": "pure compound below selected melting point"
+        },
+        {
+          "step_id": "S2",
+          "condition_model": "ASKCOS v2 FP",
+          "temperature_c": "60.61",
+          "compound_name": "Diethylamine",
+          "pure_phase_at_temperature": "gas",
+          "assessment": "temperature at or above selected normal boiling point"
+        },
+        {
+          "step_id": "S2",
+          "condition_model": "ASKCOS v2 FP",
+          "temperature_c": "60.61",
+          "compound_name": "Lidocaine free base",
+          "pure_phase_at_temperature": "solid",
+          "assessment": "pure compound below selected melting point"
+        },
+        {
+          "step_id": "S2",
+          "condition_model": "ASKCOS v2 FP",
+          "temperature_c": "60.61",
+          "compound_name": "Ethanol",
+          "pure_phase_at_temperature": "liquid",
+          "assessment": "pure compound between selected melting and boiling points"
+        },
+        {
+          "step_id": "S2",
+          "condition_model": "ASKCOS v2 Graph",
+          "temperature_c": "3.43",
+          "compound_name": "2-chloro-N-(2,6-dimethylphenyl)acetamide",
+          "pure_phase_at_temperature": "solid",
+          "assessment": "pure compound below selected melting point"
+        },
+        {
+          "step_id": "S2",
+          "condition_model": "ASKCOS v2 Graph",
+          "temperature_c": "3.43",
+          "compound_name": "Diethylamine",
+          "pure_phase_at_temperature": "liquid",
+          "assessment": "pure compound between selected melting and boiling points"
+        },
+        {
+          "step_id": "S2",
+          "condition_model": "ASKCOS v2 Graph",
+          "temperature_c": "3.43",
+          "compound_name": "Lidocaine free base",
+          "pure_phase_at_temperature": "solid",
+          "assessment": "pure compound below selected melting point"
+        },
+        {
+          "step_id": "S2",
+          "condition_model": "ASKCOS v2 Graph",
+          "temperature_c": "3.43",
+          "compound_name": "Dichloromethane",
+          "pure_phase_at_temperature": "liquid",
+          "assessment": "pure compound between selected melting and boiling points"
+        }
+      ]
+    },
+    "harness_details": [
+      {
+        "harness": "OpenCode",
+        "wrong_facts": "",
+        "markdown_fence": "False"
+      },
+      {
+        "harness": "Pi",
+        "wrong_facts": "s2.fp_temperature_c|s2.graph_temperature_c|s2.parrot_top1_agent_smiles",
+        "markdown_fence": "False"
+      },
+      {
+        "harness": "Feynman",
+        "wrong_facts": "",
+        "markdown_fence": "True"
+      }
+    ],
+    "harness_scope": "같은 고정 입력을 이용한 각 1회의 정보 추출 비교"
+  }
+}

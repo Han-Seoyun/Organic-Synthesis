@@ -1,0 +1,65 @@
+[
+  {
+    "step_id": "S1",
+    "variant": "baseline",
+    "reaction": "Cc1cccc(C)c1N.O=C(Cl)CCl>>Cc1cccc(C)c1NC(=O)CCl",
+    "condition_components": [],
+    "checkpoint": "E:\\\uc720\uae30\ud569\uc131\ud559\\rxn_yields\\trained_models\\uspto\\uspto_milligram_random_test_epochs_2_pretrained\\checkpoint-30204-epoch-2",
+    "raw_model_output": 0.42390045523643494,
+    "interpretation": "uncalibrated checkpoint output; not percent yield"
+  },
+  {
+    "step_id": "S2",
+    "variant": "baseline",
+    "reaction": "CCNCC.Cc1cccc(C)c1NC(=O)CCl>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [],
+    "checkpoint": "E:\\\uc720\uae30\ud569\uc131\ud559\\rxn_yields\\trained_models\\uspto\\uspto_milligram_random_test_epochs_2_pretrained\\checkpoint-30204-epoch-2",
+    "raw_model_output": 0.37980252504348755,
+    "interpretation": "uncalibrated checkpoint output; not percent yield"
+  },
+  {
+    "step_id": "U1",
+    "variant": "baseline",
+    "reaction": "Cc1cccc(C)c1[N+]#[C-].CCNCC.C=O.O=C(O)c1ccccc1CO>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [],
+    "checkpoint": "E:\\\uc720\uae30\ud569\uc131\ud559\\rxn_yields\\trained_models\\uspto\\uspto_milligram_random_test_epochs_2_pretrained\\checkpoint-30204-epoch-2",
+    "raw_model_output": -0.36103948950767517,
+    "interpretation": "uncalibrated checkpoint output; not percent yield"
+  },
+  {
+    "step_id": "A2",
+    "variant": "baseline",
+    "reaction": "CCNCC.O=C(Cl)CCl.Cc1cccc(C)c1N>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [],
+    "checkpoint": "E:\\\uc720\uae30\ud569\uc131\ud559\\rxn_yields\\trained_models\\uspto\\uspto_milligram_random_test_epochs_2_pretrained\\checkpoint-30204-epoch-2",
+    "raw_model_output": -0.11310834437608719,
+    "interpretation": "uncalibrated checkpoint output; not percent yield"
+  },
+  {
+    "step_id": "A3",
+    "variant": "baseline",
+    "reaction": "Cc1cccc(C)c1N.CCOC(=O)CN(CC)CC>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [],
+    "checkpoint": "E:\\\uc720\uae30\ud569\uc131\ud559\\rxn_yields\\trained_models\\uspto\\uspto_milligram_random_test_epochs_2_pretrained\\checkpoint-30204-epoch-2",
+    "raw_model_output": -0.17884212732315063,
+    "interpretation": "uncalibrated checkpoint output; not percent yield"
+  },
+  {
+    "step_id": "A4",
+    "variant": "baseline",
+    "reaction": "CCNCC.Cc1cccc(C)c1NC(=O)CBr>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [],
+    "checkpoint": "E:\\\uc720\uae30\ud569\uc131\ud559\\rxn_yields\\trained_models\\uspto\\uspto_milligram_random_test_epochs_2_pretrained\\checkpoint-30204-epoch-2",
+    "raw_model_output": 0.39558833837509155,
+    "interpretation": "uncalibrated checkpoint output; not percent yield"
+  },
+  {
+    "step_id": "A5",
+    "variant": "baseline",
+    "reaction": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "condition_components": [],
+    "checkpoint": "E:\\\uc720\uae30\ud569\uc131\ud559\\rxn_yields\\trained_models\\uspto\\uspto_milligram_random_test_epochs_2_pretrained\\checkpoint-30204-epoch-2",
+    "raw_model_output": 0.5144818425178528,
+    "interpretation": "uncalibrated checkpoint output; not percent yield"
+  }
+]

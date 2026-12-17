@@ -1,0 +1,42 @@
+{
+  "png_sha256": {
+    "route": "58632cecf24ecbc39ab43d5d1b2a3c222b963103237409706f31efc5d7173bc2",
+    "alternatives": "daf0291142af48da4275a16af79f94f60c046cdf96d766a6d8326778d02a7071",
+    "conditions": "70725eeaf2ae48b42279eb332425c7a1e773a8d334be92d8b8a78a99bf9ace8e",
+    "yields": "0b7c30548d9f91ab98cec21e96f42fdcc44345b53dbc58fab88586b3ccf504ba"
+  },
+  "inputs_sha256": "628deaca830a047137a2ef3567940b7cd7762f3a6952bd9c1201fe70bd41a6c3",
+  "script_sha256": "f7cef903600ff03f7ceab09745bc778fce3ae8a60ebce256fb0e129602dacfa6",
+  "labels": {
+    "route": [
+      "Lidocaine free base synthesis routes",
+      "S1 amide formation",
+      "S2 diethylamine substitution",
+      "U1 net Ugi reaction"
+    ],
+    "alternatives": [
+      "AiZynthFinder alternative routes",
+      "A2 three-component coupling",
+      "A3 ester amide formation",
+      "A4 bromo intermediate route",
+      "A5 acetyl group removal"
+    ],
+    "conditions": [
+      "ASKCOS v2 and Parrot agents",
+      "v2 temperature comparison",
+      "first ranked agents"
+    ],
+    "yields": [
+      "DRFP yield predictions and holdout",
+      "DRFP matrix by step and variant",
+      "General holdout scatter"
+    ]
+  },
+  "identical_runs": 2,
+  "python": "3.12.1",
+  "matplotlib": "3.10.8",
+  "numpy": "2.4.1",
+  "pillow": "12.1.0",
+  "rdkit": "2026.03.6",
+  "mode": "external labels"
+}

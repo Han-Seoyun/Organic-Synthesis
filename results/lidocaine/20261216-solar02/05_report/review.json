@@ -1,0 +1,31 @@
+{
+  "output": "report/04_2026-12-16_리도카인_유기합성학_기말보고서_20261216_v3.docx",
+  "sha256": "932887671e49dfa97b81dc33e7a2bf8ca712868e2fa0870597c9f6c1665c50c1",
+  "author": "solar-pro4-260806",
+  "reasoning_effort": "max",
+  "responses": {
+    "labels4": "48cb3620-6cf0-4fcc-8acd-48333daa0668",
+    "routes": "bc494345-2de1-425e-b352-59a2ea74b658",
+    "analysis": "2b4cd369-e263-4c98-bc2e-3eae12386d32",
+    "correction": "d0ccdb3b-74d7-4fe5-8a8f-adf8318033c6",
+    "clarify": "98e094e6-5809-497c-b986-5c777627c14c",
+    "publication": "a19e1489-f362-4ad6-9e50-c09e106e9fa0",
+    "editorial": "0abcdfb9-b3d6-4597-b529-287e42f79c57",
+    "introduction": "b7946b10-ed6d-4678-bc12-d7c6f0a431ab"
+  },
+  "pages": 7,
+  "figures": 8,
+  "body_pt": 11,
+  "links": 9,
+  "checks": [
+    "selection and two highlighted bonds",
+    "literature vs independent proposal",
+    "four alternative routes",
+    "condition comparison",
+    "yield and validation error",
+    "3D, phase and partial charges",
+    "harness table and conclusion"
+  ],
+  "previous": "v2 and v3 agree on primary route, predicted yields, lack of experimental yields and SynthEx timeout. New structure figure and full paragraph interpretations added.",
+  "footer": "page number only"
+}

@@ -1,0 +1,209 @@
+{
+  "parameters": {
+    "cas": "87-62-7",
+    "smiles": "CC1=CC=CC(=C1N)C"
+  },
+  "chemicalProperties": {
+    "name": "2,6-DIMETHYLANILINE",
+    "systematicName": "Benzenamine, 2,6-dimethyl-",
+    "cas": "87-62-7",
+    "smiles": "CC1=CC=CC(=C1N)C",
+    "molecularWeight": null,
+    "molecularFormula": null,
+    "molecularFormulaHtml": null,
+    "organic": null,
+    "organicAcid": null,
+    "aminoAcid": null,
+    "nonStandardMetal": null,
+    "flags": null
+  },
+  "meltingPoint": {
+    "parameters": {
+      "meltingPoint": {
+        "value": 11.2,
+        "units": "celsius",
+        "source": "experimental:EpiUnified:MeltingPoints:Physprop calculated - based upon VP / Water Sol data:",
+        "valueType": "EVIDENCE"
+      },
+      "boilingPoint": {
+        "value": 215.0,
+        "units": "celsius",
+        "source": "experimental:EpiUnified:BoilingPoints",
+        "valueType": "EVIDENCE"
+      },
+      "vaporPressureTemperatureCelsius": 25.0,
+      "smiles": "CC1=CC=CC(=C1N)C",
+      "cas": "87-62-7"
+    },
+    "estimatedValue": {
+      "value": 29.135955810546875,
+      "units": "celsius",
+      "source": "module:mpbpvp",
+      "valueType": "ESTIMATED"
+    },
+    "experimentalValues": [
+      {
+        "author": "Physprop calculated - based upon VP / Water Sol data",
+        "year": 0,
+        "order": 1,
+        "value": 11.2,
+        "units": "celsius",
+        "source": "experimental:EpiUnified:MeltingPoints:Physprop calculated - based upon VP / Water Sol data:",
+        "valueType": "EVIDENCE",
+        "method": null,
+        "evidenceType": "UNSPECIFIED",
+        "sourceDatabase": "EpiUnified",
+        "sourceTable": "MeltingPoints",
+        "sourceId": 1610,
+        "referenceId": 148,
+        "temperatureC": null,
+        "pressureMmHg": null,
+        "notes": null
+      }
+    ],
+    "selectedValue": {
+      "value": 11.2,
+      "units": "celsius",
+      "source": "experimental:EpiUnified:MeltingPoints:Physprop calculated - based upon VP / Water Sol data:",
+      "valueType": "EVIDENCE",
+      "method": null,
+      "evidenceType": "UNSPECIFIED"
+    },
+    "output": "MPBPWIN v1.44 Results\nMPBPVP Estimate\nMelting Point (selected, deg C): 29.135955810546875\nMelting Point (adapted Joback, deg C): 41.480010986328125\nMelting Point (Gold/Ogle, deg C): 16.7918701171875\nMelting Point (mean, deg C): 29.135955810546875\nBoiling Point (deg C): 223.41799926757812\nBoiling Point (K uncorrected): 506.6399841308594\nBoiling Point (K corrected): 496.5780029296875\nVapor Pressure selected (mm Hg): 0.1692636663914476\nVapor Pressure selected (Pa): 22.56657053064058\nVapor Pressure subcooled (mm Hg): 0.15674328804016113\nVapor Pressure subcooled (Pa): 20.89732864809036\n"
+  },
+  "boilingPoint": {
+    "parameters": {
+      "meltingPoint": {
+        "value": 11.2,
+        "units": "celsius",
+        "source": "experimental:EpiUnified:MeltingPoints:Physprop calculated - based upon VP / Water Sol data:",
+        "valueType": "EVIDENCE"
+      },
+      "boilingPoint": {
+        "value": 215.0,
+        "units": "celsius",
+        "source": "experimental:EpiUnified:BoilingPoints",
+        "valueType": "EVIDENCE"
+      },
+      "vaporPressureTemperatureCelsius": 25.0,
+      "smiles": "CC1=CC=CC(=C1N)C",
+      "cas": "87-62-7"
+    },
+    "estimatedValue": {
+      "value": 223.41799926757812,
+      "units": "celsius",
+      "source": "module:mpbpvp",
+      "valueType": "ESTIMATED"
+    },
+    "experimentalValues": [
+      {
+        "author": null,
+        "year": 0,
+        "order": 1,
+        "value": 215.0,
+        "units": "celsius",
+        "source": "experimental:EpiUnified:BoilingPoints",
+        "valueType": "EVIDENCE",
+        "method": null,
+        "evidenceType": "UNSPECIFIED",
+        "sourceDatabase": "EpiUnified",
+        "sourceTable": "BoilingPoints",
+        "sourceId": 1180,
+        "referenceId": null,
+        "temperatureC": null,
+        "pressureMmHg": null,
+        "notes": null
+      }
+    ],
+    "selectedValue": {
+      "value": 215.0,
+      "units": "celsius",
+      "source": "experimental:EpiUnified:BoilingPoints",
+      "valueType": "EVIDENCE",
+      "method": null,
+      "evidenceType": "UNSPECIFIED"
+    },
+    "output": "MPBPWIN v1.44 Results\nMPBPVP Estimate\nMelting Point (selected, deg C): 29.135955810546875\nMelting Point (adapted Joback, deg C): 41.480010986328125\nMelting Point (Gold/Ogle, deg C): 16.7918701171875\nMelting Point (mean, deg C): 29.135955810546875\nBoiling Point (deg C): 223.41799926757812\nBoiling Point (K uncorrected): 506.6399841308594\nBoiling Point (K corrected): 496.5780029296875\nVapor Pressure selected (mm Hg): 0.1692636663914476\nVapor Pressure selected (Pa): 22.56657053064058\nVapor Pressure subcooled (mm Hg): 0.15674328804016113\nVapor Pressure subcooled (Pa): 20.89732864809036\n"
+  },
+  "vaporPressure": {
+    "parameters": {
+      "meltingPoint": {
+        "value": 11.2,
+        "units": "celsius",
+        "source": "experimental:EpiUnified:MeltingPoints:Physprop calculated - based upon VP / Water Sol data:",
+        "valueType": "EVIDENCE"
+      },
+      "boilingPoint": {
+        "value": 215.0,
+        "units": "celsius",
+        "source": "experimental:EpiUnified:BoilingPoints",
+        "valueType": "EVIDENCE"
+      },
+      "vaporPressureTemperatureCelsius": 25.0,
+      "smiles": "CC1=CC=CC(=C1N)C",
+      "cas": "87-62-7"
+    },
+    "estimatedValue": {
+      "model": [
+        {
+          "type": "Antoine",
+          "mmHg": 0.18178404867649078,
+          "pa": 24.235812937647104
+        },
+        {
+          "type": "Grain",
+          "mmHg": 0.15674328410640442,
+          "pa": 20.89732812363405
+        },
+        {
+          "type": "Mackay",
+          "mmHg": 0.2613109507126777,
+          "pa": 34.83849857091561
+        },
+        {
+          "type": "Selected",
+          "mmHg": 0.1692636663914476,
+          "pa": 22.56657053064058
+        },
+        {
+          "type": "SubCooled",
+          "mmHg": 0.15674328804016113,
+          "pa": 20.89732864809036
+        }
+      ],
+      "value": 0.1692636663914476,
+      "units": "mmHg",
+      "source": "module:mpbpvp",
+      "valueType": "ESTIMATED"
+    },
+    "experimentalValues": [
+      {
+        "author": "CHAO,J ET AL.",
+        "year": 1983,
+        "order": 1,
+        "value": 0.13,
+        "units": "mmHg",
+        "source": "experimental:EpiUnified:VaporPressures:CHAO,J ET AL.:1983",
+        "valueType": "EXPERIMENTAL",
+        "method": "EXP",
+        "evidenceType": "EXPERIMENTAL",
+        "sourceDatabase": "EpiUnified",
+        "sourceTable": "VaporPressures",
+        "sourceId": 1975,
+        "referenceId": 57,
+        "temperatureC": 25.0,
+        "pressureMmHg": null,
+        "notes": null
+      }
+    ],
+    "selectedValue": {
+      "value": 0.13,
+      "units": "mmHg",
+      "source": "experimental:EpiUnified:VaporPressures:CHAO,J ET AL.:1983",
+      "valueType": "EXPERIMENTAL",
+      "method": "EXP",
+      "evidenceType": "EXPERIMENTAL"
+    },
+    "output": "MPBPWIN v1.44 Results\nMPBPVP Estimate\nMelting Point (selected, deg C): 29.135955810546875\nMelting Point (adapted Joback, deg C): 41.480010986328125\nMelting Point (Gold/Ogle, deg C): 16.7918701171875\nMelting Point (mean, deg C): 29.135955810546875\nBoiling Point (deg C): 223.41799926757812\nBoiling Point (K uncorrected): 506.6399841308594\nBoiling Point (K corrected): 496.5780029296875\nVapor Pressure selected (mm Hg): 0.1692636663914476\nVapor Pressure selected (Pa): 22.56657053064058\nVapor Pressure subcooled (mm Hg): 0.15674328804016113\nVapor Pressure subcooled (Pa): 20.89732864809036\n"
+  }
+}

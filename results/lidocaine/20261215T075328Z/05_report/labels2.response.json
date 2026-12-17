@@ -1,0 +1,33 @@
+{
+  "id": "0fe9b89a-bd5e-44fd-af2c-10bf3e1df358",
+  "object": "chat.completion",
+  "created": 1797321314,
+  "model": "solar-pro4-260806",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"route\": [\n    \"Lidocaine Synthesis Routes\",\n    \"S1 Intermediate Formation\",\n    \"S2 Final Amide Formation\",\n    \"U1 Net Ugi Comparison\"\n  ],\n  \"alternatives\": [\n    \"Alternative Route Structures\",\n    \"A2 Three Component Coupling\",\n    \"A3 Ester Amide Formation\",\n    \"A4 Bromo Intermediate Route\",\n    \"A5 Acetyl Group Removal\"\n  ],\n  \"sx\": [\n    \"SynthEx Candidate One\",\n    \"Amidation With Substituted Acyl Chloride\"\n  ],\n  \"conditions\": [\n    \"ASKCOS v2 Condition Predictions\",\n    \"Temperature By Model\",\n    \"Top Ranked Agents\"\n  ],\n  \"yields\": [\n    \"Predicted Yield Comparison\",\n    \"DRFP ExtraTrees Matrix\",\n    \"General Holdout Scatter\"\n  ],\n  \"access\": [\n    \"S2 Substrate Access Views\",\n    \"Side View Geometry\",\n    \"Opposite Chlorine Side\",\n    \"Chlorine Side View\"\n  ],\n  \"properties\": [\n    \"Lidocaine Physical And Electronic Properties\",\n    \"Melting To Boiling Range\",\n    \"PM7 Site Charges\"\n  ]\n}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 41955,
+    "completion_tokens": 244,
+    "total_tokens": 42199,
+    "prompt_tokens_details": {
+      "cached_tokens": 40320,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "system_fingerprint": null
+}

@@ -1,0 +1,124 @@
+ *******************************************************************************
+ **                                                                           **
+ **                              MOPAC v23.2.6                                **
+ **                                                                           **
+ *******************************************************************************
+ ** MOPAC's Digital Object Identifier: https://doi.org/10.5281/zenodo.6511958 **
+ **                                                                           **
+ ** Please cite the open-source release paper for use of this MOPAC version:  **
+ ** J. E. Moussa and J. J. P. Stewart (2026)                                  **
+ ** MOPAC: An open-source semiempirical molecular orbital program             **
+ ** J. Open Source Softw., 11(119), 8025, https://doi.org/10.21105/joss.08025 **
+ *******************************************************************************
+
+                              PM7 CALCULATION RESULTS
+
+ *******************************************************************************
+ *  CALCULATION DONE: (MAX THREADS = 12)             Thu Dec 17 20:05:21 2026  *
+ *  CHARGES    - IDENTIFY AND PRINT CHARGED ATOMS
+ *  T=         - A TIME OF 172800.0 SECONDS REQUESTED
+ *  DUMP=N     - RESTART FILE WRITTEN EVERY 7200.0 SECONDS REQUESTED
+ *******************************************************************************
+CHARGES
+ diethylammonium
+ RDKit ETKDGv3/MMFF94 starting geometry
+   ATOM   CHEMICAL          X               Y               Z
+  NUMBER   SYMBOL      (ANGSTROMS)     (ANGSTROMS)     (ANGSTROMS)
+ 
+     1       C          2.09438072  *  -0.17404648  *  -0.59491408  *
+     2       C          1.21796436  *   0.92258313  *  -0.02481993  *
+     3       N          0.00910795  *   0.34435586  *   0.63940127  *
+     4       C         -1.04230559  *  -0.19406961  *  -0.27870242  *
+     5       C         -2.23146464  *  -0.64076465  *   0.54760446  *
+     6       H          1.59626895  *  -0.70707599  *  -1.41017616  *
+     7       H          3.01689303  *   0.25637949  *  -0.99754400  *
+     8       H          2.37012149  *  -0.90270728  *   0.17434150  *
+     9       H          0.87885340  *   1.62526920  *  -0.79204104  *
+    10       H          1.75630152  *   1.47525075  *   0.75138476  *
+    11       H         -0.41453476  *   1.08312160  *   1.21802892  *
+    12       H          0.29980967  *  -0.38838846  *   1.30191518  *
+    13       H         -0.61196505  *  -1.03554558  *  -0.82799464  *
+    14       H         -1.32058086  *   0.60685773  *  -0.97017044  *
+    15       H         -2.65698952  *   0.19472238  *   1.11320438  *
+    16       H         -1.94747450  *  -1.42425101  *   1.25789865  *
+    17       H         -3.01438615  *  -1.04169110  *  -0.10362700  *
+ 
+
+
+          CARTESIAN COORDINATES 
+
+    NO.       ATOM           X           Y           Z
+
+     1         C          2.0944     -0.1740     -0.5949
+     2         C          1.2180      0.9226     -0.0248
+     3         N          0.0091      0.3444      0.6394
+     4         C         -1.0423     -0.1941     -0.2787
+     5         C         -2.2315     -0.6408      0.5476
+     6         H          1.5963     -0.7071     -1.4102
+     7         H          3.0169      0.2564     -0.9975
+     8         H          2.3701     -0.9027      0.1743
+     9         H          0.8789      1.6253     -0.7920
+    10         H          1.7563      1.4753      0.7514
+    11         H         -0.4145      1.0831      1.2180
+    12         H          0.2998     -0.3884      1.3019
+    13         H         -0.6120     -1.0355     -0.8280
+    14         H         -1.3206      0.6069     -0.9702
+    15         H         -2.6570      0.1947      1.1132
+    16         H         -1.9475     -1.4243      1.2579
+    17         H         -3.0144     -1.0417     -0.1036
+
+ General Reference for PM7:
+ "Optimization of Parameters for Semiempirical Methods VI: More Modifications to the 
+ NDDO Approximations and Re-optimization of Parameters", J. J. P. Stewart, J. Mol. Mod., 1:32, 19 (2013)
+ https://link.springer.com/article/10.1007/s00894-012-1667-x
+
+           Empirical Formula: C4 H12 N  =    17 atoms
+
+
+
+      MOLECULAR POINT GROUP   :   C1  
+
+   TOPOGRAPHY OF SYSTEM
+
+   ATOM No.    LABEL   Atoms connected to this atom
+      1          C      2      6      7      8
+      2          C      3      1      9     10
+      3          N      2      4     11     12
+      4          C      3      5     13     14
+      5          C      4     15     16     17
+      6          H      1
+      7          H      1
+      8          H      1
+      9          H      2
+     10          H      2
+     11          H      3
+     12          H      3
+     13          H      4
+     14          H      4
+     15          H      5
+     16          H      5
+     17          H      5
+ 
+          All other ions
+
+   Ion Atom No.  Type    Charge
+    1       3      N       +1
+
+          COMPUTED CHARGE ON SYSTEM: +1  (THIS DOES NOT AGREE WITH THE DEFAULT CHARGE OF ZERO)
+
+          JOB STOPPED HERE BECAUSE KEYWORD "CHARGES" WAS USED
+
+ ******************************************************************************
+ *                                                                            *
+ *     Error and normal termination messages reported in this calculation     *
+ *                                                                            *
+ * JOB STOPPED HERE BECAUSE KEYWORD "CHARGES" WAS USED                        *
+ * JOB ENDED NORMALLY                                                         *
+ *                                                                            *
+ ******************************************************************************
+
+
+
+ TOTAL JOB TIME:             0.00 SECONDS
+
+ == MOPAC DONE ==

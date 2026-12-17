@@ -1,0 +1,33 @@
+{
+  "generated_utc": "2026-12-15T01:47:58.182506+00:00",
+  "endpoint": "https://episuite.dev/api",
+  "module_requested": "physicalProperties",
+  "module_output": "MPBPWIN v1.44",
+  "transport": "official EPI Suite beta web API",
+  "condition_source": "lidocaine/inputs/comparison.csv",
+  "python": "3.12.1",
+  "requests": "2.34.2",
+  "assertions": {
+    "api_openapi": "3.0.3",
+    "api_version": "1.1.0",
+    "api_status": "ok",
+    "compound_count": 7,
+    "cas_all_resolved": true,
+    "units_all_expected": true,
+    "all_values_present": true
+  },
+  "files": {
+    "condition_assessment.csv": "7ff500f7d90d6743e701abca52de55d59c3006691946ea33d285f1447213840c",
+    "raw/api.json": "265e95241c04ef0278172ceee9ce2485843aecd84ff548f552b9c8b6c3943c4d",
+    "raw/chloroacetyl_chloride.json": "c8eb9a636fe9c06d2f99387c65104c18b966aa36dadfc613c5acc3de72944f60",
+    "raw/dcm.json": "03f10e04d69a5c262c924d10bb8533f86a6190a35e12c6ffc7f14bddee7d03e9",
+    "raw/diethylamine.json": "db18040be6d9aa70f607d2b5e0289d0a1f2238d9cb2fbdf0e07edccca770519a",
+    "raw/dimethylaniline.json": "ff803d3cebab911dffef803a7b01e29151bbe875ad859c4ae00bee2639a66f48",
+    "raw/ethanol.json": "9e6c953a3357d59970da91107c8645a57f05a82979665cda6e2b48658fe72625",
+    "raw/lidocaine.json": "5808d2f01eea8dc9082bd20efd63a3bdcac459c963c1ce1c4ba303ef7a0e0f0e",
+    "raw/s1_intermediate.json": "4d20ee18fde58c4dda866d21e7788b5bee83f9141df64b052f61a02cd2ea21ee",
+    "README.md": "cae50662c5150c70e347f022d37a8ab6446f231c3edff6bbb7c322aa9d17e256",
+    "run.py": "a428d32736bfa61a19b68c8855d814940156620c7feae5769798633f1152caca",
+    "summary.csv": "49165f598e4b7d357617e545ea0ed4a3b1aa585d5abf3eea20ae7a696035cfc6"
+  }
+}

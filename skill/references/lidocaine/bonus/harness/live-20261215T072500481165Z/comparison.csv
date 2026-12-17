@@ -1,0 +1,4 @@
+harness,model,input_sha256,facts_correct,wrong_facts,keyword_rubric_of_19,markdown_fence,input_tokens,output_tokens,total_tokens,elapsed_s
+OpenCode,solar-pro4-260806,aafa5b80678806840d674cf7e26a31ec9eeec48d5e5d7434a35a4df6428b1ffc,16,,16,False,44172,343,44515,7.0
+Pi,solar-pro4-260806,aafa5b80678806840d674cf7e26a31ec9eeec48d5e5d7434a35a4df6428b1ffc,13,s2.fp_temperature_c|s2.graph_temperature_c|s2.parrot_top1_agent_smiles,13,False,44249,362,44611,5.58
+Feynman,solar-pro4-260806,aafa5b80678806840d674cf7e26a31ec9eeec48d5e5d7434a35a4df6428b1ffc,16,,17,True,47492,340,47832,13.2

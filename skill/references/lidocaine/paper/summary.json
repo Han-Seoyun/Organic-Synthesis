@@ -1,0 +1,77 @@
+{
+  "scope": "동일 스킬과 입력으로 각 하네스별 전체 논문 원고 JSON 생성, 제출 DOCX 비교와 구분. Pi 최초 302.94초 후 실패, 동일 입력 재시도 1회 성공. 성공 시도 시간만 비교한다. 10개 문자열 포함은 정확도와 구별한다.",
+  "rows": [
+    {
+      "harness": "pi",
+      "transport": true,
+      "seconds": 33.22,
+      "tokens": 13945,
+      "verified": true,
+      "input_sha256": "1e1727571c7c567bd7d10e2f308cdd1fefec7b08a5557615bf2b12f4dcd92f01",
+      "strict_json": true,
+      "complete": true,
+      "coverage": {
+        "60.61": true,
+        "3.43": true,
+        "57.18": false,
+        "20.51": true,
+        "0.078": true,
+        "66.09": true,
+        "69": true,
+        "아마이드": true,
+        "치환": true,
+        "Ugi": true
+      },
+      "conclusion_terms": true,
+      "wrong_label": false
+    },
+    {
+      "harness": "feynman",
+      "transport": true,
+      "seconds": 49.94,
+      "tokens": 18648,
+      "verified": true,
+      "input_sha256": "1e1727571c7c567bd7d10e2f308cdd1fefec7b08a5557615bf2b12f4dcd92f01",
+      "strict_json": true,
+      "complete": true,
+      "coverage": {
+        "60.61": true,
+        "3.43": true,
+        "57.18": false,
+        "20.51": true,
+        "0.078": true,
+        "66.09": true,
+        "69": true,
+        "아마이드": true,
+        "치환": true,
+        "Ugi": true
+      },
+      "conclusion_terms": true,
+      "wrong_label": false
+    },
+    {
+      "harness": "opencode",
+      "transport": true,
+      "seconds": 59.27,
+      "tokens": 17074,
+      "verified": true,
+      "input_sha256": "1e1727571c7c567bd7d10e2f308cdd1fefec7b08a5557615bf2b12f4dcd92f01",
+      "strict_json": true,
+      "complete": true,
+      "coverage": {
+        "60.61": true,
+        "3.43": true,
+        "57.18": true,
+        "20.51": true,
+        "0.078": true,
+        "66.09": true,
+        "69": true,
+        "아마이드": true,
+        "치환": true,
+        "Ugi": true
+      },
+      "conclusion_terms": true,
+      "wrong_label": false
+    }
+  ]
+}

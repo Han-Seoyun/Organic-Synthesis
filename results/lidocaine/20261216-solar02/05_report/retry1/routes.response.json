@@ -1,0 +1,34 @@
+{
+  "id": "ce813220-2db2-4f06-8e2a-8a038cec22d0",
+  "object": "chat.completion",
+  "created": 1797384229,
+  "model": "solar-pro4-260806",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": null
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 44383,
+    "completion_tokens": 2924,
+    "total_tokens": 47307,
+    "prompt_tokens_details": {
+      "cached_tokens": 41440,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 2923,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "system_fingerprint": null,
+  "reasoning_verified": true
+}

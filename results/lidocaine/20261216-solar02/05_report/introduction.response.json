@@ -1,0 +1,34 @@
+{
+  "id": "b7946b10-ed6d-4678-bc12-d7c6f0a431ab",
+  "object": "chat.completion",
+  "created": 1797384791,
+  "model": "solar-pro4-260806",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"question\": \"리도카인은 이미 알려진 두 단계 문헌 경로가 존재하여 예측 결과를 대조할 명확한 기준이 된다. 디에틸아미노기를 이미 갖춘 산 염화물이 있다면 아마이드 결합 하나만 형성하면 되므로 경로가 짧아 보인다. 그러나 해당 전구체를 준비하려면 별도의 추가 합성이 필요할 수 있다. 따라서 본 연구는 경로의 길이와 출발물질의 복잡성을 함께 평가하는 것을 주요 목적으로 한다.\", \"approach\": \"역합성은 원하는 생성물의 결합을 가상으로 끊어 그 결합을 만들 수 있는 전구체를 찾는 방법이다. AiZynthFinder와 SynthEx가 제안하는 전구체 조합을 문헌 경로와 대조한다. ASKCOS로 용매와 온도를, Parrot으로 용매를 비교한다. 수율 모델은 각 단계의 반응물과 생성물 및 추천 물질을 수치로 표현한 뒤 해당 단계에서 예상되는 수율을 계산한다. 경로별로 출발물질이 달라 개별 반응 수율과 전체 경로 수율을 구분한다.\"}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2539,
+    "completion_tokens": 3553,
+    "total_tokens": 6092,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 3384,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "system_fingerprint": null,
+  "reasoning_verified": true
+}

@@ -1,0 +1,38 @@
+{
+  "source": "../routes.json",
+  "comparison": "AiZynthFinder mapped reaction versus SynthEx RouteJSON rendering",
+  "all_exact_canonical_matches": true,
+  "routes": [
+    {
+      "route_rank": 1,
+      "source_reaction": "CCN(CC)CC(=O)Nc1c(C)cccc1C>>CCNCC.Cc1cccc(C)c1NC(=O)CCl",
+      "rendered_reaction": "CCN(CC)CC(=O)Nc1c(C)cccc1C>>CCNCC.Cc1cccc(C)c1NC(=O)CCl",
+      "exact_canonical_match": true
+    },
+    {
+      "route_rank": 2,
+      "source_reaction": "CCN(CC)CC(=O)Nc1c(C)cccc1C>>CCNCC.Cc1cccc(C)c1N.O=C(Cl)CCl",
+      "rendered_reaction": "CCN(CC)CC(=O)Nc1c(C)cccc1C>>CCNCC.Cc1cccc(C)c1N.O=C(Cl)CCl",
+      "exact_canonical_match": true
+    },
+    {
+      "route_rank": 3,
+      "source_reaction": "CCN(CC)CC(=O)Nc1c(C)cccc1C>>CCOC(=O)CN(CC)CC.Cc1cccc(C)c1N",
+      "rendered_reaction": "CCN(CC)CC(=O)Nc1c(C)cccc1C>>CCOC(=O)CN(CC)CC.Cc1cccc(C)c1N",
+      "exact_canonical_match": true
+    },
+    {
+      "route_rank": 4,
+      "source_reaction": "CCN(CC)CC(=O)Nc1c(C)cccc1C>>CCNCC.Cc1cccc(C)c1NC(=O)CBr",
+      "rendered_reaction": "CCN(CC)CC(=O)Nc1c(C)cccc1C>>CCNCC.Cc1cccc(C)c1NC(=O)CBr",
+      "exact_canonical_match": true
+    },
+    {
+      "route_rank": 5,
+      "source_reaction": "CCN(CC)CC(=O)Nc1c(C)cccc1C>>CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O",
+      "rendered_reaction": "CCN(CC)CC(=O)Nc1c(C)cccc1C>>CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O",
+      "exact_canonical_match": true
+    }
+  ],
+  "limitation": "Agreement validates deterministic graph edits only. These routes were not generated independently by the SynthEx LLM planner."
+}

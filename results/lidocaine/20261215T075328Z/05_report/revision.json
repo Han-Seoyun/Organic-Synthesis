@@ -1,0 +1,96 @@
+{
+  "title": "Lidocaine free base synthesis route prediction",
+  "running": "Lidocaine route prediction and model comparison",
+  "version": "English first draft",
+  "lead": "AiZynthFinder exported five lidocaine routes, and ASKCOS v2 with Parrot supplied step conditions and DRFP yield predictions. The predictions support route comparison only, because held-out DRFP error is large and no experimental yield was measured.",
+  "h1": "Target choice",
+  "rationale": "Lidocaine free base was selected to compare several bond-forming strategies and to examine two nitrogen environments around a sterically crowded 2,6-dimethyl anilide. The target is PubChem CID 3676 with SMILES CCN(CC)CC(=O)Nc1c(C)cccc1C and formal charge zero [1]. The free base was used instead of the hydrochloride to keep the reported structure and charge consistent.",
+  "cap1": "Figure 1. Forward routes for lidocaine free base. S1 and S2 are the conventional two-step sequence, and U1 is a literature Ugi net reaction that omits precursor preparation [2,3].",
+  "search": "AiZynthFinder ran 100 search iterations and returned 49 candidates, of which 23 were stock-solved, and exported five routes [4]. Forward template checks confirmed that each exported route produces the target in one step. The first exported route is identical to S2, so the conventional sequence and the top AiZynthFinder route overlap. Stock-solved status is a database match, not a laboratory result.",
+  "h2": "Route comparison",
+  "intro2": "The alternative routes are not equally informative. A2 combines three components in one reaction entry, and A5 starts from a precursor that already contains much of the lidocaine scaffold, so both routes need careful interpretation.",
+  "cap2": "Figure 2. AiZynthFinder alternative routes A2 through A5 in search order [4].",
+  "cap3": "Figure 3. The distinct SynthEx candidate 1 couples N,N-diethylglycyl chloride with 2,6-dimethylaniline in one step [5].",
+  "synthesis": "A later independent SynthEx run used Gemini 3.1 Flash-Lite with a four-step limit and no AiZynthFinder completion [5]. It produced two nonempty routes out of three strategies. Candidate 2 reverses the retro order of S1 then S2, so it overlaps the conventional sequence and does not add a new yield. Candidate 3 timed out. No SynthEx scores or yields were available for this target, so the output is a route proposal, not a measurement.",
+  "h3": "Conditions and yield evidence",
+  "cap4": "Figure 4. Paired condition panels for ASKCOS v2 and Parrot. FP is the ASKCOS v2 fingerprint extra agent, DCM is dichloromethane, THF is tetrahydrofuran, EtOH is ethanol, DCE is 1,2-dichloroethane, and N/A marks missing model output [6,7].",
+  "conditions": "For S2, ASKCOS v2 FP recommended ethanol at 60.61 °C and ASKCOS v2 Graph recommended dichloromethane at 3.43 °C, while Parrot top-1 also selected ethanol [6,7]. ASKCOS v1 responses were retained but are limited by their unit handling, so they are not used as the primary comparison. Missing auxiliary agents are missing model output and do not imply a solvent-free reaction.",
+  "cap5": "Figure 5. DRFP yield predictions by step and variant, plus the general holdout scatter. Baseline, Parrot top-1 and ASKCOS FP selected variants are shown; U1 has no FP agent variant, and pp denotes percentage points [9].",
+  "yields": "For S1, Parrot top-1 DRFP predicted 63.30%, and for S2 it predicted 66.97% [9]. The general DRFP plus ExtraTrees holdout set gave MAE 20.51 pp and R² 0.078 on 3,199 reactions, so differences of only a few predicted percentage points cannot rank routes [9]. No measured yields exist, temperature was excluded from the yield models, and Yield-BERT raw outputs were kept as raw values because the inverse scaling information needed to read them as percentages was unavailable [8].",
+  "h4": "Physical and steric checks",
+  "cap6": "Figure 6. Discovery Studio Visualizer 2025 views of the S1 product using MMFF94 coordinates, with the carbon center in cyan and camera rotations at 90°, 0°, and 180°.",
+  "access": "The S1 product is the S2 substrate, and the rendered conformer shows the reaction-center carbon partly visible opposite the chlorine and obscured from the chlorine side. This is a qualitative projection of one conformer, and the backside direction is a substitution hypothesis. Visibility cannot confirm a clash-free approach for diethylamine or quantify a barrier, selectivity, or yield.",
+  "cap7": "Figure 7. EPI Suite MPBPWIN pure-component transition temperatures and MOPAC PM7 site charges for the intermediate and product.",
+  "properties": "The S1 FP temperature of 3.28 °C is below the pure 2,6-dimethylaniline melting point of 11.2 °C, and the S2 FP temperature of 60.61 °C exceeds the pure diethylamine boiling point of 55.5 °C by 5.11 °C while staying below ethanol's 78.2 °C. Pure-component values cannot determine mixture phase or actual reaction performance, so precipitation and volatility remain uncertain. In the PM7 results, the alpha carbon charge shifts from -0.292 e in the intermediate to -0.197 e in lidocaine, but this is a model-dependent local difference across distinct molecules and does not establish reaction energy, rate, or pKa.",
+  "h5": "Harness experiment",
+  "tabletitle": "Table 1. Solar Pro 4 extraction comparison on the same historical packet.",
+  "table": [
+    [
+      "Harness",
+      "Matching facts out of 16",
+      "Total tokens",
+      "Elapsed seconds"
+    ],
+    [
+      "OpenCode",
+      "16",
+      "44515",
+      "7.0"
+    ],
+    [
+      "Pi",
+      "13",
+      "44611",
+      "5.58"
+    ],
+    [
+      "Feynman",
+      "16",
+      "47832",
+      "13.2"
+    ]
+  ],
+  "benchmark": "All three harnesses used identical inputs before the independent SynthEx run, and each CLI was tested once. Pi misplaced S1 values into the S2 FP temperature, Graph temperature, and Parrot agent fields, while Feynman wrapped the JSON in a Markdown code block that the parser stripped. These results measure evidence extraction and instruction following, not full report reproduction or general model ranking.",
+  "closing": "Conclusion",
+  "conclusion": "The conventional S1 to S2 sequence and the overlapping AiZynthFinder top route merit further evaluation because they are chemically conventional and were forward-verified in the stock check. The independent SynthEx candidate 1 is a distinct one-step idea, but its precursor preparation, conditions, and yield remain unverified. Route choice should depend on stock availability, condition compatibility, and experimental testing, not on predicted yield differences within this large-error model.",
+  "method": "This report was written by Upstage Solar Pro 4 from the verified skill and evidence packet. Saved run identifiers include lidocaine run 20261215-run01 and SynthEx run 7f412cab4f722e71, with relative paths in skill/lidocaine and runs/lidocaine.",
+  "refheading": "Sources",
+  "refs": [
+    [
+      "PubChem lidocaine CID 3676",
+      "https://pubchem.ncbi.nlm.nih.gov/compound/3676"
+    ],
+    [
+      "Continuous-flow lidocaine study",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6391944/"
+    ],
+    [
+      "2023 Reaction Chemistry & Engineering Ugi study",
+      "https://pubs.rsc.org/en/content/articlehtml/2023/re/d2re00454b"
+    ],
+    [
+      "AiZynthFinder repository 21ff546",
+      "https://github.com/MolecularAI/aizynthfinder"
+    ],
+    [
+      "SynthEx submission repository e4ff392",
+      "https://github.com/schwallergroup/synthex/tree/submission"
+    ],
+    [
+      "ASKCOS context_recommender repository d3422bf",
+      "https://gitlab.com/mlpds_mit/askcosv2/context_recommender"
+    ],
+    [
+      "Parrot repository 0fb2325",
+      "https://github.com/wangxr0526/Parrot"
+    ],
+    [
+      "rxn_yields repository d9e6b87",
+      "https://github.com/rxn4chemistry/rxn_yields"
+    ],
+    [
+      "DRFP repository f3b7134",
+      "https://github.com/reymond-group/drfp"
+    ]
+  ]
+}

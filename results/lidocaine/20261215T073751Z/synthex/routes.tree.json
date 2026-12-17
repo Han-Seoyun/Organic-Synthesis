@@ -1,0 +1,114 @@
+[
+  {
+    "strategy_prompt": "Forming the amide bond via the coupling of 2,6-dimethylaniline with N,N-diethylglycyl chloride.",
+    "molecule": "CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "in_stock": false,
+    "mapped_molecule": "[CH3:1][CH2:2][N:3]([CH2:4][CH3:5])[CH2:6][C:7](=[O:8])[NH:9][c:10]1[c:11]([CH3:12])[cH:13][cH:14][cH:15][c:16]1[CH3:17]",
+    "reaction_smiles": "CCN(CC)CC(=O)Cl.Cc1cccc(C)c1N>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "mapped_reaction_smiles": "[CH3:1][CH2:2][N:3]([CH2:4][CH3:5])[CH2:6][C:7](=[O:8])[Cl:18].[NH2:9][c:10]1[c:11]([CH3:12])[cH:13][cH:14][cH:15][c:16]1[CH3:17]>>[CH3:1][CH2:2][N:3]([CH2:4][CH3:5])[CH2:6][C:7](=[O:8])[NH:9][c:10]1[c:11]([CH3:12])[cH:13][cH:14][cH:15][c:16]1[CH3:17]",
+    "strategy": "Disconnect the amide bond to yield the acyl chloride and the aniline derivative.",
+    "step_rationale": "The amide bond is disconnected to reveal the N,N-diethylglycyl chloride and 2,6-dimethylaniline precursors, consistent with the stated strategy.",
+    "reaction_conditions": "The coupling reaction is performed under basic conditions in an aprotic solvent at low to ambient temperature.",
+    "kind": "key",
+    "ops": [
+      {
+        "op": "break_bond",
+        "map_a": 7,
+        "map_b": 9
+      },
+      {
+        "op": "add_group",
+        "map_idx": 7,
+        "fragment_smiles": "*Cl",
+        "order": 1
+      }
+    ],
+    "children": [
+      {
+        "molecule": "CCN(CC)CC(=O)Cl",
+        "in_stock": false
+      },
+      {
+        "molecule": "Cc1cccc(C)c1N",
+        "in_stock": false
+      }
+    ]
+  },
+  {
+    "strategy_prompt": "Synthesizing the target through the nucleophilic substitution of 2-chloro-N-(2,6-dimethylphenyl)acetamide with diethylamine.",
+    "molecule": "CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "in_stock": false,
+    "mapped_molecule": "[CH3:1][CH2:2][N:3]([CH2:4][CH3:5])[CH2:6][C:7](=[O:8])[NH:9][c:10]1[c:11]([CH3:12])[cH:13][cH:14][cH:15][c:16]1[CH3:17]",
+    "reaction_smiles": "Cc1cccc(C)c1NC(=O)CCl.CCNCC>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "mapped_reaction_smiles": "[CH2:6]([C:7](=[O:8])[NH:9][c:10]1[c:11]([CH3:12])[cH:13][cH:14][cH:15][c:16]1[CH3:17])[Cl:18].[CH3:1][CH2:2][NH:3][CH2:4][CH3:5]>>[CH3:1][CH2:2][N:3]([CH2:4][CH3:5])[CH2:6][C:7](=[O:8])[NH:9][c:10]1[c:11]([CH3:12])[cH:13][cH:14][cH:15][c:16]1[CH3:17]",
+    "strategy": "Nucleophilic substitution of 2-chloro-N-(2,6-dimethylphenyl)acetamide with diethylamine.",
+    "step_rationale": "This disconnection directly implements the nucleophilic substitution strategy, separating the diethylamino group from the alpha-chloroacetamide scaffold.",
+    "reaction_conditions": "Basic conditions in a polar aprotic solvent at ambient temperature.",
+    "kind": "key",
+    "ops": [
+      {
+        "op": "break_bond",
+        "map_a": 3,
+        "map_b": 6
+      },
+      {
+        "op": "add_group",
+        "map_idx": 6,
+        "fragment_smiles": "*Cl",
+        "order": 1
+      }
+    ],
+    "children": [
+      {
+        "molecule": "Cc1cccc(C)c1NC(=O)CCl",
+        "in_stock": false,
+        "reaction_smiles": "O=C(Cl)CCl.Cc1cccc(C)c1N>>Cc1cccc(C)c1NC(=O)CCl",
+        "mapped_reaction_smiles": "[CH2:6]([C:7](=[O:8])[Cl:19])[Cl:18].[NH2:9][c:10]1[c:11]([CH3:12])[cH:13][cH:14][cH:15][c:16]1[CH3:17]>>[CH2:6]([C:7](=[O:8])[NH:9][c:10]1[c:11]([CH3:12])[cH:13][cH:14][cH:15][c:16]1[CH3:17])[Cl:18]",
+        "strategy": "Amide bond disconnection of 2-chloro-N-(2,6-dimethylphenyl)acetamide to 2-chloroacetyl chloride and 2,6-dimethylaniline.",
+        "step_rationale": "This disconnection simplifies the amide into readily available building blocks: an acid chloride and an aniline derivative.",
+        "reaction_conditions": "Basic conditions in an aprotic solvent at low to ambient temperature.",
+        "kind": "key",
+        "ops": [
+          {
+            "op": "break_bond",
+            "map_a": 7,
+            "map_b": 9
+          },
+          {
+            "op": "set_explicit_h",
+            "map_idx": 9,
+            "n": 2
+          },
+          {
+            "op": "add_group",
+            "map_idx": 7,
+            "fragment_smiles": "*Cl",
+            "order": 1
+          }
+        ],
+        "children": [
+          {
+            "molecule": "O=C(Cl)CCl",
+            "in_stock": false
+          },
+          {
+            "molecule": "Cc1cccc(C)c1N",
+            "in_stock": false
+          }
+        ]
+      },
+      {
+        "molecule": "CCNCC",
+        "in_stock": false
+      }
+    ]
+  },
+  {
+    "status": "failed",
+    "strategy": "Constructing the molecule by the reductive amination of N-(2,6-dimethylphenyl)-2-oxoacetamide with diethylamine using sodium triacetoxyborohydride.",
+    "failure": {
+      "category": "TimeoutError",
+      "message": ""
+    }
+  }
+]

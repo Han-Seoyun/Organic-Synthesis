@@ -1,0 +1,53 @@
+{
+  "target_id": "lidocaine",
+  "source": "../routes.json first five AiZynthFinder routes",
+  "engine": "SynthEx local RouteJSON validator and renderer",
+  "independent_synthex_predictions": false,
+  "routes": [
+    {
+      "route_rank": 1,
+      "input": "route-01.json",
+      "input_sha256": "d496631cc5c8696d0a9464c23fee0c19b7337a713ca1776589442b87d9a1b88b",
+      "rendered_sha256": "4a3518fbd6d9b931f569fd6f0bc7540f353869725fa264e60593bc518b2e19bf",
+      "validation_exit_code": 0,
+      "rendering_exit_code": 0,
+      "status": "pass"
+    },
+    {
+      "route_rank": 2,
+      "input": "route-02.json",
+      "input_sha256": "f52fa8e0cb766452f6a9fb30dcda09178e981408e82e1e663a78b283e02e6178",
+      "rendered_sha256": "c55d9a1d2af8462c70ab836cc5331eaffda9cf12e8f07ef6f9c94951ce24c49f",
+      "validation_exit_code": 0,
+      "rendering_exit_code": 0,
+      "status": "pass"
+    },
+    {
+      "route_rank": 3,
+      "input": "route-03.json",
+      "input_sha256": "bcbc8eeb90ac6948795f638fca7a1771f9f55442674258d4b2d5d06759c4d660",
+      "rendered_sha256": "7c4150a6f8c48a055871135b68de49e8bde320c2f72da4864f1486a5ad7d9ea0",
+      "validation_exit_code": 0,
+      "rendering_exit_code": 0,
+      "status": "pass"
+    },
+    {
+      "route_rank": 4,
+      "input": "route-04.json",
+      "input_sha256": "103907a0449c22dffd9d922661edefac16cebc660279e2ddcf45dd0e9cce3018",
+      "rendered_sha256": "5f995f6d1827b15d6b76b4106e8af6214ff237d518eeb6b6c525fb68898a06b4",
+      "validation_exit_code": 0,
+      "rendering_exit_code": 0,
+      "status": "pass"
+    },
+    {
+      "route_rank": 5,
+      "input": "route-05.json",
+      "input_sha256": "86a8f7635271c3304df894a2c5d150c4b0fabacb19266dfa78cfbbad936eb2d1",
+      "rendered_sha256": "01a5276d5d069ea51a1ee5fd616029f7286396ee9994556409322a6ad87b9fea",
+      "validation_exit_code": 0,
+      "rendering_exit_code": 0,
+      "status": "pass"
+    }
+  ]
+}

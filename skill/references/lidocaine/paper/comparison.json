@@ -1,0 +1,74 @@
+[
+  {
+    "harness": "pi",
+    "transport": true,
+    "seconds": 33.22,
+    "tokens": 13945,
+    "verified": true,
+    "input_sha256": "1e1727571c7c567bd7d10e2f308cdd1fefec7b08a5557615bf2b12f4dcd92f01",
+    "strict_json": true,
+    "complete": true,
+    "coverage": {
+      "60.61": true,
+      "3.43": true,
+      "57.18": false,
+      "20.51": true,
+      "0.078": true,
+      "66.09": true,
+      "69": true,
+      "아마이드": true,
+      "치환": true,
+      "Ugi": true
+    },
+    "conclusion_terms": true,
+    "wrong_label": false
+  },
+  {
+    "harness": "feynman",
+    "transport": true,
+    "seconds": 49.94,
+    "tokens": 18648,
+    "verified": true,
+    "input_sha256": "1e1727571c7c567bd7d10e2f308cdd1fefec7b08a5557615bf2b12f4dcd92f01",
+    "strict_json": true,
+    "complete": true,
+    "coverage": {
+      "60.61": true,
+      "3.43": true,
+      "57.18": false,
+      "20.51": true,
+      "0.078": true,
+      "66.09": true,
+      "69": true,
+      "아마이드": true,
+      "치환": true,
+      "Ugi": true
+    },
+    "conclusion_terms": true,
+    "wrong_label": false
+  },
+  {
+    "harness": "opencode",
+    "transport": true,
+    "seconds": 59.27,
+    "tokens": 17074,
+    "verified": true,
+    "input_sha256": "1e1727571c7c567bd7d10e2f308cdd1fefec7b08a5557615bf2b12f4dcd92f01",
+    "strict_json": true,
+    "complete": true,
+    "coverage": {
+      "60.61": true,
+      "3.43": true,
+      "57.18": true,
+      "20.51": true,
+      "0.078": true,
+      "66.09": true,
+      "69": true,
+      "아마이드": true,
+      "치환": true,
+      "Ugi": true
+    },
+    "conclusion_terms": true,
+    "wrong_label": false
+  }
+]

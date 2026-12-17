@@ -1,0 +1,18 @@
+{
+  "checks": {
+    "attribution": true,
+    "bonus": true,
+    "chemistry": true,
+    "chronology": true,
+    "conclusion": true,
+    "conditions": true,
+    "extension": true,
+    "harness": true,
+    "presentation": true,
+    "scope": true,
+    "scope_transfer": true,
+    "style": true,
+    "yields": true
+  },
+  "issues": []
+}

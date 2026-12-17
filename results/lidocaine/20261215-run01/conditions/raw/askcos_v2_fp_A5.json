@@ -1,0 +1,97 @@
+{
+  "step_id": "A5",
+  "model": "v2_fp",
+  "endpoint": "/api/v2/condition/FP",
+  "payload": {
+    "smiles": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+    "reagents": [],
+    "n_conditions": 5
+  },
+  "status": "completed",
+  "error": null,
+  "recommendations": [
+    {
+      "agents": [
+        {
+          "smi_or_name": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O",
+          "role": "REACTANT",
+          "amt": 1.0
+        },
+        {
+          "smi_or_name": "CCO",
+          "amt": 34.00783920288086
+        }
+      ],
+      "temperature": 314.12728010416026,
+      "score": 0.08297198344509216
+    },
+    {
+      "agents": [
+        {
+          "smi_or_name": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O",
+          "role": "REACTANT",
+          "amt": 1.0
+        },
+        {
+          "smi_or_name": "CO",
+          "amt": 68.82908630371094
+        }
+      ],
+      "temperature": 301.98881124258037,
+      "score": 0.03902787255005702
+    },
+    {
+      "agents": [
+        {
+          "smi_or_name": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O",
+          "role": "REACTANT",
+          "amt": 1.0
+        },
+        {
+          "smi_or_name": "CO",
+          "amt": 71.69795989990234
+        },
+        {
+          "smi_or_name": "Cl",
+          "amt": 3.6214475631713867
+        }
+      ],
+      "temperature": 304.28749430179596,
+      "score": 0.021737397095200357
+    },
+    {
+      "agents": [
+        {
+          "smi_or_name": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O",
+          "role": "REACTANT",
+          "amt": 1.0
+        },
+        {
+          "smi_or_name": "CCO",
+          "amt": 30.561279296875
+        },
+        {
+          "smi_or_name": "Cl",
+          "amt": 4.381991863250732
+        }
+      ],
+      "temperature": 302.88384341597555,
+      "score": 0.021278470748691502
+    },
+    {
+      "agents": [
+        {
+          "smi_or_name": "CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O",
+          "role": "REACTANT",
+          "amt": 1.0
+        },
+        {
+          "smi_or_name": "CC(=O)O",
+          "amt": 18.83818817138672
+        }
+      ],
+      "temperature": 311.2972826063633,
+      "score": 0.01663176450541759
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+﻿category,yield_pct,value_type,direct_model_validation,source_note
+Ugi DRFP 점 추정치,66.08851952047739,prediction,False,프로젝트 모델 출력
+Ugi 문헌 분리수율,69.0,literature,False,Cerra et al. Scheme 5 직접 확인
+아마이드 형성 DRFP 점 추정치,63.33253353190656,prediction,False,프로젝트 모델 출력
+디에틸아민 치환 DRFP 점 추정치,67.19478095938592,prediction,False,프로젝트 모델 출력
+전통 flow 전체 수율 85%,85.0,literature,False,Fitzpatrick et al.의 재인용
+전통 flow 전체 수율 90%,90.0,literature,False,Fitzpatrick et al.의 재인용

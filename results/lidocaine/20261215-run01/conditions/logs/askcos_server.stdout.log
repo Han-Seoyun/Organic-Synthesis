@@ -1,0 +1,93 @@
+ContextConfig(model_path=WindowsPath('app/resources/models/context/v1/model.json'), info_path=WindowsPath('app/resources/models/context/v1'), weights_path=WindowsPath('app/resources/models/context/v1/weights.h5'), ehs_score_path=WindowsPath('app/resources/models/context/v1/ehs_solvent_scores.csv'))
+INFO:     127.0.0.1:62534 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62553 - "POST /api/v1/condition HTTP/1.1" 200 OK
+{'reagents_score': 0.03444700159485814, 'temperature': 276.42551102042194, 'reagents': {'ClCCl': 19.634458541870117}, 'reactants': {'Cc1cccc(C)c1N': 1.0, 'O=C(Cl)CCl': 1.0368232727050781}}
+{'reagents_score': 0.024159639635906283, 'temperature': 287.5001136481762, 'reagents': {'c1ccccc1': 16.753265380859375}, 'reactants': {'Cc1cccc(C)c1N': 1.0, 'O=C(Cl)CCl': 1.0699787139892578}}
+{'reagents_score': 0.01638120364660882, 'temperature': 264.39415491521356, 'reagents': {'O': 63.172088623046875, 'ClCCl': 12.596192359924316}, 'reactants': {'Cc1cccc(C)c1N': 1.0, 'O=C(Cl)CCl': 1.0517876148223877}}
+{'reagents_score': 0.014133979068875369, 'temperature': 295.4721421301365, 'reagents': {'CCOCC': 32.614994049072266}, 'reactants': {'Cc1cccc(C)c1N': 1.0264095067977905, 'O=C(Cl)CCl': 1.0}}
+{'reagents_score': 0.011375615610008022, 'temperature': 273.91165814995765, 'reagents': {'O': 37.30807113647461, 'c1ccccc1': 13.704094886779785}, 'reactants': {'Cc1cccc(C)c1N': 1.0, 'O=C(Cl)CCl': 1.0854216814041138}}
+INFO:     127.0.0.1:62564 - "POST /api/v2/condition/FP HTTP/1.1" 200 OK
+{'reagents_score': 0.02967544921223597, 'temperature': 272.9121019005775, 'reagents': {'ClCCl': 44.40888595581055}, 'reactants': {'Cc1cccc(C)c1N': 1.0, 'O=C(Cl)CCl': 1.058721661567688}}
+{'reagents_score': 0.022940060774024027, 'temperature': 272.08927600085735, 'reagents': {'ClCCl': 35.1726188659668, 'CCN(CC)CC': 2.11917781829834}, 'reactants': {'Cc1cccc(C)c1N': 1.0, 'O=C(Cl)CCl': 1.1396377086639404}}
+{'reagents_score': 0.011744019497166518, 'temperature': 274.5670013129711, 'reagents': {'ClCCl': 48.82735824584961, 'CCN(C(C)C)C(C)C': 3.10819673538208}, 'reactants': {'Cc1cccc(C)c1N': 1.0, 'O=C(Cl)CCl': 1.050722599029541}}
+{'reagents_score': 0.010760514831157118, 'temperature': 282.8048335433006, 'reagents': {'ClCCl': 44.83446502685547, 'c1ccncc1': 1.3511656522750854}, 'reactants': {'Cc1cccc(C)c1N': 1.0, 'O=C(Cl)CCl': 1.1437649726867676}}
+{'reagents_score': 0.006245868821695639, 'temperature': 285.1960904181003, 'reagents': {'O': 79.78335571289062, 'ClCCl': 31.314868927001953, 'c1ccncc1': 1.191256046295166}, 'reactants': {'Cc1cccc(C)c1N': 1.0, 'O=C(Cl)CCl': 1.088818073272705}}
+INFO:     127.0.0.1:50517 - "POST /api/v2/condition/GRAPH HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50521 - "POST /api/v1/condition HTTP/1.1" 200 OK
+{'reagents_score': 0.04047277302871244, 'temperature': 333.76491183042526, 'reagents': {'CCO': 16.535673141479492}, 'reactants': {'CCNCC': 2.09114670753479, 'Cc1cccc(C)c1NC(=O)CCl': 1.0}}
+{'reagents_score': 0.0192865664945141, 'temperature': 335.9370263278484, 'reagents': {'CN(C)C=O': 38.343563079833984}, 'reactants': {'CCNCC': 1.8381043672561646, 'Cc1cccc(C)c1NC(=O)CCl': 1.0}}
+{'reagents_score': 0.008607867406563108, 'temperature': 329.1636057078838, 'reagents': {'CN(C)C=O': 42.912967681884766, 'O=C(O[K])O[K]': 1.6384546756744385}, 'reactants': {'CCNCC': 1.657989501953125, 'Cc1cccc(C)c1NC(=O)CCl': 1.0}}
+{'reagents_score': 0.005778641193277754, 'temperature': 325.5918454527855, 'reagents': {'CN(C)C=O': 30.904815673828125, 'O': 244.71304321289062}, 'reactants': {'CCNCC': 1.8981423377990723, 'Cc1cccc(C)c1NC(=O)CCl': 1.0}}
+{'reagents_score': 0.004369994947070526, 'temperature': 320.5894403994083, 'reagents': {'CN(C)C=O': 32.51487731933594, 'O': 316.87841796875, 'O=C(O[K])O[K]': 1.3632453680038452}, 'reactants': {'CCNCC': 1.7124202251434326, 'Cc1cccc(C)c1NC(=O)CCl': 1.0}}
+INFO:     127.0.0.1:50522 - "POST /api/v2/condition/FP HTTP/1.1" 200 OK
+{'reagents_score': 0.053904243532155505, 'temperature': 276.5796596109867, 'reagents': {'ClCCl': 21.744709014892578}, 'reactants': {'CCNCC': 2.4206759929656982, 'Cc1cccc(C)c1NC(=O)CCl': 1.0}}
+{'reagents_score': 0.024462864268420523, 'temperature': 290.7401646316051, 'reagents': {'CCOC(C)=O': 20.852806091308594, 'CCCCCC': 7.323192596435547}, 'reactants': {'CCNCC': 1.8396735191345215, 'Cc1cccc(C)c1NC(=O)CCl': 1.0}}
+{'reagents_score': 0.01957845323679083, 'temperature': 276.9326970040798, 'reagents': {'ClCCl': 18.900821685791016, 'CCN(CC)CC': 2.3367249965667725}, 'reactants': {'CCNCC': 1.3333133459091187, 'Cc1cccc(C)c1NC(=O)CCl': 1.0}}
+{'reagents_score': 0.015059309629546824, 'temperature': 300.89228530526157, 'reagents': {'CO': 85.95357513427734}, 'reactants': {'CCNCC': 3.1807210445404053, 'Cc1cccc(C)c1NC(=O)CCl': 1.0}}
+{'reagents_score': 0.01090727969403571, 'temperature': 293.9354754030704, 'reagents': {'C1CCOC1': 34.65172576904297}, 'reactants': {'CCNCC': 2.7008161544799805, 'Cc1cccc(C)c1NC(=O)CCl': 1.0}}
+INFO:     127.0.0.1:50523 - "POST /api/v2/condition/GRAPH HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50525 - "POST /api/v1/condition HTTP/1.1" 200 OK
+{'reagents_score': 0.052319277077913284, 'temperature': 307.1992550253868, 'reagents': {}, 'reactants': {'Cc1cccc(C)c1[N+]#[C-]': 1.0, 'CCNCC': 1.3759504556655884, 'C=O': 1.4786791801452637, 'O=C(O)c1ccccc1CO': 1.0}}
+{'reagents_score': 0.030087084685311627, 'temperature': 298.69617260098454, 'reagents': {'O': 134.3460235595703}, 'reactants': {'Cc1cccc(C)c1[N+]#[C-]': 1.0, 'CCNCC': 1.371941328048706, 'C=O': 1.4512875080108643, 'O=C(O)c1ccccc1CO': 1.0}}
+{'reagents_score': 0.023480032655999183, 'temperature': 303.375562441349, 'reagents': {'O=S(Cl)Cl': 7.354020118713379}, 'reactants': {'Cc1cccc(C)c1[N+]#[C-]': 1.0, 'CCNCC': 1.5072133541107178, 'C=O': 1.622157096862793, 'O=C(O)c1ccccc1CO': 1.0}}
+{'reagents_score': 0.01604278521112086, 'temperature': 299.1555901050567, 'reagents': {'O': 100.4505386352539, 'C1COCCO1': 6.753376007080078}, 'reactants': {'Cc1cccc(C)c1[N+]#[C-]': 1.0, 'CCNCC': 1.3609369993209839, 'C=O': 1.458356499671936, 'O=C(O)c1ccccc1CO': 1.0}}
+{'reagents_score': 0.015689361221964404, 'temperature': 305.9511203348636, 'reagents': {'C1COCCO1': 7.399195671081543}, 'reactants': {'Cc1cccc(C)c1[N+]#[C-]': 1.0, 'CCNCC': 1.3749523162841797, 'C=O': 1.474247932434082, 'O=C(O)c1ccccc1CO': 1.0}}
+INFO:     127.0.0.1:50527 - "POST /api/v2/condition/FP HTTP/1.1" 200 OK
+{'reagents_score': 0.057726271895577774, 'temperature': 287.71176676154136, 'reagents': {'ClC(Cl)Cl': 65.56953430175781}, 'reactants': {'Cc1cccc(C)c1[N+]#[C-]': 1.379480004310608, 'CCNCC': 1.0, 'C=O': 3.0839738845825195, 'O=C(O)c1ccccc1CO': 1.1576118469238281}}
+{'reagents_score': 0.04860134226000001, 'temperature': 275.578507822752, 'reagents': {'ClCCl': 39.97355651855469}, 'reactants': {'Cc1cccc(C)c1[N+]#[C-]': 1.301988959312439, 'CCNCC': 1.1853175163269043, 'C=O': 4.578161239624023, 'O=C(O)c1ccccc1CO': 1.0}}
+{'reagents_score': 0.03656531086051107, 'temperature': 293.98203908801077, 'reagents': {'C1CCOC1': 40.23293685913086}, 'reactants': {'Cc1cccc(C)c1[N+]#[C-]': 1.4414139986038208, 'CCNCC': 1.4189326763153076, 'C=O': 5.162449359893799, 'O=C(O)c1ccccc1CO': 1.0}}
+{'reagents_score': 0.028081317449331424, 'temperature': 299.9434606790542, 'reagents': {'CCOC(C)=O': 11.55423355102539, 'CCCCCC': 10.845473289489746}, 'reactants': {'Cc1cccc(C)c1[N+]#[C-]': 1.4086378812789917, 'CCNCC': 1.0, 'C=O': 3.0773115158081055, 'O=C(O)c1ccccc1CO': 1.083560824394226}}
+{'reagents_score': 0.021612664096936584, 'temperature': 290.18944323062897, 'reagents': {'O': 113.7218017578125, 'CCOC(C)=O': 9.649023056030273, 'CCCCCC': 14.40113353729248}, 'reactants': {'Cc1cccc(C)c1[N+]#[C-]': 1.2755634784698486, 'CCNCC': 1.0, 'C=O': 2.574115753173828, 'O=C(O)c1ccccc1CO': 1.0515438318252563}}
+INFO:     127.0.0.1:50529 - "POST /api/v2/condition/GRAPH HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50535 - "POST /api/v1/condition HTTP/1.1" 200 OK
+{'reagents_score': 0.011251351074463178, 'temperature': 322.5759188354015, 'reagents': {'Cc1ccccc1': 16.206056594848633}, 'reactants': {'CCNCC': 1.9498581886291504, 'O=C(Cl)CCl': 1.1601622104644775, 'Cc1cccc(C)c1N': 1.0}}
+{'reagents_score': 0.008969273216331241, 'temperature': 292.93927304148673, 'reagents': {'O': 89.96886444091797, 'O=C(O[K])O[K]': 1.2133265733718872, 'ClCCl': 35.24917221069336}, 'reactants': {'CCNCC': 1.8592545986175537, 'O=C(Cl)CCl': 1.1601622104644775, 'Cc1cccc(C)c1N': 1.0}}
+{'reagents_score': 0.008611743319057393, 'temperature': 286.5366361141205, 'reagents': {'O': 86.36268615722656, 'ClCCl': 28.572067260742188, 'O=C(O[Na])O[Na]': 0.9755979180335999}, 'reactants': {'CCNCC': 1.8880788087844849, 'O=C(Cl)CCl': 1.1601622104644775, 'Cc1cccc(C)c1N': 1.0}}
+{'reagents_score': 0.007731337588701148, 'temperature': 293.97682916522024, 'reagents': {'ClCCl': 36.06256866455078}, 'reactants': {'CCNCC': 2.0351366996765137, 'O=C(Cl)CCl': 1.1601622104644775, 'Cc1cccc(C)c1N': 1.0}}
+{'reagents_score': 0.006129598439155854, 'temperature': 299.136476200819, 'reagents': {'O': 52.1458740234375, 'O=C(O[K])O[K]': 1.0607352256774902, 'CC(C)=O': 9.014497756958008}, 'reactants': {'CCNCC': 1.7577388286590576, 'O=C(Cl)CCl': 1.1601622104644775, 'Cc1cccc(C)c1N': 1.0}}
+INFO:     127.0.0.1:50536 - "POST /api/v2/condition/FP HTTP/1.1" 200 OK
+{'reagents_score': 0.14055206043920876, 'temperature': 274.4421911001205, 'reagents': {'ClCCl': 25.521743774414062}, 'reactants': {'CCNCC': 2.645012140274048, 'O=C(Cl)CCl': 1.0, 'Cc1cccc(C)c1N': 1.7724988460540771}}
+{'reagents_score': 0.04301012142249272, 'temperature': 277.539783257246, 'reagents': {'O': 90.88572692871094, 'ClCCl': 17.678937911987305}, 'reactants': {'CCNCC': 2.061436653137207, 'O=C(Cl)CCl': 1.0, 'Cc1cccc(C)c1N': 1.5172942876815796}}
+{'reagents_score': 0.04219107983417627, 'temperature': 273.1224850952625, 'reagents': {'ClCCl': 20.94154930114746, 'CCN(CC)CC': 2.662652015686035}, 'reactants': {'CCNCC': 1.4664936065673828, 'O=C(Cl)CCl': 1.0, 'Cc1cccc(C)c1N': 1.1013444662094116}}
+{'reagents_score': 0.023863365602986797, 'temperature': 275.43494188785553, 'reagents': {'ClCCl': 28.02672576904297, 'CCN(C(C)C)C(C)C': 1.737994909286499}, 'reactants': {'CCNCC': 2.368333578109741, 'O=C(Cl)CCl': 1.0, 'Cc1cccc(C)c1N': 1.5369981527328491}}
+{'reagents_score': 0.014908200571119856, 'temperature': 285.20400298833846, 'reagents': {'C1CCOC1': 21.984086990356445}, 'reactants': {'CCNCC': 3.1178512573242188, 'O=C(Cl)CCl': 1.0, 'Cc1cccc(C)c1N': 2.231329917907715}}
+INFO:     127.0.0.1:50539 - "POST /api/v2/condition/GRAPH HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50544 - "POST /api/v1/condition HTTP/1.1" 200 OK
+{'reagents_score': 0.1793116049588015, 'temperature': 316.2716517627239, 'reagents': {'Cc1ccccc1': 17.85772705078125}, 'reactants': {'Cc1cccc(C)c1N': 1.0076756477355957, 'CCOC(=O)CN(CC)CC': 1.0}}
+{'reagents_score': 0.15824748950524992, 'temperature': 304.99949537515636, 'reagents': {'CCO': 26.05084800720215}, 'reactants': {'Cc1cccc(C)c1N': 1.0, 'CCOC(=O)CN(CC)CC': 1.0332059860229492}}
+{'reagents_score': 0.09637521207332611, 'temperature': 309.17703940272327, 'reagents': {}, 'reactants': {'Cc1cccc(C)c1N': 1.0, 'CCOC(=O)CN(CC)CC': 1.0123158693313599}}
+{'reagents_score': 0.0510084411775793, 'temperature': 308.788607096672, 'reagents': {'CO': 35.68021774291992}, 'reactants': {'Cc1cccc(C)c1N': 1.0, 'CCOC(=O)CN(CC)CC': 1.0012497901916504}}
+{'reagents_score': 0.017218835184538404, 'temperature': 306.7594724178314, 'reagents': {'O': 64.83415985107422, 'Cc1ccccc1': 16.04405403137207}, 'reactants': {'Cc1cccc(C)c1N': 1.0, 'CCOC(=O)CN(CC)CC': 1.0069483518600464}}
+INFO:     127.0.0.1:50546 - "POST /api/v2/condition/FP HTTP/1.1" 200 OK
+{'reagents_score': 0.05300019998447425, 'temperature': 284.94738172888754, 'reagents': {'ClCCl': 19.95009994506836}, 'reactants': {'Cc1cccc(C)c1N': 1.0, 'CCOC(=O)CN(CC)CC': 1.0971730947494507}}
+{'reagents_score': 0.03879181267280854, 'temperature': 295.06886154413223, 'reagents': {'O': 97.61924743652344, 'ClC(Cl)Cl': 41.95180892944336}, 'reactants': {'Cc1cccc(C)c1N': 1.0, 'CCOC(=O)CN(CC)CC': 1.0772680044174194}}
+{'reagents_score': 0.024116415829076216, 'temperature': 289.0053905904293, 'reagents': {'O': 114.7220458984375, 'ClCCl': 14.48628044128418}, 'reactants': {'Cc1cccc(C)c1N': 1.0, 'CCOC(=O)CN(CC)CC': 1.1496855020523071}}
+{'reagents_score': 0.020842423614393812, 'temperature': 294.4866526722908, 'reagents': {'CCOC(C)=O': 42.34695816040039}, 'reactants': {'Cc1cccc(C)c1N': 1.1617094278335571, 'CCOC(=O)CN(CC)CC': 1.0}}
+{'reagents_score': 0.019628639032829555, 'temperature': 291.5938430428505, 'reagents': {'O': 91.59811401367188, 'C1CCOC1': 22.97089958190918}, 'reactants': {'Cc1cccc(C)c1N': 1.0, 'CCOC(=O)CN(CC)CC': 1.1551517248153687}}
+INFO:     127.0.0.1:50547 - "POST /api/v2/condition/GRAPH HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50548 - "POST /api/v1/condition HTTP/1.1" 200 OK
+{'reagents_score': 0.04168680247165657, 'temperature': 318.9532641470432, 'reagents': {'Cc1ccccc1': 25.459583282470703}, 'reactants': {'CCNCC': 1.7419737577438354, 'Cc1cccc(C)c1NC(=O)CBr': 1.0}}
+{'reagents_score': 0.03175036517745, 'temperature': 293.2838117480278, 'reagents': {'CCOCC': 23.852283477783203}, 'reactants': {'CCNCC': 1.844560980796814, 'Cc1cccc(C)c1NC(=O)CBr': 1.0}}
+{'reagents_score': 0.01356525415356924, 'temperature': 293.48364484906193, 'reagents': {'CN(C)C=O': 40.99961853027344}, 'reactants': {'CCNCC': 1.7685080766677856, 'Cc1cccc(C)c1NC(=O)CBr': 1.0}}
+{'reagents_score': 0.009914627132243909, 'temperature': 287.8601844370365, 'reagents': {'CN(C)C=O': 39.81204605102539, 'O': 300.3656005859375, 'O=C(O[K])O[K]': 1.5661121606826782}, 'reactants': {'CCNCC': 1.6205369234085083, 'Cc1cccc(C)c1NC(=O)CBr': 1.0}}
+{'reagents_score': 0.00866724321038701, 'temperature': 309.81730635166167, 'reagents': {'O': 94.04869842529297, 'Cc1ccccc1': 17.600969314575195}, 'reactants': {'CCNCC': 1.8006701469421387, 'Cc1cccc(C)c1NC(=O)CBr': 1.0}}
+INFO:     127.0.0.1:50549 - "POST /api/v2/condition/FP HTTP/1.1" 200 OK
+{'reagents_score': 0.06781295935030407, 'temperature': 281.1991027772426, 'reagents': {'ClCCl': 23.280628204345703}, 'reactants': {'CCNCC': 2.806546211242676, 'Cc1cccc(C)c1NC(=O)CBr': 1.0}}
+{'reagents_score': 0.02577734465976803, 'temperature': 281.16758274435995, 'reagents': {'ClCCl': 20.197795867919922, 'CCN(CC)CC': 2.5724403858184814}, 'reactants': {'CCNCC': 1.307273030281067, 'Cc1cccc(C)c1NC(=O)CBr': 1.0}}
+{'reagents_score': 0.021785188497517073, 'temperature': 287.40480462312695, 'reagents': {'C1CCOC1': 41.10363006591797, '[NaH]': 1.3411943912506104}, 'reactants': {'CCNCC': 1.5843048095703125, 'Cc1cccc(C)c1NC(=O)CBr': 1.0}}
+{'reagents_score': 0.013650957086829285, 'temperature': 295.9584558606148, 'reagents': {'C1CCOC1': 38.67849349975586}, 'reactants': {'CCNCC': 2.9863884449005127, 'Cc1cccc(C)c1NC(=O)CBr': 1.0}}
+{'reagents_score': 0.012767046228202572, 'temperature': 306.23639616966244, 'reagents': {'CO': 93.65737915039062}, 'reactants': {'CCNCC': 3.30881929397583, 'Cc1cccc(C)c1NC(=O)CBr': 1.0}}
+INFO:     127.0.0.1:50550 - "POST /api/v2/condition/GRAPH HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50552 - "POST /api/v1/condition HTTP/1.1" 200 OK
+{'reagents_score': 0.08297198344509216, 'temperature': 314.12728010416026, 'reagents': {'CCO': 34.00783920288086}, 'reactants': {'CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O': 1.0}}
+{'reagents_score': 0.03902787255005702, 'temperature': 301.98881124258037, 'reagents': {'CO': 68.82908630371094}, 'reactants': {'CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O': 1.0}}
+{'reagents_score': 0.021737397095200357, 'temperature': 304.28749430179596, 'reagents': {'CO': 71.69795989990234, 'Cl': 3.6214475631713867}, 'reactants': {'CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O': 1.0}}
+{'reagents_score': 0.021278470748691502, 'temperature': 302.88384341597555, 'reagents': {'CCO': 30.561279296875, 'Cl': 4.381991863250732}, 'reactants': {'CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O': 1.0}}
+{'reagents_score': 0.01663176450541759, 'temperature': 311.2972826063633, 'reagents': {'CC(=O)O': 18.83818817138672}, 'reactants': {'CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O': 1.0}}
+INFO:     127.0.0.1:50553 - "POST /api/v2/condition/FP HTTP/1.1" 200 OK
+{'reagents_score': 0.020318730768285942, 'temperature': 278.008936804533, 'reagents': {'ClCCl': 41.001739501953125}, 'reactants': {'CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O': 1.0}}
+{'reagents_score': 0.01574391850622193, 'temperature': 275.22130249142646, 'reagents': {'O': 206.8092041015625, 'ClCCl': 34.01862335205078, 'CCN(C(C)C)C(C)C': 1.8630200624465942}, 'reactants': {'CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O': 1.0}}
+{'reagents_score': 0.012050938343289408, 'temperature': 303.9533428788185, 'reagents': {'CO': 106.71500396728516}, 'reactants': {'CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O': 1.0}}
+{'reagents_score': 0.009094346530390207, 'temperature': 293.24825402498243, 'reagents': {'CCOC(C)=O': 42.44660186767578}, 'reactants': {'CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O': 1.0}}
+{'reagents_score': 0.006999169748118516, 'temperature': 277.55036591291423, 'reagents': {'ClCCl': 43.712894439697266, 'CCN(C(C)C)C(C)C': 1.8363027572631836}, 'reactants': {'CCN(CC(=O)Nc1c(C)cccc1C)C(C)=O': 1.0}}
+INFO:     127.0.0.1:50556 - "POST /api/v2/condition/GRAPH HTTP/1.1" 200 OK

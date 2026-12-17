@@ -1,0 +1,157 @@
+{
+  "schema_version": "1.0",
+  "automatic_review": {
+    "status": "fail",
+    "method": "PDF text geometry, raster-image inventory, and full-page PNG rendering",
+    "errors": [
+      "참고문헌만 남은 정보 밀도가 낮은 마지막 페이지가 생성되었다."
+    ],
+    "warnings": []
+  },
+  "human_visual_review": {
+    "status": "not_performed",
+    "required_before_submission": true,
+    "scope": "겹침, 잘림, 글자 가독성, 구조식 해상도와 전체 페이지 정보 밀도"
+  },
+  "checks": {
+    "pages": 10,
+    "bottom_gap_pt": [
+      7.9,
+      129.7,
+      8.5,
+      9.2,
+      9.2,
+      18.4,
+      78.3,
+      189.4,
+      9.3,
+      659.9
+    ],
+    "large_bottom_gaps": [],
+    "empty_pages": [],
+    "figure_captions": [
+      {
+        "caption": "그림 1. 리도카인 유리염기에서 아마이드 결합(주황)과 3차 아민 탄소-질소 결합(청록)의 결합 환경",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "caption": "그림 2. 문헌의 두 단계 경로에서 아마이드 형성과 디에틸아민 치환, 그리고 Ugi 다성분 반응의 결합 형성 순서",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "caption": "그림 3. 각 반응 단계에서 전자쌍의 출발점과 도착점, 형식전하 변화",
+        "pages": [
+          3
+        ]
+      },
+      {
+        "caption": "그림 4. 추출 경로 5개의 전구체 구성과 전구체 한 종씩 제외 시 재고 조건을 유지한 경로 수",
+        "pages": [
+          3
+        ]
+      },
+      {
+        "caption": "그림 5. SynthEx 독립 실행의 첫 전략이 제시한 산 염화물과 아닐린 사이의 아마이드 형성 한 단계",
+        "pages": [
+          4
+        ]
+      },
+      {
+        "caption": "그림 6. AiZynthFinder가 추출한 세 성분 결합, 에스터 아마이드화, 브로민화 중간체 치환, 아마이드 환원의 결합 형성 방식",
+        "pages": [
+          4
+        ]
+      },
+      {
+        "caption": "그림 7. 반응별 ASKCOS v2 FP·Graph 예측 온도와 세 모델 추천 용매",
+        "pages": [
+          5
+        ]
+      },
+      {
+        "caption": "그림 8. 반응별 DRFP 예측 수율과 Yield-BERT 원시 출력, 입력 출처별 예측값 비교",
+        "pages": [
+          6
+        ]
+      },
+      {
+        "caption": "그림 9. Ugi 반응의 문헌 분리수율 69%와 DRFP 예측 66.09%, 전통 연속흐름 전체 수율 재인용값",
+        "pages": [
+          6
+        ]
+      },
+      {
+        "caption": "그림 10. Tanimoto 유사도 구간별 DRFP 예측 오차와 표적 반응의 학습 데이터 내 최대 유사도",
+        "pages": [
+          7
+        ]
+      },
+      {
+        "caption": "그림 11. 리도카인 유리염기와 중간체의 EPI Suite 물성 및 MOPAC PM7 부분전하",
+        "pages": [
+          8
+        ]
+      },
+      {
+        "caption": "그림 12. 중간체 2-클로로-N-(2,6-디메틸페닐)아세트아마이드의 반응 중심을 측면, 염소 반대편, 염소 방향에서 관찰한 CPK 공간 채움 구조",
+        "pages": [
+          8
+        ]
+      },
+      {
+        "caption": "그림 13. RDKit 초기 구조 128개에서 MMFF94 최적화로 수렴한 27개 콘포머의 C-Cl 결합 반대축 여유와 40도 원뿔 열린 방향 비율",
+        "pages": [
+          9
+        ]
+      }
+    ],
+    "table_captions": [
+      {
+        "caption": "표 1. 반응별 ASKCOS v2 FP·Graph 예측 온도와 세 모델 추천 용매",
+        "pages": [
+          5
+        ]
+      },
+      {
+        "caption": "표 2. 동일 고정 입력을 이용한 각 하네스별 정보 추출 비교",
+        "pages": [
+          7
+        ]
+      }
+    ],
+    "raster_images_by_page": {
+      "1": 1,
+      "2": 1,
+      "3": 2,
+      "4": 2,
+      "5": 1,
+      "6": 2,
+      "7": 1,
+      "8": 2,
+      "9": 1
+    },
+    "image_caption_mismatch": []
+  },
+  "artifacts": {
+    "docx": "../../../report/07_2026-12-17_리도카인_유기합성학_기말보고서_조판검사보류_초안.docx",
+    "docx_sha256": "91ab304807d075b0c33c3e96dcc6847710ceabda669458bc6d509a27fd2315fe",
+    "pdf": "report_rendered.pdf",
+    "pdf_sha256": "7b12d649323308089fa937f3b18ee6695e90354dba52314e6b47414ca8fd6608",
+    "page_pngs": [
+      "rendered_pages/page-01.png",
+      "rendered_pages/page-02.png",
+      "rendered_pages/page-03.png",
+      "rendered_pages/page-04.png",
+      "rendered_pages/page-05.png",
+      "rendered_pages/page-06.png",
+      "rendered_pages/page-07.png",
+      "rendered_pages/page-08.png",
+      "rendered_pages/page-09.png",
+      "rendered_pages/page-10.png"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "e176c9ac-f7e5-4434-b873-bacb62f0f88b",
+  "object": "chat.completion",
+  "created": 1797383610,
+  "model": "solar-pro4-260806",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"title\": \"리도카인 합성 경로 예측과 조건·수율 비교\",\n  \"running\": \"유기합성학 기말 프로젝트\",\n  \"version\": \"한국어 기말 보고서\",\n  \"h1\": \"표적 선정\",\n  \"h2\": \"대안 경로\",\n  \"h3\": \"조건 및 수율\",\n  \"h4\": \"입체 및 물성 분석\",\n  \"h5\": \"하네스 비교\",\n  \"closing\": \"결론\",\n  \"refheading\": \"출처\",\n  \"lead\": \"이 연구는 리도카인 유리염기의 합성 경로를 인공지능 모형으로 예측하고, 단계별 조건과 수율을 문헌 및 독립 예측과 비교한 것이다. 실험 수율은 측정하지 않았으며, 모든 수율 값은 모형 출력이다.\",\n  \"rationale\": \"리도카인 유리염기[1]는 아마이드 질소와 3차 아민 질소가 서로 다른 반응에 참여하는 구조를 가져, 결합 형성 전략을 비교하기에 적합하다. PubChem CID 3676, 형식 전하 0, SMILES는 CCN(CC)CC(=O)Nc1c(C)cccc1C이다.\",\n  \"cap1\": \"그림 1. 문헌의 S1 아마이드 형성, S2 디에틸아민 친핵 치환[2], 전구체 제조를 생략한 Ugi 총괄 반응 U1[3]을 함께 보여준다.\",\n  \"search\": \"AiZynthFinder[4]는 100회 탐색으로 49개 후보를 반환했고, 그중 재고 목록에 출발물질이 모두 포함된 경로는 23개였다. 추출한 5개 경로의 정방향 반응에서 표적 구조가 확인되었으며, A1은 S2와 동일한 반응이다.\",\n  \"intro2\": \"A2는 세 성분을 한 반응으로 표현하고, A5는 표적 골격이 이미 갖춰진 전구체에서 시작하므로, 단계 수만으로 경로 가치를 비교하기 어렵다.\",\n  \"cap2\": \"그림 2. A2부터 A5까지 네 개의 AiZynthFinder 대체 경로와 A1의 관계를 구조 이미지로 보여준다.\",\n  \"cap3\": \"그림 3. SynthEx[5] 후보 1에 쓰인 N,N-디에틸글리실 클로라이드와 2,6-디메틸아닐린의 아마이드 결합을 나타낸다.\",\n  \"synthesis\": \"Gemini 3.1 Flash-Lite로 수행한 독립 SynthEx 예측에서는 세 전략 중 두 경로가 생성되었다. 두 번째는 정방향 S1에서 S2로 진행되며, 세 번째는 시간 초과로 중단되었고, 첫 번째는 전구체 확보와 수율 자료가 남은 과제이다.\",\n  \"cap4\": \"그림 4. 노란색은 S2를 표시한다. DCM은 디클로로메탄, THF는 테트라하이드로푸란, DCE는 1,2-디클로로에탄, EtOH는 에탄올, N/A는 해당 모형에서 제공되지 않은 값을 뜻한다.\",\n  \"conditions\": \"ASKCOS v2[6]는 분자 지문(FP)과 그래프(Graph)라는 서로 다른 분자 표현 방식으로 조건을 제안한다. S1은 세 모델 모두 디클로로메탄을 추천했고, S2 FP는 60.61 °C에서 에탄올, S2 Graph는 3.43 °C에서 디클로로메탄을 제안했다. Parrot[7]은 S2에서 에탄올을 추천해 FP 결과와 일치했다.\",\n  \"cap5\": \"그림 5. 왼쪽은 기본값과 조건을 추가 입력한 수율 예측, U1 FP는 추가 물질이 제공되지 않아 N/A로 표시했다. 오른쪽 검증 산점도의 점선은 예측과 관측이 같은 값을 갖는 기준선이며, pp는 예측 수율 백분율을 뜻한다.\",\n  \"yields\": \"Parrot이 추천한 물질을 반영한 DRFP 반응 지문과 ExtraTrees 회귀[9]로 S1은 63.30%, S2는 66.97%로 예측되었다. 온도는 수율 예측에 입력되지 않았다. 일반 검증 3,199건의 평균절대오차 20.51%p와 결정계수 0.078은 전체 자료의 예측 불확실성을 보여주며, 몇 퍼센트포인트 차이만으로 경로 순위를 정할 수 없다. Yield-BERT[8]는 역변환 정보가 없어 백분율 비교에서 제외했다.\",\n  \"cap6\": \"그림 6. Discovery Studio Visualizer로 본 S1 중간체의 MMFF94 구조에서 청록색 중심 탄소와 염소 방향을 함께 보여준다.\",\n  \"access\": \"염소 반대편에서는 중심이 부분적으로 보이고, 염소 쪽에서는 가려진다. 이 한 구조의 정성적 투영은 S2의 반대편 접근 가설에 대한 기하학적 참고는 되지만, 충돌 없는 경로나 반응 속도, 선택성, 수율을 정량적으로 입증하지는 않는다.\",\n  \"cap7\": \"그림 7. EPI Suite MPBPWIN의 순물질 온도와 MOPAC PM7의 반응 중심 원자별 부분 전하를 비교하며, 빈 점은 추정치를 뜻한다.\",\n  \"properties\": \"S1 중간체의 녹는점은 추정 133.8 °C, 리도카인 유리염기는 68.5 °C로, 25 °C에서 두 물질 모두 순물질 상태는 고체이다. S2 FP 조건 온도 60.61 °C는 디에틸아민 끓는점 55.5 °C보다 5.11 °C 높아 휘발 가능성을 검토할 필요가 있으나, 실제 혼합물의 상태는 순물질 값과 다를 수 있다. PM7 계산에서 카보닐 옆 알파 탄소의 부분 전하는 중간체 −0.292 e에서 생성물 −0.197 e로 달라졌으며, 이는 서로 다른 분자 사이의 국소 전하 변화이다.\",\n  \"tabletitle\": \"표 1. 하네스가 동일한 자료에서 추출한 사실 16개 비교\",\n  \"table\": [\n    [\"하네스\", \"일치 항목 수\", \"총 토큰\", \"소요 시간(초)\"],\n    [\"OpenCode\", \"16\", \"44515\", \"7.0\"],\n    [\"Pi\", \"13\", \"44611\", \"5.58\"],\n    [\"Feynman\", \"16\", \"47832\", \"13.2\"]\n  ],\n  \"benchmark\": \"세 하네스는 동일한 Solar Pro 4와 입력으로 각각 1회 측정되었다. Pi는 S2 FP 온도, Graph 온도, Parrot 에이전트 값을 혼동했고, Feynman은 JSON을 마크다운 코드 블록으로 반환했으며 파서가 이를 처리했다. 비교 범위는 정보 추출과 지시 이행이다.\",\n  \"conclusion\": \"문헌 경로와 독립 예측이 같은 순서로 제시한 S1에서 S2로의 두 단계 경로를 우선 검토하는 이유는, 두 단계가 정방향 반응으로 표적 구조를 확인하고 전구체 준비 부담이 비교적 명확하기 때문이다. A5의 Parrot 반영 수율 69.10%와 S2의 66.97% 차이는 2.13%p로, 일반 검증 평균절대오차 20.51%p 대비 작으며, A5는 전구체 준비 부담을 별도로 따져야 한다. S2 FP 조건 온도 60.61 °C는 디에틸아민 끓는점 55.5 °C를 넘으므로 휘발성과 용매 선택을 함께 검토해야 하며, 실제 혼합물 상태는 순물질 값만으로 단정하지 않는다.\",\n  \"method\": \"근거는 skill/lidocaine/inputs와 skill/lidocaine/bonus의 검증 자료이며, Upstage Solar Pro 4가 원고와 그림 문구를 작성하고 Python이 그림을 생성했다.\",\n  \"refs\": [\n    [\"PubChem CID 3676\", \"https://pubchem.ncbi.nlm.nih.gov/compound/3676\"],\n    [\"연속흐름 리도카인 합성\", \"https://pmc.ncbi.nlm.nih.gov/articles/PMC6391944/\"],\n    [\"2023 Reaction Chemistry & Engineering Ugi 연구\", \"https://pubs.rsc.org/en/content/articlehtml/2023/re/d2re00454b\"],\n    [\"AiZynthFinder 21ff546\", \"https://github.com/MolecularAI/aizynthfinder\"],\n    [\"SynthEx submission e4ff392\", \"https://github.com/schwallergroup/synthex/tree/submission\"],\n    [\"ASKCOS context_recommender d3422bf\", \"https://gitlab.com/mlpds_mit/askcosv2/context_recommender\"],\n    [\"Parrot 0fb2325\", \"https://github.com/wangxr0526/Parrot\"],\n    [\"rxn_yields d9e6b87\", \"https://github.com/rxn4chemistry/rxn_yields\"],\n    [\"DRFP f3b7134\", \"https://github.com/reymond-group/drfp\"]\n  ]\n}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 44636,
+    "completion_tokens": 1790,
+    "total_tokens": 46426,
+    "prompt_tokens_details": {
+      "cached_tokens": 42560,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "system_fingerprint": null
+}

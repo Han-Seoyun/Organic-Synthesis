@@ -1,0 +1,9 @@
+{
+  "png_sha256": {
+    "access.png": "ab0bdb812f4eb113d2689f7d8501d75d745149ba189a8349fae01b3ba22dbddb",
+    "properties.png": "d685c9e55698088695d7b97400e8338e8c45d98a46d2f7394cc19012b5d0c792"
+  },
+  "identical_runs": 2,
+  "script_sha256": "b4f767fae9a7b9f16af2629f1ff63fb13667b8075a1619e62fd0bddd7a2362c5",
+  "mode": "preview"
+}

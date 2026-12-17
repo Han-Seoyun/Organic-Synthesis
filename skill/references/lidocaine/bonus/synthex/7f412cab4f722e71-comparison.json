@@ -1,0 +1,42 @@
+{
+  "run": "7f412cab4f722e71",
+  "model": "gemini-3.1-flash-lite",
+  "status": "complete",
+  "origin": "generated",
+  "completion_enabled": false,
+  "routes": [
+    {
+      "index": 1,
+      "termination": "model_finished",
+      "forward_steps": [
+        {
+          "retro_id": "S1",
+          "reaction": "CCN(CC)CC(=O)Cl.Cc1cccc(C)c1N>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+          "matched_forward_id": null
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "termination": "model_finished",
+      "forward_steps": [
+        {
+          "retro_id": "S2",
+          "reaction": "Cc1cccc(C)c1N.O=C(Cl)CCl>>Cc1cccc(C)c1NC(=O)CCl",
+          "matched_forward_id": "S1"
+        },
+        {
+          "retro_id": "S1",
+          "reaction": "CCNCC.Cc1cccc(C)c1NC(=O)CCl>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+          "matched_forward_id": "S2"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "index": 3,
+      "reason": "failed"
+    }
+  ]
+}

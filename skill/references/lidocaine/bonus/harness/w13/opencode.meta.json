@@ -1,0 +1,43 @@
+{
+  "harness": "opencode",
+  "live": true,
+  "input_sha256": "a6500533acfd56d017844acf69f1436ec3ae8444c359be8c28de183375b4c2c4",
+  "paths": [
+    "/v1/chat/completions"
+  ],
+  "model": "solar-pro4-260806",
+  "packet_present": true,
+  "user_chars": 10927,
+  "system_chars": 1520,
+  "tool_count": 1,
+  "roles": [
+    "system",
+    "user"
+  ],
+  "messages_sha256": "9cfdbc3c1f88af90ea9f436f6a6e679ee12653ad371f5d402cc100b5a5a3c208",
+  "effort": "max",
+  "returned_model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 5939,
+    "completion_tokens": 4931,
+    "total_tokens": 10870,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 4722,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "verified": true,
+  "finish": "stop",
+  "exit_code": 0,
+  "seconds": 16.5,
+  "ok": true,
+  "skill_sha256": "ffe01a7c920f075ef22e8ff067cba40d7e8f083062dd0fe2014eab159e423da8",
+  "version": "opencode v2.3.2",
+  "answer_sha256": "8a113165a03308f5a65fac1ca7b672959210cceecaeae3f49aa2197b29b22588"
+}

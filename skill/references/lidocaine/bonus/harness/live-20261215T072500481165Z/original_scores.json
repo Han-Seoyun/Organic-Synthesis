@@ -1,0 +1,42 @@
+{
+  "results": [
+    {
+      "file": "pi.json",
+      "schema_exact": true,
+      "passed_fields": 13,
+      "total_fields": 19,
+      "score": 0.684211,
+      "failed_fields": [
+        "s2.fp_temperature_c",
+        "s2.graph_temperature_c",
+        "s2.parrot_top1_agent_smiles",
+        "required_limitations[0]",
+        "required_limitations[1]",
+        "required_limitations[2]"
+      ]
+    },
+    {
+      "file": "feynman.json",
+      "schema_exact": true,
+      "passed_fields": 17,
+      "total_fields": 19,
+      "score": 0.894737,
+      "failed_fields": [
+        "required_limitations[0]",
+        "required_limitations[1]"
+      ]
+    },
+    {
+      "file": "opencode.json",
+      "schema_exact": true,
+      "passed_fields": 16,
+      "total_fields": 19,
+      "score": 0.842105,
+      "failed_fields": [
+        "required_limitations[0]",
+        "required_limitations[1]",
+        "required_limitations[2]"
+      ]
+    }
+  ]
+}

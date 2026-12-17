@@ -1,0 +1,102 @@
+ *******************************************************************************
+ **                                                                           **
+ **                              MOPAC v23.2.6                                **
+ **                                                                           **
+ *******************************************************************************
+ ** MOPAC's Digital Object Identifier: https://doi.org/10.5281/zenodo.6511958 **
+ **                                                                           **
+ ** Please cite the open-source release paper for use of this MOPAC version:  **
+ ** J. E. Moussa and J. J. P. Stewart (2026)                                  **
+ ** MOPAC: An open-source semiempirical molecular orbital program             **
+ ** J. Open Source Softw., 11(119), 8025, https://doi.org/10.21105/joss.08025 **
+ *******************************************************************************
+
+                              PM7 CALCULATION RESULTS
+
+ *******************************************************************************
+ *  CALCULATION DONE: (MAX THREADS = 12)             Thu Dec 17 20:05:21 2026  *
+ *  CHARGES    - IDENTIFY AND PRINT CHARGED ATOMS
+ *  T=         - A TIME OF 172800.0 SECONDS REQUESTED
+ *  DUMP=N     - RESTART FILE WRITTEN EVERY 7200.0 SECONDS REQUESTED
+ *******************************************************************************
+CHARGES
+ u1_dimethylphenyl_isocyanide
+ RDKit ETKDGv3/MMFF94 starting geometry
+   ATOM   CHEMICAL          X               Y               Z
+  NUMBER   SYMBOL      (ANGSTROMS)     (ANGSTROMS)     (ANGSTROMS)
+ 
+     1       C         -2.50336602  *  -0.77758995  *   0.18356176  *
+     2       C         -1.22795445  *   0.00600219  *   0.06356500  *
+     3       C         -1.26923411  *   1.40267259  *  -0.02972492  *
+     4       C         -0.08979487  *   2.14067624  *  -0.14160530  *
+     5       C          1.14767261  *   1.49530582  *  -0.16197577  *
+     6       C          1.22350965  *   0.09995995  *  -0.07057645  *
+     7       C          2.56046044  *  -0.58350688  *  -0.09352440  *
+     8       C          0.02633264  *  -0.62776162  *   0.04152417  *
+     9       N          0.08462907  *  -2.01753968  *   0.13345598  *
+    10       C          0.13368250  *  -3.18697876  *   0.21081178  *
+    11       H         -2.60817223  *  -1.46543688  *  -0.66151852  *
+    12       H         -2.51532979  *  -1.34367163  *   1.12041121  *
+    13       H         -3.37926683  *  -0.12007166  *   0.18426802  *
+    14       H         -2.22161261  *   1.92900818  *  -0.01607126  *
+    15       H         -0.13528443  *   3.22514060  *  -0.21334122  *
+    16       H          2.05290843  *   2.09283859  *  -0.24996931  *
+    17       H          2.71758878  *  -1.14310687  *   0.83407286  *
+    18       H          2.62475510  *  -1.26487477  *  -0.94785626  *
+    19       H          3.37847612  *   0.13893453  *  -0.18550737  *
+ 
+
+
+          CARTESIAN COORDINATES 
+
+    NO.       ATOM           X           Y           Z
+
+     1         C         -2.5034     -0.7776      0.1836
+     2         C         -1.2280      0.0060      0.0636
+     3         C         -1.2692      1.4027     -0.0297
+     4         C         -0.0898      2.1407     -0.1416
+     5         C          1.1477      1.4953     -0.1620
+     6         C          1.2235      0.1000     -0.0706
+     7         C          2.5605     -0.5835     -0.0935
+     8         C          0.0263     -0.6278      0.0415
+     9         N          0.0846     -2.0175      0.1335
+    10         C          0.1337     -3.1870      0.2108
+    11         H         -2.6082     -1.4654     -0.6615
+    12         H         -2.5153     -1.3437      1.1204
+    13         H         -3.3793     -0.1201      0.1843
+    14         H         -2.2216      1.9290     -0.0161
+    15         H         -0.1353      3.2251     -0.2133
+    16         H          2.0529      2.0928     -0.2500
+    17         H          2.7176     -1.1431      0.8341
+    18         H          2.6248     -1.2649     -0.9479
+    19         H          3.3785      0.1389     -0.1855
+
+ General Reference for PM7:
+ "Optimization of Parameters for Semiempirical Methods VI: More Modifications to the 
+ NDDO Approximations and Re-optimization of Parameters", J. J. P. Stewart, J. Mol. Mod., 1:32, 19 (2013)
+ https://link.springer.com/article/10.1007/s00894-012-1667-x
+
+           Empirical Formula: C9 H9 N  =    19 atoms
+
+
+
+      MOLECULAR POINT GROUP   :   C2v 
+
+          NO CHARGES FOUND.
+
+          JOB STOPPED HERE BECAUSE KEYWORD "CHARGES" WAS USED
+
+ ******************************************************************************
+ *                                                                            *
+ *     Error and normal termination messages reported in this calculation     *
+ *                                                                            *
+ * JOB STOPPED HERE BECAUSE KEYWORD "CHARGES" WAS USED                        *
+ * JOB ENDED NORMALLY                                                         *
+ *                                                                            *
+ ******************************************************************************
+
+
+
+ TOTAL JOB TIME:             0.01 SECONDS
+
+ == MOPAC DONE ==

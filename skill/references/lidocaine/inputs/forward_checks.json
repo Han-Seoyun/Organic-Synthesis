@@ -1,0 +1,73 @@
+[
+  {
+    "id": "S2",
+    "solved": true,
+    "scores": {
+      "state score": 0.9976287063411217,
+      "number of reactions": 1,
+      "number of pre-cursors": 2,
+      "number of pre-cursors in stock": 2
+    },
+    "products": [
+      "CCN(CC)CC(=O)Nc1c(C)cccc1C"
+    ],
+    "match": true
+  },
+  {
+    "id": "A2",
+    "solved": true,
+    "scores": {
+      "state score": 0.9976287063411217,
+      "number of reactions": 1,
+      "number of pre-cursors": 3,
+      "number of pre-cursors in stock": 3
+    },
+    "products": [
+      "CCN(CC)CC(=O)Nc1c(C)cccc1C"
+    ],
+    "match": true
+  },
+  {
+    "id": "A3",
+    "solved": true,
+    "scores": {
+      "state score": 0.9976287063411217,
+      "number of reactions": 1,
+      "number of pre-cursors": 2,
+      "number of pre-cursors in stock": 2
+    },
+    "products": [
+      "CCN(CC)CC(=O)Nc1c(C)cccc1C"
+    ],
+    "match": true
+  },
+  {
+    "id": "A4",
+    "solved": true,
+    "scores": {
+      "state score": 0.9976287063411217,
+      "number of reactions": 1,
+      "number of pre-cursors": 2,
+      "number of pre-cursors in stock": 2
+    },
+    "products": [
+      "CCN(CC)CC(=O)Nc1c(C)cccc1C"
+    ],
+    "match": true
+  },
+  {
+    "id": "A5",
+    "solved": true,
+    "scores": {
+      "state score": 0.9976287063411217,
+      "number of reactions": 1,
+      "number of pre-cursors": 1,
+      "number of pre-cursors in stock": 1
+    },
+    "products": [
+      "CCN(CC)CC(=O)Nc1c(C)cccc1C",
+      "CCN(CCNc1c(C)cccc1C)C(C)=O"
+    ],
+    "match": true
+  }
+]

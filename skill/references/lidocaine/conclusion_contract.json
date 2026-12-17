@@ -1,0 +1,39 @@
+{
+  "target": "리도카인 유리염기",
+  "required": [
+    "문헌",
+    "SynthEx",
+    "아마이드",
+    "치환",
+    "전구체",
+    "수율",
+    "오차",
+    "휘발"
+  ],
+  "priority": "아마이드 형성 후 치환",
+  "evidence": [
+    "문헌 및 SynthEx 두 번째 전략의 두 단계 일치",
+    "AiZynthFinder 첫 경로는 최종 치환만",
+    "수율 순위보다 전구체 부담과 휘발성 검토 우선"
+  ],
+  "figures": [
+    "target",
+    "route",
+    "alternatives",
+    "mechanism",
+    "domain",
+    "literature_yield",
+    "access",
+    "ensemble",
+    "stock",
+    "distance",
+    "properties",
+    "yields",
+    "conditions"
+  ],
+  "optional": [
+    "sx",
+    "extended",
+    "paired"
+  ]
+}

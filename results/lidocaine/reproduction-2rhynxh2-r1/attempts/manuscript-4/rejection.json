@@ -1,0 +1,4 @@
+{
+  "stage": "manuscript",
+  "reason": "Solar 심사 지적 {\"checks\":{\"attribution\":true,\"bonus\":true,\"chronology\":true,\"conclusion\":true,\"conditions\":false,\"harness\":true,\"presentation\":true,\"scope\":true,\"style\":true,\"yields\":true},\"issues\":[\"본문 condition_prediction 문단에서 디에틸아민 친핵성 치환 단계의 Parrot 용매를 DCM으로 서술했으나, 표 1(합성 조건 예측 비교)과 근거 data(tables.conditions)에서는 Parrot 용매가 EtOH로 귀속되어 불일치함.\"]}"
+}

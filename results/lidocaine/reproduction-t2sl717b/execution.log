@@ -1,0 +1,86 @@
+..............
+----------------------------------------------------------------------
+Ran 14 tests in 1.085s
+
+OK
+Source characters 14564
+Verified local sources: 31
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.782s
+
+OK
+........
+----------------------------------------------------------------------
+Ran 8 tests in 1.480s
+
+OK
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.726s
+
+OK
+convert %TEMP%\tmpigc2p5_g\layout-0.docx as a Writer document -> %TEMP%\tmpigc2p5_g\layout-0.pdf using filter : writer_pdf_Export
+convert %TEMP%\tmp5g_xs05n\layout-0.docx as a Writer document -> %TEMP%\tmp5g_xs05n\layout-0.pdf using filter : writer_pdf_Export
+convert %TEMP%\tmp2b6vtga6\layout-0.docx as a Writer document -> %TEMP%\tmp2b6vtga6\layout-0.pdf using filter : writer_pdf_Export
+convert %TEMP%\tmpr2bhektq\layout-0.docx as a Writer document -> %TEMP%\tmpr2bhektq\layout-0.pdf using filter : writer_pdf_Export
+convert %TEMP%\tmpr2bhektq\layout-1.docx as a Writer document -> %TEMP%\tmpr2bhektq\layout-1.pdf using filter : writer_pdf_Export
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 19.025s
+
+OK
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.031s
+
+OK
+{"summary": "%TEMP%\\tmp5ehvh23k\\lidocaine\\quant\\summary.json", "plots": ["%TEMP%\\tmp5ehvh23k\\lidocaine\\quant\\domain.png", "%TEMP%\\tmp5ehvh23k\\lidocaine\\quant\\literature_yield.png"]}
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 1.521s
+
+OK
+{
+  "all_min_clearance_A": 0.3217180813735929,
+  "all_median_clearance_A": 0.3217531822805799,
+  "all_max_clearance_A": 0.32181117310274243,
+  "within_5_kcal_mol_n": 27,
+  "within_5_kcal_mol_min_clearance_A": 0.3217180813735929,
+  "within_5_kcal_mol_median_clearance_A": 0.3217531822805799,
+  "within_5_kcal_mol_max_clearance_A": 0.32181117310274243,
+  "pearson_energy_clearance": 0.5629014576323125,
+  "relative_energy_range_kcal_mol": [
+    0.0,
+    1.3787555985800282e-07
+  ],
+  "cone_open_fraction_median_pct": 62.88659793814433,
+  "cone_open_fraction_range_pct": [
+    61.855670103092784,
+    63.91752577319587
+  ]
+}
+....
+----------------------------------------------------------------------
+Ran 4 tests in 2.768s
+
+OK
+Independent study checks passed
+Local checks passed. No API call or research report created.
+%TEMP%\solar-only-5e67f5b0-ebfc-49f3-b26f-5d5be44c23fd\runs\lidocaine\reproduction-t2sl717b
+Source characters 14564
+31 14564
+labels4 solar-pro4-260806 stop 10148 14.8
+Verified inputs and two identical renders: %TEMP%\solar-only-5e67f5b0-ebfc-49f3-b26f-5d5be44c23fd\runs\lidocaine\reproduction-t2sl717b\figures
+Source characters 14564
+31 14564
+manuscript solar-pro4-260806 stop 42917 88.2
+Solar validation retry: manuscript 1
+manuscript solar-pro4-260806 stop 43987 76.6
+audit solar-pro4-260806 stop 35027 70.4
+convert %TEMP%\tmpnsgz258h\layout-0.docx as a Writer document -> %TEMP%\tmpnsgz258h\layout-0.pdf using filter : writer_pdf_Export
+convert %TEMP%\tmpnsgz258h\layout-1.docx as a Writer document -> %TEMP%\tmpnsgz258h\layout-1.pdf using filter : writer_pdf_Export
+convert %TEMP%\tmpnsgz258h\layout-2.docx as a Writer document -> %TEMP%\tmpnsgz258h\layout-2.pdf using filter : writer_pdf_Export
+convert %TEMP%\tmpnsgz258h\layout-3.docx as a Writer document -> %TEMP%\tmpnsgz258h\layout-3.pdf using filter : writer_pdf_Export
+Rendered pages: 10
+Layout review failed. See %TEMP%\solar-only-5e67f5b0-ebfc-49f3-b26f-5d5be44c23fd\runs\lidocaine\reproduction-t2sl717b\failed_items.md

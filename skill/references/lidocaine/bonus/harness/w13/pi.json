@@ -1,0 +1,19 @@
+{
+  "skill": "lidocaine-final-report",
+  "model_effort": "max",
+  "output_page_limit": 20,
+  "generate_report": true,
+  "yieldbert_is_percent": false,
+  "s1_fp_C": 3.28,
+  "s2_fp_C": 60.61,
+  "s2_graph_C": 3.43,
+  "s2_fp_minus_diethylamine_bp_C": 5.11,
+  "s2_diethylamine_phase_fp": "liquid",
+  "s2_diethylamine_phase_graph": "liquid",
+  "s1_s2_reactant_OH_count": 0,
+  "ugi_reactant_OH_count": 2,
+  "ugi_diethylamine_role": "REACTANT",
+  "nearest_index": 13,
+  "nearest_distance_A": 2.93,
+  "count_within_3_5_A": 3
+}

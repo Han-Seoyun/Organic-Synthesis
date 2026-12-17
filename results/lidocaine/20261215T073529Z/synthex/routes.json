@@ -1,0 +1,13 @@
+[
+  {
+    "route": {
+      "format_version": "routejson-1.0",
+      "metadata": {},
+      "steps": [],
+      "target": "[CH3:1][CH2:2][N:3]([CH2:4][CH3:5])[CH2:6][C:7](=[O:8])[NH:9][c:10]1[c:11]([CH3:12])[cH:13][cH:14][cH:15][c:16]1[CH3:17]"
+    },
+    "status": "ok",
+    "strategy": "Forming the amide bond via the coupling of 2,6-dimethylaniline with N,N-diethylglycyl chloride.",
+    "termination": "model_finished"
+  }
+]

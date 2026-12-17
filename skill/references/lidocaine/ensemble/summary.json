@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "target": "2-chloro-N-(2,6-dimethylphenyl)acetamide (S1 intermediate)",
+  "question": "How much does geometric clearance along the nominal SN2 backside axis vary across conformers?",
+  "method": {
+    "embedding": "RDKit ETKDGv3",
+    "optimization": "MMFF94, maximum 2000 iterations",
+    "random_seed": 3676,
+    "requested_conformers": 128,
+    "converged_conformers": 27,
+    "axis": "opposite the C-Cl bond from the electrophilic CH2 carbon",
+    "sampled_range_A": [
+      2.0,
+      5.0
+    ],
+    "sample_count": 61,
+    "metric": "minimum distance from sampled axis points to the van-der-Waals surface of non-target atoms"
+  },
+  "reactive_center_atom_indices": {
+    "chlorine": 12,
+    "electrophilic_carbon": 11,
+    "carbonyl_carbon": 9,
+    "oxygen": 10,
+    "amide_nitrogen": 8
+  },
+  "results": {
+    "all_min_clearance_A": 0.3217180813735929,
+    "all_median_clearance_A": 0.3217531822805799,
+    "all_max_clearance_A": 0.32181117310274243,
+    "within_5_kcal_mol_n": 27,
+    "within_5_kcal_mol_min_clearance_A": 0.3217180813735929,
+    "within_5_kcal_mol_median_clearance_A": 0.3217531822805799,
+    "within_5_kcal_mol_max_clearance_A": 0.32181117310274243,
+    "pearson_energy_clearance": 0.5629014576323125,
+    "relative_energy_range_kcal_mol": [
+      0.0,
+      1.3787555985800282e-07
+    ],
+    "cone_open_fraction_median_pct": 62.88659793814433,
+    "cone_open_fraction_range_pct": [
+      61.855670103092784,
+      63.91752577319587
+    ]
+  },
+  "interpretation_ko": "27개 최적화 구조가 사실상 같은 MMFF94 에너지 최소점으로 수렴했다. C-Cl 결합 반대축의 최소 여유는 0.322 Å 부근으로 일정했고, 40도 원뿔에서 열린 방향의 비율은 약 61.9-63.9%였다. 단일 화면의 방향 인상보다 재현 가능한 기하학적 비교를 제공하지만 반응 장벽이나 수율로 해석하지 않는다.",
+  "files": {
+    "input_steps_sha256": "842d1c6800281635a4c302bf5dbfc9d74cf7f679e717d596d64bcf0bc66f65a0",
+    "conformers_csv_sha256": "b5d6f8468529cad5378370ac520d62f0360db81b52e501397374bb4d077962fa",
+    "figure_sha256": "814573489a0d5197c880731011a1e2c0e32576490f03cbf3c0f11ec98f1684e6"
+  },
+  "versions": {
+    "rdkit": "2026.03.6",
+    "numpy": "2.4.1"
+  },
+  "pm7_repeated_initial_structures": {
+    "method": "PM7 PRECISE GNORM=0.5 CHARGE=0",
+    "independent_initial_structures": 3,
+    "all_jobs_ended_normally": true,
+    "starting_heavy_atom_rms_A": [
+      0.0,
+      1.4242908961298717,
+      1.4084851061796895
+    ],
+    "heat_of_formation_mean_kcal_mol": -47.0273,
+    "heat_of_formation_range_kcal_mol": [
+      -47.16025,
+      -46.76238
+    ],
+    "alpha_C_charge_mean_e": -0.2923093333333333,
+    "alpha_C_charge_range_e": [
+      -0.293404,
+      -0.291754
+    ],
+    "mopac_executable_sha256": "0ee4912349f32755b92808a362a4dea543dc7405e0f2f43995d3953f4e849967",
+    "csv_sha256": "e857f9aa9c795e14ead27b379accfb6303b22568b1abd1f76352e9d18d840b74",
+    "interpretation_ko": "서로 다른 ETKDG 초기 구조 세 개에서 PM7 최적화를 반복해 종료 상태와 반응 중심 전하의 초기 구조 민감도를 확인했다. 생성열과 부분전하는 모델 내부 재현성 지표이며 반응 장벽은 아니다."
+  },
+  "epi_temperature_matrix": {
+    "compounds": 7,
+    "temperature_scenarios": 14,
+    "matrix_rows": 98,
+    "phase_counts": {
+      "solid": 34,
+      "liquid": 58,
+      "gas": 6
+    },
+    "source_summary_sha256": "49165f598e4b7d357617e545ea0ed4a3b1aa585d5abf3eea20ae7a696035cfc6",
+    "condition_source_sha256": "532b318dd58dc7de07e2ab3e17d1ceee2e9cde0bf63f758cfb71ecdd53c90e5a",
+    "csv_sha256": "5d412559645bc10bb002163178fccafaa9764c78a5b6d531b05158f8bdb2179f",
+    "interpretation_ko": "7개 순물질을 일곱 반응의 ASKCOS FP·Graph 온도 14개와 교차해 98개 상 상태 및 녹는점·끓는점 여유를 계산했다. 혼합물 조성, 압력, 용해도는 반영하지 않은 순물질 기준이다."
+  },
+  "extended_figure_sha256": "eafca3ea466727c6af132b94e4487ecc0c56bfc8af1155e9e8d0fc01d50be2a3"
+}

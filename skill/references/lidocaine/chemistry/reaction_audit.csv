@@ -1,0 +1,8 @@
+﻿step_id,name_ko,bond_change,encoded_atom_balance,main_product_only,encoding_scope
+S1,친핵성 아실 치환에 의한 아마이드 형성,"2,6-dimethylaniline의 N과 chloroacetyl chloride의 carbonyl C 사이 C–N 결합 형성","Cl-1, H-1",True,주생성물 중심. HCl 또는 염의 생성은 Reaction SMILES에 생략됨
+S2,디에틸아민의 SN2 치환,diethylamine N과 chloroacetamide의 CH2 사이 C–N 결합 형성 및 C–Cl 결합 절단,"Cl-1, H-1",True,주생성물 중심. ammonium chloride 또는 proton-transfer 산물은 생략됨
+U1,4성분 Ugi 반응과 희생성 산의 고리화,"isocyanide, diethylamine, formaldehyde가 리도카인 골격을 형성하고 2-(hydroxymethyl)benzoic acid는 phthalide로 전환","C-8, H-8, O-3",True,현재 생성물 쪽에는 lidocaine만 기록되어 phthalide와 H2O가 생략됨. 수율·조건 모델 입력은 main-product-only 반응 표현으로 표시해야 함
+A2,한 반응식으로 표현된 아실화–치환 결합,S1과 S2의 순변화를 세 반응물에서 표적으로 직접 연결,"Cl-2, H-2",True,3성분 총괄식이며 U1의 4성분 Ugi 반응과 별개
+A3,에스터 aminolysis에 의한 아마이드 형성,"2,6-dimethylaniline N과 ester carbonyl C 사이 C–N 결합 형성 및 ethoxy group 치환","C-2, H-6, O-1",True,주생성물만 기록되어 ethanol 관련 부산물이 생략됨
+A4,디에틸아민의 SN2 bromide 치환,S2의 leaving group을 Cl에서 Br로 바꾼 C–N 결합 형성,"Br-1, H-1",True,주생성물 중심. bromide와 proton-transfer 산물이 생략됨
+A5,선택적 amide reduction으로 N-ethyl기 형성,tertiary acetamide의 N–C(=O) 결합을 N–CH2 결합으로 환원하고 aryl amide는 보존,"H+2, O-1",True,이 반응은 N-deacetylation이 아님. 산소를 포함한 환원 부산물과 환원제는 생략됨

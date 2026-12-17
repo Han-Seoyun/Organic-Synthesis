@@ -1,0 +1,33 @@
+{
+  "id": "c9a17d3b-e3db-458f-915c-d69caa8c76bf",
+  "object": "chat.completion",
+  "created": 1797321365,
+  "model": "solar-pro4-260806",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"route\": [\n    \"Lidocaine free base synthesis routes\",\n    \"S1 amide formation\",\n    \"S2 diethylamine substitution\",\n    \"U1 net Ugi reaction\"\n  ],\n  \"alternatives\": [\n    \"AiZynthFinder alternative routes\",\n    \"A2 three component coupling\",\n    \"A3 ester amide formation\",\n    \"A4 bromo intermediate route\",\n    \"A5 acetyl group removal\"\n  ],\n  \"sx\": [\n    \"SynthEx distinct candidate\",\n    \"Amidation with substituted acyl chloride\"\n  ],\n  \"conditions\": [\n    \"ASKCOS v2 temperature and agents\",\n    \"v2 temperature comparison\",\n    \"v2 first ranked agents\"\n  ],\n  \"yields\": [\n    \"DRFP yield predictions and holdout\",\n    \"DRFP matrix by step and variant\",\n    \"General holdout scatter\"\n  ],\n  \"access\": [\n    \"S2 substrate access views\",\n    \"Side view geometry\",\n    \"Opposite chlorine view\",\n    \"Chlorine side view\"\n  ],\n  \"properties\": [\n    \"Lidocaine physical and electronic properties\",\n    \"Melting to boiling range\",\n    \"PM7 site charges\"\n  ]\n}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 41987,
+    "completion_tokens": 251,
+    "total_tokens": 42238,
+    "prompt_tokens_details": {
+      "cached_tokens": 40320,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "system_fingerprint": null
+}

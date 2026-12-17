@@ -1,0 +1,324 @@
+{
+  "method": {
+    "reaction_step": "S2 nucleophilic substitution",
+    "coordinate_source": "Discovery Studio Visualizer 2025 xyz.csv",
+    "center_index_0based": 11,
+    "center_atom_1based": 12,
+    "leaving_index_0based": 12,
+    "leaving_atom_1based": 13,
+    "approach_definition": "3.0 A from the reaction carbon, opposite the C-Cl bond",
+    "approach_offset_A": 3.0,
+    "count_radius_A": 3.5,
+    "excluded_indices_0based": [
+      9,
+      11,
+      12,
+      23,
+      24
+    ],
+    "excluded_atoms_1based": [
+      10,
+      12,
+      13,
+      24,
+      25
+    ],
+    "approach_point_xyz_A": [
+      0.0,
+      0.0,
+      3.0
+    ]
+  },
+  "result": {
+    "nearby_atom_count": 3,
+    "nearest_index_0based": 10,
+    "nearest_atom_1based": 11,
+    "nearest_element": "O",
+    "nearest_distance_A": 2.325657
+  },
+  "atoms": [
+    {
+      "index_0based": 0,
+      "atom_1based": 1,
+      "element": "C",
+      "distance_to_approach_A": 3.567128,
+      "excluded_center_or_direct_neighbor": false,
+      "within_3_5_A": false
+    },
+    {
+      "index_0based": 1,
+      "atom_1based": 2,
+      "element": "C",
+      "distance_to_approach_A": 4.596321,
+      "excluded_center_or_direct_neighbor": false,
+      "within_3_5_A": false
+    },
+    {
+      "index_0based": 2,
+      "atom_1based": 3,
+      "element": "C",
+      "distance_to_approach_A": 5.863796,
+      "excluded_center_or_direct_neighbor": false,
+      "within_3_5_A": false
+    },
+    {
+      "index_0based": 3,
+      "atom_1based": 4,
+      "element": "C",
+      "distance_to_approach_A": 7.001779,
+      "excluded_center_or_direct_neighbor": false,
+      "within_3_5_A": false
+    },
+    {
+      "index_0based": 4,
+      "atom_1based": 5,
+      "element": "C",
+      "distance_to_approach_A": 7.112288,
+      "excluded_center_or_direct_neighbor": false,
+      "within_3_5_A": false
+    },
+    {
+      "index_0based": 5,
+      "atom_1based": 6,
+      "element": "C",
+      "distance_to_approach_A": 6.12633,
+      "excluded_center_or_direct_neighbor": false,
+      "within_3_5_A": false
+    },
+    {
+      "index_0based": 6,
+      "atom_1based": 7,
+      "element": "C",
+      "distance_to_approach_A": 6.825197,
+      "excluded_center_or_direct_neighbor": false,
+      "within_3_5_A": false
+    },
+    {
+      "index_0based": 7,
+      "atom_1based": 8,
+      "element": "C",
+      "distance_to_approach_A": 4.751367,
+      "excluded_center_or_direct_neighbor": false,
+      "within_3_5_A": false
+    },
+    {
+      "index_0based": 8,
+      "atom_1based": 9,
+      "element": "N",
+      "distance_to_approach_A": 3.976192,
+      "excluded_center_or_direct_neighbor": false,
+      "within_3_5_A": false
+    },
+    {
+      "index_0based": 9,
+      "atom_1based": 10,
+      "element": "C",
+      "distance_to_approach_A": 2.828897,
+      "excluded_center_or_direct_neighbor": true,
+      "within_3_5_A": false
+    },
+    {
+      "index_0based": 10,
+      "atom_1based": 11,
+      "element": "O",
+      "distance_to_approach_A": 2.325657,
+      "excluded_center_or_direct_neighbor": false,
+      "within_3_5_A": true
+    },
+    {
+      "index_0based": 11,
+      "atom_1based": 12,
+      "element": "C",
+      "distance_to_approach_A": 3.0,
+      "excluded_center_or_direct_neighbor": true,
+      "within_3_5_A": false
+    },
+    {
+      "index_0based": 12,
+      "atom_1based": 13,
+      "element": "Cl",
+      "distance_to_approach_A": 4.781,
+      "excluded_center_or_direct_neighbor": true,
+      "within_3_5_A": false
+    },
+    {
+      "index_0based": 13,
+      "atom_1based": 14,
+      "element": "H",
+      "distance_to_approach_A": 2.930656,
+      "excluded_center_or_direct_neighbor": false,
+      "within_3_5_A": true
+    },
+    {
+      "index_0based": 14,
+      "atom_1based": 15,
+      "element": "H",
+      "distance_to_approach_A": 3.233812,
+      "excluded_center_or_direct_neighbor": false,
+      "within_3_5_A": true
+    },
+    {
+      "index_0based": 15,
+      "atom_1based": 16,
+      "element": "H",
+      "distance_to_approach_A": 4.27542,
+      "excluded_center_or_direct_neighbor": false,
+      "within_3_5_A": false
+    },
+    {
+      "index_0based": 16,
+      "atom_1based": 17,
+      "element": "H",
+      "distance_to_approach_A": 6.132568,
+      "excluded_center_or_direct_neighbor": false,
+      "within_3_5_A": false
+    },
+    {
+      "index_0based": 17,
+      "atom_1based": 18,
+      "element": "H",
+      "distance_to_approach_A": 7.963046,
+      "excluded_center_or_direct_neighbor": false,
+      "within_3_5_A": false
+    },
+    {
+      "index_0based": 18,
+      "atom_1based": 19,
+      "element": "H",
+      "distance_to_approach_A": 8.144472,
+      "excluded_center_or_direct_neighbor": false,
+      "within_3_5_A": false
+    },
+    {
+      "index_0based": 19,
+      "atom_1based": 20,
+      "element": "H",
+      "distance_to_approach_A": 7.890309,
+      "excluded_center_or_direct_neighbor": false,
+      "within_3_5_A": false
+    },
+    {
+      "index_0based": 20,
+      "atom_1based": 21,
+      "element": "H",
+      "distance_to_approach_A": 6.577147,
+      "excluded_center_or_direct_neighbor": false,
+      "within_3_5_A": false
+    },
+    {
+      "index_0based": 21,
+      "atom_1based": 22,
+      "element": "H",
+      "distance_to_approach_A": 6.836836,
+      "excluded_center_or_direct_neighbor": false,
+      "within_3_5_A": false
+    },
+    {
+      "index_0based": 22,
+      "atom_1based": 23,
+      "element": "H",
+      "distance_to_approach_A": 4.677953,
+      "excluded_center_or_direct_neighbor": false,
+      "within_3_5_A": false
+    },
+    {
+      "index_0based": 23,
+      "atom_1based": 24,
+      "element": "H",
+      "distance_to_approach_A": 2.841035,
+      "excluded_center_or_direct_neighbor": true,
+      "within_3_5_A": false
+    },
+    {
+      "index_0based": 24,
+      "atom_1based": 25,
+      "element": "H",
+      "distance_to_approach_A": 2.864185,
+      "excluded_center_or_direct_neighbor": true,
+      "within_3_5_A": false
+    }
+  ],
+  "sensitivity": [
+    {
+      "approach_offset_A": 2.5,
+      "count_radius_A": 3.0,
+      "nearby_atom_count": 2,
+      "nearest_index_0based": 10,
+      "nearest_atom_1based": 11,
+      "nearest_element": "O",
+      "nearest_distance_A": 2.05102
+    },
+    {
+      "approach_offset_A": 2.5,
+      "count_radius_A": 3.5,
+      "nearby_atom_count": 3,
+      "nearest_index_0based": 10,
+      "nearest_atom_1based": 11,
+      "nearest_element": "O",
+      "nearest_distance_A": 2.05102
+    },
+    {
+      "approach_offset_A": 2.5,
+      "count_radius_A": 4.0,
+      "nearby_atom_count": 5,
+      "nearest_index_0based": 10,
+      "nearest_atom_1based": 11,
+      "nearest_element": "O",
+      "nearest_distance_A": 2.05102
+    },
+    {
+      "approach_offset_A": 3.0,
+      "count_radius_A": 3.0,
+      "nearby_atom_count": 2,
+      "nearest_index_0based": 10,
+      "nearest_atom_1based": 11,
+      "nearest_element": "O",
+      "nearest_distance_A": 2.325657
+    },
+    {
+      "approach_offset_A": 3.0,
+      "count_radius_A": 3.5,
+      "nearby_atom_count": 3,
+      "nearest_index_0based": 10,
+      "nearest_atom_1based": 11,
+      "nearest_element": "O",
+      "nearest_distance_A": 2.325657
+    },
+    {
+      "approach_offset_A": 3.0,
+      "count_radius_A": 4.0,
+      "nearby_atom_count": 5,
+      "nearest_index_0based": 10,
+      "nearest_atom_1based": 11,
+      "nearest_element": "O",
+      "nearest_distance_A": 2.325657
+    },
+    {
+      "approach_offset_A": 3.5,
+      "count_radius_A": 3.0,
+      "nearby_atom_count": 1,
+      "nearest_index_0based": 10,
+      "nearest_atom_1based": 11,
+      "nearest_element": "O",
+      "nearest_distance_A": 2.666586
+    },
+    {
+      "approach_offset_A": 3.5,
+      "count_radius_A": 3.5,
+      "nearby_atom_count": 3,
+      "nearest_index_0based": 10,
+      "nearest_atom_1based": 11,
+      "nearest_element": "O",
+      "nearest_distance_A": 2.666586
+    },
+    {
+      "approach_offset_A": 3.5,
+      "count_radius_A": 4.0,
+      "nearby_atom_count": 4,
+      "nearest_index_0based": 10,
+      "nearest_atom_1based": 11,
+      "nearest_element": "O",
+      "nearest_distance_A": 2.666586
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "repositories": {
+    "AiZynthFinder": "https://github.com/MolecularAI/aizynthfinder",
+    "SynthEx": "https://github.com/schwallergroup/synthex/tree/submission",
+    "ASKCOS": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
+    "Parrot": "https://github.com/wangxr0526/Parrot",
+    "Yield-BERT": "https://github.com/rxn4chemistry/rxn_yields",
+    "DRFP": "https://github.com/reymond-group/drfp"
+  },
+  "files": {
+    "AiZynthFinder": [
+      "inputs/run_manifest.json",
+      "inputs/search.log"
+    ],
+    "SynthEx": [
+      "bonus/synthex/live-20261215T073751Z/manifest.json",
+      "bonus/synthex/7f412cab4f722e71-comparison.json"
+    ],
+    "ASKCOS": [
+      "inputs/conditions/provenance.json",
+      "inputs/conditions/raw/askcos_summary.json"
+    ],
+    "Parrot": [
+      "inputs/conditions/provenance.json",
+      "inputs/conditions/raw/parrot.csv"
+    ],
+    "Yield-BERT": [
+      "inputs/run_manifest.json",
+      "inputs/yields/run_manifest.json",
+      "inputs/yields/raw/yieldbert_predictions.json"
+    ],
+    "DRFP": [
+      "inputs/run_manifest.json",
+      "inputs/yields/run_manifest.json",
+      "inputs/drfp_yield/metrics.json",
+      "inputs/drfp_yield/README.md"
+    ]
+  },
+  "drfp_replay_code": "skill/scripts/drfp_yield/model.py",
+  "initial_records": [
+    {
+      "name": "aizynthfinder",
+      "revision": "21ff546d5f22331b078390a2f12dc04defc3f39c",
+      "modified": null,
+      "status": "used"
+    },
+    {
+      "name": "synthex",
+      "revision": "e4ff392ef0e9bdd58799922444901d6e76e5e6fd",
+      "modified": "src/synthex/artifacts.py",
+      "status": "validation_only"
+    },
+    {
+      "name": "context_recommender",
+      "revision": "d3422bf7681d6dd62abec214ac2ddbb319d6031f",
+      "modified": null,
+      "status": "used"
+    },
+    {
+      "name": "Parrot",
+      "revision": "0fb2325567e21011589641544e32427c8244e2a9",
+      "modified": "inference.py\nmodels/model_layer.py\nmodels/utils.py",
+      "status": "used"
+    },
+    {
+      "name": "rxn_yields",
+      "revision": "d9e6b87ce1b881978490d68bfc00021e3b48127a",
+      "modified": null,
+      "status": "used"
+    },
+    {
+      "name": "drfp",
+      "revision": "f3b713446a3c869d56d1f40ae4884e5ade796c83",
+      "modified": null,
+      "status": "used"
+    }
+  ],
+  "independent_synthex": {
+    "run_id": "7f412cab4f722e71",
+    "failure": "TimeoutError",
+    "origin": "generated",
+    "model": "gemini-3.1-flash-lite",
+    "valid_routes": 2,
+    "failed_strategy": 3,
+    "route_scopes": [
+      "산 염화물 아마이드 형성 한 단계",
+      "문헌과 같은 두 단계 경로"
+    ]
+  }
+}

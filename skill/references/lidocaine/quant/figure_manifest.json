@@ -1,0 +1,48 @@
+{
+  "domain.png": {
+    "input_csv": "domain.csv",
+    "columns": [
+      "panel",
+      "category",
+      "value",
+      "unit",
+      "n"
+    ],
+    "aggregation": "평가 3,199건의 전체 및 최대 Tanimoto 구간별 절대오차 평균; 표적은 baseline 행 중 step_id별 첫 행",
+    "sorting": "유사도 구간 오름차순; 표적은 짧은 한국어 반응명으로 원자료 순서를 유지",
+    "palette": [
+      "#356FA3",
+      "#9AA5B1",
+      "#4B8B7A",
+      "#D9A441"
+    ],
+    "figsize_inches": [
+      11.4,
+      3.55
+    ],
+    "dpi": 300,
+    "font": "Malgun Gothic"
+  },
+  "literature_yield.png": {
+    "input_csv": "literature_yield.csv",
+    "columns": [
+      "category",
+      "yield_pct",
+      "value_type",
+      "direct_model_validation",
+      "source_note"
+    ],
+    "aggregation": "집계 없음; 문헌값과 baseline DRFP 점 추정치의 서술적 배치",
+    "sorting": "Ugi 비교 뒤 전통 두 단계 경로 비교",
+    "palette": [
+      "#356FA3",
+      "#D9A441"
+    ],
+    "figsize_inches": [
+      8.2,
+      4.6
+    ],
+    "dpi": 300,
+    "font": "Malgun Gothic"
+  }
+}

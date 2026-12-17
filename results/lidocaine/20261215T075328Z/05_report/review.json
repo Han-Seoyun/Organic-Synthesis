@@ -1,0 +1,16 @@
+{
+  "output": "report/02_2026-12-16_Lidocaine_Draft_01.docx",
+  "sha256": "ed4c1e358af161b28b23b3c23eb8000a132b3dd277eb8322aee46d80a9f193de",
+  "model": "solar-pro4-260806",
+  "sources": 27,
+  "stages": [
+    "labels4",
+    "revision",
+    "precision"
+  ],
+  "pages": 5,
+  "body_pt": 11,
+  "figures": 7,
+  "tables": 1,
+  "links": 9
+}

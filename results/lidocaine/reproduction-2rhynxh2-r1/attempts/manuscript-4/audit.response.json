@@ -1,0 +1,34 @@
+{
+  "id": "09c06e5a-8a95-4d23-a9f1-d39ebae5a062",
+  "object": "chat.completion",
+  "created": 1797395736,
+  "model": "solar-pro4-260806",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\n  \"checks\": {\n    \"attribution\": true,\n    \"bonus\": true,\n    \"chronology\": true,\n    \"conclusion\": true,\n    \"conditions\": false,\n    \"harness\": true,\n    \"presentation\": true,\n    \"scope\": true,\n    \"style\": true,\n    \"yields\": true\n  },\n  \"issues\": [\n    \"본문 condition_prediction 문단에서 디에틸아민 친핵성 치환 단계의 Parrot 용매를 DCM으로 서술했으나, 표 1(합성 조건 예측 비교)과 근거 data(tables.conditions)에서는 Parrot 용매가 EtOH로 귀속되어 불일치함.\"\n  ]\n}"
+      },
+      "logprobs": null,
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 8007,
+    "completion_tokens": 9832,
+    "total_tokens": 17839,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 9696,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "system_fingerprint": null,
+  "reasoning_verified": true
+}

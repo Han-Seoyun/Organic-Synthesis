@@ -1,0 +1,201 @@
+[
+  {
+    "template": 39982,
+    "changes": [
+      {
+        "atoms": [
+          3,
+          6
+        ],
+        "elements": [
+          "N",
+          "C"
+        ],
+        "before": 0,
+        "after": 1.0
+      },
+      {
+        "atoms": [
+          6,
+          18
+        ],
+        "elements": [
+          "C",
+          "Cl"
+        ],
+        "before": 1.0,
+        "after": 0
+      }
+    ],
+    "omitted_atoms": {
+      "18": "Cl"
+    }
+  },
+  {
+    "template": 12815,
+    "changes": [
+      {
+        "atoms": [
+          3,
+          6
+        ],
+        "elements": [
+          "N",
+          "C"
+        ],
+        "before": 0,
+        "after": 1.0
+      },
+      {
+        "atoms": [
+          6,
+          19
+        ],
+        "elements": [
+          "C",
+          "Cl"
+        ],
+        "before": 1.0,
+        "after": 0
+      },
+      {
+        "atoms": [
+          7,
+          9
+        ],
+        "elements": [
+          "C",
+          "N"
+        ],
+        "before": 0,
+        "after": 1.0
+      },
+      {
+        "atoms": [
+          7,
+          18
+        ],
+        "elements": [
+          "C",
+          "Cl"
+        ],
+        "before": 1.0,
+        "after": 0
+      }
+    ],
+    "omitted_atoms": {
+      "18": "Cl",
+      "19": "Cl"
+    }
+  },
+  {
+    "template": 16574,
+    "changes": [
+      {
+        "atoms": [
+          7,
+          9
+        ],
+        "elements": [
+          "C",
+          "N"
+        ],
+        "before": 0,
+        "after": 1.0
+      },
+      {
+        "atoms": [
+          7,
+          18
+        ],
+        "elements": [
+          "C",
+          "O"
+        ],
+        "before": 1.0,
+        "after": 0
+      },
+      {
+        "atoms": [
+          18,
+          19
+        ],
+        "elements": [
+          "O",
+          "C"
+        ],
+        "before": 1.0,
+        "after": 0
+      },
+      {
+        "atoms": [
+          19,
+          20
+        ],
+        "elements": [
+          "C",
+          "C"
+        ],
+        "before": 1.0,
+        "after": 0
+      }
+    ],
+    "omitted_atoms": {
+      "18": "O",
+      "19": "C",
+      "20": "C"
+    }
+  },
+  {
+    "template": 11595,
+    "changes": [
+      {
+        "atoms": [
+          3,
+          6
+        ],
+        "elements": [
+          "N",
+          "C"
+        ],
+        "before": 0,
+        "after": 1.0
+      },
+      {
+        "atoms": [
+          6,
+          18
+        ],
+        "elements": [
+          "C",
+          "Br"
+        ],
+        "before": 1.0,
+        "after": 0
+      }
+    ],
+    "omitted_atoms": {
+      "18": "Br"
+    }
+  },
+  {
+    "template": 40219,
+    "changes": [
+      {
+        "atoms": [
+          2,
+          18
+        ],
+        "elements": [
+          "C",
+          "O"
+        ],
+        "before": 2.0,
+        "after": 0
+      }
+    ],
+    "omitted_atoms": {
+      "18": "O"
+    }
+  }
+]
