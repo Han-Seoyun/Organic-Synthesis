@@ -112,6 +112,9 @@ def generate(*, resume=None):
         stage='조판 검사'
         run(SCRIPTS / 'typeset.py', out)
         final=out/'report.docx'
+        if not final.is_file() and (out/'review.json').is_file():
+            # Retry only the measured bottom-gap case. The same layout checks decide.
+            run(SCRIPTS / 'retry_spacing.py', out)
         if not final.is_file():
             raise SystemExit(f'Layout review failed. See {out / "failed_items.md"}')
     except (Exception,SystemExit):

@@ -3,6 +3,7 @@ import re
 from decimal import Decimal, InvalidOperation
 from collections import Counter
 from solar_profile import REPORT_TITLE
+from korean_check import conclusion_review
 
 from evidence_guard import POLICY, REFERENCES, EvidenceError, contract, load_facts, report_sections
 
@@ -148,6 +149,9 @@ def publication_checks(data, facts=None, labels=None):
             i,section=sections[name]
             if not re.search(r'아마이드.*?치환',section,re.S):
                 errors.append(f'blocks[{i}] 경로 순서 누락. '+POLICY['priority'])
+    closing=conclusion_review(blocks)
+    if closing['summary_copy']:
+        errors.append('결론이 요약과 같다. 대안 비교와 조건·수율·가산점 분석을 근거로 실험의 우선순위를 논증한다.')
     citations=body_checks(blocks,errors)
     inventory=list(evidence_values(packet))
     trace=[]
@@ -163,6 +167,6 @@ def publication_checks(data, facts=None, labels=None):
             trace.append(dict(location=where,printed=token,candidates=candidates))
     if errors:
         raise EvidenceError('\n'.join(dict.fromkeys(errors)))
-    return {'source':'evidence.json','measurements':trace,'body_citations':citations,
+    return {'source':'evidence.json','conclusion_review':closing,'measurements':trace,'body_citations':citations,
             'section_starts':{name:start for name,(start,_) in sections.items()},'figures':figures,
             'tables':[t['name'] for t in tables],'priority':POLICY['priority']}

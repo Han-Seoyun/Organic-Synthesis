@@ -186,6 +186,36 @@ def figure_notes(manuscript):
     return list(dict.fromkeys(notes))
 
 
+def conclusion_review(blocks):
+    """Only literal copies are deterministic. Solar evaluates the scientific argument."""
+    parts={'summary':[], 'conclusion':[]}
+    section=None
+    for b in blocks:
+        if not isinstance(b,dict):
+            continue
+        if b.get('kind')=='heading':
+            section=b.get('id')
+        elif section in parts and b.get('kind')=='paragraph' and isinstance(b.get('text'),str):
+            parts[section].append(b['text'].strip())
+    summary=' '.join(parts['summary'])
+    paragraphs=parts['conclusion']
+    text=' '.join(paragraphs)
+    def clean(value):
+        return re.sub(r'\[[\d, ]+\]|[\s.!?。]+','',value)
+    copied=bool(clean(summary)) and clean(summary)==clean(text)
+    notes=[]
+    if text:
+        if len(paragraphs)<5 or len(text)<800:
+            notes.append('결론에서 요약에 없던 비교 근거와 실험 판단을 살핀다. 5~7개 짧은 문단, 약 800~1,200자를 권장한다.')
+        if any(clean(p) in clean(summary) for p in paragraphs if len(clean(p))>35):
+            notes.append('요약의 문단을 반복하지 말고 판단을 바꾼 근거를 쓴다.')
+        if not re.search(r'\[\d+(?:\s*,\s*\d+)*\]',text):
+            notes.append('결론에서 경로·문헌 수율의 해당 출처를 문장에 인용한다.')
+        if not re.search(r'확인|검증|측정|비교할|평가할|관찰|재검토',paragraphs[-1]):
+            notes.append('결론 마지막에 후속 실험의 우선 검증 대상과 판단을 바꿀 관찰을 명시한다.')
+    return dict(paragraphs=len(paragraphs),characters=len(text),summary_copy=copied,notes=notes)
+
+
 def style_notes(manuscript):
     """Return non-blocking editing advice for readability and repetitive caveats.
 
@@ -194,7 +224,7 @@ def style_notes(manuscript):
     are deliberately kept out of :func:`validate` and :func:`print_check`.
     """
     paragraphs,captions=_manuscript_parts(manuscript)
-    notes=figure_notes(manuscript)
+    notes=conclusion_review(manuscript.get('blocks',[]))['notes']+figure_notes(manuscript)
     long_paragraphs=[i+1 for i,text in enumerate(paragraphs) if len(text)>240]
     if long_paragraphs:
         notes.append('긴 본문 문단을 논점 전환에서 나눈다: '+', '.join(map(str,long_paragraphs)))
@@ -241,15 +271,6 @@ def style_notes(manuscript):
             hits=sum(bool(re.search(expr,s,re.I)) for s in sentences)
             if hits>1:
                 notes.append(f'{index}절 같은 한계형 서술 반복 {label} {hits}회. 절 본문 한 곳에서 설명한다.')
-    closing=False
-    for block in manuscript.get('blocks',[]):
-        if not isinstance(block,dict):
-            continue
-        if block.get('kind')=='heading':
-            closing=block.get('id') in ('conclusion','failure_review')
-        elif closing and block.get('kind')=='paragraph' and len(re.findall(r'\d+\.\d+',str(block.get('text',''))))>=3:
-            notes.append('마지막 두 절의 수치 나열을 줄이고 선택 이유와 후속 조치를 분리한다.')
-            break
     return notes
 
 

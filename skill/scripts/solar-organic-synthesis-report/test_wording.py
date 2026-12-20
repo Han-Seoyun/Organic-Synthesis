@@ -180,7 +180,8 @@ class WordingTests(unittest.TestCase):
                 prompt=calls[i][-1]['content']
                 self.assertIn('본문 표 7종',prompt)
                 for term in ('그림·표 통합 근거 목록','scatter_band','2-(디에틸아미노)아세틸',
-                             '240자','Parrot [7]','Ugi O–H','체류 66분','큰 검증 오차'):
+                             '240자','Parrot [7]','Ugi O–H','체류 66분','큰 검증 오차',
+                             '실험 판단을 위한 결론','5~7개 별도 paragraph','판단을 바꿀 관찰'):
                     self.assertIn(term,prompt)
                 self.assertNotIn('Pi는 치환에 앞 단계 값 대입',prompt)
                 self.assertIn('11pt로 고정',prompt)
