@@ -27,16 +27,16 @@ description: 유기합성학 기말 프로젝트의 리도카인 합성 경로·
 | 요청 | 동작 |
 |---|---|
 | 설치·근거·코드 점검 | `python -B skill/scripts/reproduce.py --check`. 오프라인 검사만 수행 |
-| 근거표만 추출 | `python -B skill/scripts/reproduce.py --export-evidence`. 새 `results/lidocaine/evidence-*/tables/`에 CSV·JSON 저장 |
+| 근거표만 추출 | `python -B skill/scripts/reproduce.py --export-evidence`. 새 `results/evidence-*/tables/`에 CSV·JSON 저장 |
 | 보고서 작성·재현 | `python -B skill/scripts/reproduce.py --generate`. 한 번 실행하고 같은 작업을 추적 |
-| 중단된 실행의 미승인 DOCX만 복구 | `python -B skill/scripts/reproduce.py --recover-draft results/lidocaine/reproduction-실행ID`. API를 호출하지 않고 해당 실행의 응답만 조판한다. 이미 미승인 파일이 있으면 중복 생성하지 않는다. |
-| 보류된 원고 교정 재개 | `python -B skill/scripts/reproduce.py --resume results/lidocaine/reproduction-실행ID`. 같은 입력과 모델의 반려된 원고만 대상 |
+| 중단된 실행의 미승인 DOCX만 복구 | `python -B skill/scripts/reproduce.py --recover-draft results/reproduction-실행ID`. API를 호출하지 않고 해당 실행의 응답만 조판한다. 이미 미승인 파일이 있으면 중복 생성하지 않는다. |
+| 보류된 원고 교정 재개 | `python -B skill/scripts/reproduce.py --resume results/reproduction-실행ID`. 같은 입력과 모델의 반려된 원고만 대상 |
 
 ## 제출 구성
 
-새 실행의 `results/lidocaine/reproduction-*/`에서 작성 모델, 원자료와 그림 해시, 수치·결론 심사, 조판 결과를 확인한다. 승인된 파일은 `report/번호_YYYY-MM-DD.docx`에 기존 번호 다음으로 추가한다. 이전 파일을 덮어쓰지 않는다. 결과 링크와 검수 상태를 함께 전달한다. 변환 PDF, 실패 기록과 원본 API 응답은 제출 폴더에 넣지 않는다.
+새 실행의 `results/reproduction-*/`에서 작성 모델, 원자료와 그림 해시, 수치·결론 심사, 조판 결과를 확인한다. 승인된 파일은 `report/번호_YYYY-MM-DD.docx`에 기존 번호 다음으로 추가한다. 이전 파일을 덮어쓰지 않는다. 결과 링크와 검수 상태를 함께 전달한다. 변환 PDF, 실패 기록과 원본 API 응답은 제출 폴더에 넣지 않는다.
 
-실행별 자료는 `results/lidocaine/`에 둔다. 이전 실행에서 작성된 입력과 해시는 당시 파일명을 포함한 원문 그대로 보존한다. 과거 기록의 출력 경로를 새 실행에 적용하지 않는다. `reproduce.py`가 승인본을 `report/`에 한 번 복사하므로 수동으로 사본을 추가하지 않는다.
+실행별 자료는 `results/`에 둔다. 이전 실행에서 작성된 입력과 해시는 당시 파일명을 포함한 원문 그대로 보존한다. 과거 기록의 출력 경로를 새 실행에 적용하지 않는다. `reproduce.py`가 승인본을 `report/`에 한 번 복사하므로 수동으로 사본을 추가하지 않는다.
 
 ## Oh-My-Codex에서 시작하는 경로
 

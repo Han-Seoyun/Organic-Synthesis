@@ -54,7 +54,7 @@ U1 isocyanide의 입력 SMILES에는 C−/N+ 내부 형식전하가 있지만 MO
 ```powershell
 python -B skill/scripts/lidocaine/bonus/mopac/acid_base.py `
   --mopac "C:\path\to\mopac.exe" `
-  --out "results\lidocaine\mopac-acid-base-new"
+  --out "results\mopac-acid-base-new"
 ```
 
 원시 `.mop`, `.out`, `.arc`, 표준 출력과 오류, CSV, JSON 및 SHA-256 목록이 함께 저장된다. 입력 구조는 RDKit ETKDGv3와 MMFF94, 고정 seed `20261217`로 준비했다.

@@ -79,11 +79,11 @@
       "sha256": "0016d8b032186bf307c9df89db3d2a8885137c81f4bdf2843f5cdb836d6aaa02"
     },
     "drfp_model": {
-      "path": "../../../../skill/references/lidocaine/inputs/drfp_yield/model.joblib",
+      "path": "../../../skill/references/lidocaine/inputs/drfp_yield/model.joblib",
       "sha256": "fdd2ba7b8cc4d41a6288314e415002e4195fe85adf3b1470ea00ecc8d60bea13"
     },
     "drfp_metrics": {
-      "path": "../../../../skill/references/lidocaine/inputs/drfp_yield/metrics.json",
+      "path": "../../../skill/references/lidocaine/inputs/drfp_yield/metrics.json",
       "sha256": "a57633bb35e65753e55344e8fa595b7036a67652a82dc504b6dc6cec1b31a454"
     }
   }

@@ -14,7 +14,7 @@ try {
     if(!$env:GEMINI_API_KEY){$env:GEMINI_API_KEY=[Environment]::GetEnvironmentVariable('GEMINI_API_KEY','User')}
     if(!$env:GEMINI_API_KEY){throw 'GEMINI_API_KEY missing. Independent plan was not started.'}
     if(!$Live){Write-Output 'Ready. Use -Live to request a potentially billable plan.';return}
-    $output=Join-Path $PSScriptRoot ('../../../../../results/lidocaine/'+[datetime]::UtcNow.ToString('yyyyMMddTHHmmssZ')+'/synthex')
+    $output=Join-Path $PSScriptRoot ('../../../../../results/'+[datetime]::UtcNow.ToString('yyyyMMddTHHmmssZ')+'/synthex')
     $options=@()
     if ($Flash -and $Lite) { throw 'Choose one model' }
     if ($Lite) {

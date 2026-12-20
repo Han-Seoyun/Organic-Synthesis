@@ -202,7 +202,7 @@
 
 ### 조판 상태
 
-07판과 같은 실행의 기록은 기말고사 기준 `results/lidocaine/reproduction-t2sl717b/`에 있다. `report_rendered.pdf`는 10쪽이다. `failed_items.md`의 차단 사유는 참고문헌 마지막 쪽 배치다. 분량 제한은 충족했다. 최종본의 시각 검수는 별도로 필요하다.
+07판과 같은 실행의 기록은 기말고사 기준 `results/reproduction-t2sl717b/`에 있다. `report_rendered.pdf`는 10쪽이다. `failed_items.md`의 차단 사유는 참고문헌 마지막 쪽 배치다. 분량 제한은 충족했다. 최종본의 시각 검수는 별도로 필요하다.
 
 ## 6. 최종 보고서 반영 권고
 

@@ -34,7 +34,7 @@ def score_trial(out):
     compare.save(out/'comparison.json',rows)
 if __name__=='__main__':
     if sys.argv[1:]!=['--live']:raise SystemExit('Explicit --live required')
-    (root.parent/'results/lidocaine').mkdir(parents=True,exist_ok=True)
-    out=Path(tempfile.mkdtemp(prefix='harness-paper-',dir=root.parent/'results/lidocaine'))
+    (root.parent/'results').mkdir(parents=True,exist_ok=True)
+    out=Path(tempfile.mkdtemp(prefix='harness-paper-',dir=root.parent/'results'))
     print(out,flush=True)
     trial(out)

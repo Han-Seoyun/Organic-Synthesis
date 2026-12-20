@@ -4,7 +4,7 @@
 
 `python -B skill/scripts/reproduce.py --check`
 
-작성 요청이 있을 때만 과목 스킬의 생성 명령을 사용한다. 원자료와 [근거 대조표](evidence-map.md)는 `skill/references/`, 실행별 기록은 `results/lidocaine/`, 제출 보고서는 `report/`에 둔다. 종전 실행 기록에 남아 있는 옛 디렉터리명은 당시 경로다. 종전 실행의 스냅숏이나 초안을 새 원고에 사용하지 않는다.
+작성 요청이 있을 때만 과목 스킬의 생성 명령을 사용한다. 원자료와 [근거 대조표](evidence-map.md)는 `skill/references/`, 실행별 기록은 `results/`, 제출 보고서는 `report/`에 둔다. 종전 실행 기록에 남아 있는 옛 디렉터리명은 당시 경로다. 종전 실행의 스냅숏이나 초안을 새 원고에 사용하지 않는다.
 
 ## 복제 직후 자동 탐색
 

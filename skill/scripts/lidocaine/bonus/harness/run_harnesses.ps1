@@ -9,4 +9,4 @@ if ($Live) {
 }
 if ($Only) { $arguments += @('--only',$Only) }
 & python @arguments
-if ($LASTEXITCODE) { throw 'Check results/lidocaine/harness for transport or scoring failures.' }
+if ($LASTEXITCODE) { throw 'Check results/harness for transport or scoring failures.' }

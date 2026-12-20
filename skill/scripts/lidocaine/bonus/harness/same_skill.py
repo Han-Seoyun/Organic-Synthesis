@@ -123,7 +123,7 @@ def main():
     if args.live and not os.environ.get('UPSTAGE_API_KEY'):
         raise SystemExit('Missing Upstage key')
     text,skill_hash=packet()
-    out=SKILL.parent/'results/lidocaine'/datetime.now(timezone.utc).strftime('w13-%Y%m%dT%H%M%S%fZ')
+    out=SKILL.parent/'results'/datetime.now(timezone.utc).strftime('w13-%Y%m%dT%H%M%S%fZ')
     out.mkdir(parents=True)
     (out/'input.txt').write_bytes(text.encode())
     print(out,flush=True)

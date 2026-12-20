@@ -13,7 +13,7 @@ description: 유기합성학 기말 프로젝트의 실행 하네스. 프로젝�
 
 리도카인은 [한국어 작성·그림 재현 지침](../solar-organic-synthesis-report/references/figure-replay.md)을 적용한다. [그림 코드](../../scripts/lidocaine/figures.py)로 동봉 자료를 검증한다. 준비 모드에서는 미리보기까지만 생성한다. 보고서 요청 시 Solar Mini 4.5가 한국어 제목·캡션·본문을 작성한다.
 
-[리도카인 보고서 재현](../solar-organic-synthesis-report/SKILL.md#리도카인-보고서-재현)을 먼저 읽는다. 표적을 다시 묻지 않는다. 새 출력은 `기말고사/results/lidocaine/<UTC-run-id>/`에 보존한다.
+[리도카인 보고서 재현](../solar-organic-synthesis-report/SKILL.md#리도카인-보고서-재현)을 먼저 읽는다. 표적을 다시 묻지 않는다. 새 출력은 `기말고사/results/<UTC-run-id>/`에 보존한다.
 
 - 최초 분석에서는 아래 전 단계를 수행한다. 최종 감사 후 승인한 자료와 상대경로 기반 manifest를 제출용 입력으로 고정한다.
 - 교수자 재현에서는 새 실행 manifest에 원본 실행 ID와 입력 해시를 연결한다. 입력 감사 후 2~7단계의 산출물을 불러와 검증하고 최종 감사와 보고서 생성을 수행한다. 재사용한 단계는 원본 경로·해시와 재사용 사실을 상태에 기록한다. 최초 미실행 항목은 그대로 유지한다. 누락·불일치는 차단하고 재계산으로 대체하지 않는다.

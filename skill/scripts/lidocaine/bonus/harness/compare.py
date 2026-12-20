@@ -203,7 +203,7 @@ if __name__=='__main__':
     if args.live and not os.getenv('UPSTAGE_API_KEY'):
         sys.exit('UPSTAGE_API_KEY missing')
     content=packet()
-    out=ROOT.parents[4]/'results/lidocaine/harness'/datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+    out=ROOT.parents[4]/'results/harness'/datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     out.mkdir(parents=True)
     print(out,flush=True)
     names=[args.only] if args.only else NAMES

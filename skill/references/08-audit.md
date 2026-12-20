@@ -39,6 +39,6 @@
 
 ## 확인 방법
 
-프로젝트 루트에서 `python -B skill/scripts/reproduce.py --check`로 오프라인 검사를 수행한다. `--export-evidence`는 새 `results/lidocaine/evidence-*/tables/` 폴더에 CSV와 JSON만 쓴다. `all_candidates.json`에서 순위와 원자료 경로, 수율 입력에 사용했는지를 확인한다. `model_sources.json`에는 실행 근거, `yield_applicability.json`에는 수율 적용 범위, `manifest.json`에는 파일별 해시가 있다.
+프로젝트 루트에서 `python -B skill/scripts/reproduce.py --check`로 오프라인 검사를 수행한다. `--export-evidence`는 새 `results/evidence-*/tables/` 폴더에 CSV와 JSON만 쓴다. `all_candidates.json`에서 순위와 원자료 경로, 수율 입력에 사용했는지를 확인한다. `model_sources.json`에는 실행 근거, `yield_applicability.json`에는 수율 적용 범위, `manifest.json`에는 파일별 해시가 있다.
 
 이번 점검에서는 기존 DOCX를 수정하거나 새 보고서를 생성하지 않았다. 새 원고의 실제 독립 심사와 렌더 결과는 이 기록의 검증 범위에 포함되지 않는다.

@@ -95,7 +95,7 @@ class PromptEntryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, patch.dict('os.environ',UPSTAGE_API_KEY='mock'), \
                 patch.object(self.entry,'ROOT',Path(tmp)), patch.object(self.entry,'check'), \
                 patch.object(self.entry,'run') as run, patch('sys.stdout'):
-            target=Path(tmp)/'results/lidocaine/reproduction-test'
+            target=Path(tmp)/'results/reproduction-test'
             attempt=target/'attempts/manuscript-1'
             attempt.mkdir(parents=True)
             for name in ('sources','evidence','labels4','figures.sha256'):
@@ -121,7 +121,7 @@ class PromptEntryTests(unittest.TestCase):
             draft,=report.glob('08_*_미승인.docx')
             self.assertEqual(set(report.iterdir()),{old,draft})
             def simulate(script,folder,*args):
-                self.assertEqual(folder.parent, Path(tmp)/'results/lidocaine')
+                self.assertEqual(folder.parent, Path(tmp)/'results')
                 if script.name=='typeset.py':
                     (folder/'report.docx').write_bytes(b'mock-result')
             run.side_effect=simulate
