@@ -18,9 +18,9 @@ class Probe(BaseHTTPRequestHandler):
 
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
-        context = json.dumps(body['input'], ensure_ascii=False).replace(chr(92), '/')
+        context = json.dumps(body['input'], ensure_ascii=False).replace(chr(92) * 2, '/').replace(chr(92), '/')
         self.server.checks = {
-            'project': 'reproduce.cmd --generate' in context and 'reproduce.cmd --setup' in context,
+            'project': 'skill/scripts/reproduce.cmd --generate' in context and 'skill/scripts/reproduce.cmd --setup' in context,
             'skill': 'lidocaine-final-report/SKILL.md' in context,
         }
         self.send_response(200)
@@ -40,7 +40,7 @@ def main():
     cli = shutil.which('omx.cmd' if os.name == 'nt' else 'omx')
     if not cli:
         raise SystemExit('Install Oh-My-Codex for this optional check.')
-    files = {name: ROOT / name for name in (ENTRY, Path('AGENTS.md'), Path('skill/SKILL.md'))}
+    files = {name: ROOT / name for name in (ENTRY, Path('AGENTS.md'), Path('README.md'), Path('skill/SKILL.md'))}
     if 'skill/SKILL.md' not in files[Path('AGENTS.md')].read_text('utf-8-sig'):
         raise SystemExit('AGENTS.md must point to skill/SKILL.md')
     with tempfile.TemporaryDirectory(prefix='omx-probe-') as tmp, ThreadingHTTPServer(('127.0.0.1', 0), Probe) as server:

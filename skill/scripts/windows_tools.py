@@ -64,7 +64,7 @@ def configure(setup=False):
         else:
             missing.append(f'{package}: set {override} to the folder containing the executables.')
     if missing:
-        raise SystemExit('\n'.join(missing) + '\nRun .\\reproduce.cmd --setup or see README.md.')
+        raise SystemExit('\n'.join(missing) + '\nRun .\\skill\\scripts\\reproduce.cmd --setup or see README.md.')
     os.environ['PATH'] = os.pathsep.join([*found, os.environ.get('PATH', '')])
 
 
@@ -114,6 +114,6 @@ def smoke_test():
 
 if __name__ == '__main__':
     if sys.argv[1:] not in (['--setup'], ['--doctor']):
-        raise SystemExit('Use .\\reproduce.cmd --setup or --doctor')
+        raise SystemExit('Use .\\skill\\scripts\\reproduce.cmd --setup or --doctor')
     configure(setup=sys.argv[1] == '--setup')
     smoke_test()

@@ -4,7 +4,7 @@ $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $mode = $args[0]
 if (!$mode) { $mode = '--check'; $args = @($mode) }
 if ($mode -notin @('--generate','--resume','--check','--setup','--doctor','--export-evidence','--recover-draft','--omx-check','--opencode-check')) {
-    throw 'See README.md. Start with .\reproduce.cmd --setup'
+    throw 'See README.md. Start with .\skill\scripts\reproduce.cmd --setup'
 }
 $hasKey = ![string]::IsNullOrWhiteSpace($env:UPSTAGE_API_KEY)
 if ($mode -in @('--generate', '--resume')) {
@@ -73,7 +73,7 @@ if ($mode -eq '--setup' -and !(Test-Path -LiteralPath $python)) {
     & $base -I -m venv $venv
     if ($LASTEXITCODE -ne 0) { throw 'Cannot create report venv. See README.md.' }
 }
-if (!(Test-Path -LiteralPath $python)) { throw 'No project environment. Run .\reproduce.cmd --setup first.' }
+if (!(Test-Path -LiteralPath $python)) { throw 'No project environment. Run .\skill\scripts\reproduce.cmd --setup first.' }
 $env:Path = "$(Split-Path -Parent $python);$env:Path"
 if ($mode -in @('--setup','--doctor')) {
     Invoke-ReportPython -c 'import sys; print(sys.executable,sys.version); sys.exit(sys.version_info[:2]!=(3,12) or sys.maxsize<=2**32)'

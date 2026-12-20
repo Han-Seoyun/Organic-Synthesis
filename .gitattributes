@@ -4,7 +4,5 @@
 /AGENTS.md text eol=lf
 /.agents/** text eol=lf
 /.opencode/** text eol=lf
-/opencode.json text eol=lf
-/reproduce.cmd text eol=crlf
 /requirements.txt text eol=lf
 /README.md text eol=lf

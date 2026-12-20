@@ -63,7 +63,7 @@ class Probe(BaseHTTPRequestHandler):
 
 
 def check():
-    config = json.loads((PROJECT/'opencode.json').read_text('utf-8-sig'))
+    config = json.loads((PROJECT/'.opencode/opencode.json').read_text('utf-8-sig'))
     validate_config(config)
     provider = config['providers']['upstage']
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temp, ThreadingHTTPServer(('127.0.0.1', 0), Probe) as server:
@@ -79,7 +79,8 @@ def check():
         env = isolated_env(home)
         env['UPSTAGE_API_KEY'] = server.token
         provider['settings']['baseURL'] = f'http://127.0.0.1:{server.server_port}/v1'
-        save(project/'opencode.json', config)
+        (project/'.opencode').mkdir()
+        save(project/'.opencode/opencode.json', config)
         for name in ('skill/SKILL.md', f'.opencode/skills/{SKILL_ID}/SKILL.md'):
             (project/name).parent.mkdir(exist_ok=True, parents=True)
             shutil.copyfile(PROJECT/name, project/name)
