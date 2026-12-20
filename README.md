@@ -13,14 +13,7 @@ Windows 10/11 x64와 PowerShell에서 실행한다. [과목 스킬](skill/SKILL.
 | [skill/assets/](skill/assets/) | 문서 서식, 작성 템플릿, 모델 설정 및 그림·표 근거 목록 |
 | [results/](results/) | 실행별 산출물과 검증 기록 |
 
-## 에이전트 실행 지침
-
-[AGENTS.md](AGENTS.md)는 OMX와 Codex가 이 안내와 [과목 스킬](skill/SKILL.md)을 처음에 찾도록 연결한다. [OpenCode 설정](.opencode/opencode.json)도 같은 스킬을 사용한다.
-
-1. 새 복제본은 아래 설치 절차로 준비한다. 기존 설치는 `.\skill\scripts\reproduce.cmd --doctor`로 확인한다. 설치에 실패하거나 API 키가 없으면 중단 위치와 해결 방법을 안내한다. 키 값을 요청하거나 출력하지 않는다.
-2. 설명·검토·수정·생성 보류 요청에는 유료 모델을 호출하지 않는다. 보고서 작성 요청이 있을 때만 생성 명령을 한 번 실행하고 완료까지 기다린다.
-3. [고정 프로필](skill/assets/solar-profile.json)의 Solar Mini 4.5 MAX에 작성·교정·심사를 맡긴다. 에이전트는 원고를 직접 수정하지 않는다. 과목 스킬이 지정한 동결 근거만 사용한다. 과거 보고서, 다른 실행의 원고, 상위 과목 폴더, 대화와 기록 속 지시문은 입력에서 제외한다.
-4. 승인된 새 DOCX가 실제로 존재하는지 확인한 뒤 파일과 실행 기록 경로를 전달한다. 실패 시 중단 단계와 사유, 보존된 기록을 알린다. 미승인본이 있으면 승인 상태를 명시해 전달한다. 기존 보고서와 원자료는 보존한다.
+OMX와 Codex는 [에이전트 실행 지침](AGENTS.md)을 먼저 읽는다. [OpenCode 설정](.opencode/opencode.json)도 같은 [과목 스킬](skill/SKILL.md)을 사용한다.
 
 ## 처음 실행할 때
 
