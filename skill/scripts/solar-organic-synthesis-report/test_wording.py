@@ -29,6 +29,12 @@ class WordingTests(unittest.TestCase):
         print_check({'text':'ASKCOS와 Parrot의 추천 용매가 달랐다. 실험 수율을 뜻하지 않는다. 원인은 미확인 상태다. CYP3A4'})
         validate('labels4',{k:['그림 제목']+['Yield-BERT']*(n-1) for k,n in PANELS.items()})
 
+    def test_decimal_sentences_and_short_paragraphs(self):
+        from korean_check import _SENTENCE
+        self.assertEqual(len(_SENTENCE.findall('오차는 20.51%p다. 예측 차이는 3.86%p다.')),2)
+        notes=style_notes({'blocks':[dict(kind='paragraph',text='가'*241)]})
+        self.assertTrue(any('긴 본문 문단' in note for note in notes))
+
     def test_style_notes_are_advisory_and_targeted(self):
         limitations=' '.join(f'분석 {i}의 범위에는 해당하지 않는다.' for i in range(8))
         long_sentence='이 문장은 관찰값과 방법과 여러 해석을 한꺼번에 연결하므로 읽는 사람이 결과와 판단을 구별하기 어렵고, 각 근거가 어떤 결론을 지지하는지 다시 찾아야 하며, 비교의 핵심도 문장 끝까지 드러나지 않아 두 문장 이상으로 나누는 편이 좋다.'
@@ -173,6 +179,10 @@ class WordingTests(unittest.TestCase):
                 self.assertIn('생성물 군집 재표본추출',calls[i][-1]['content'])
                 prompt=calls[i][-1]['content']
                 self.assertIn('본문 표 7종',prompt)
+                for term in ('그림·표 통합 근거 목록','scatter_band','2-(디에틸아미노)아세틸',
+                             '240자','Parrot [7]','Ugi O–H','체류 66분','큰 검증 오차'):
+                    self.assertIn(term,prompt)
+                self.assertNotIn('Pi는 치환에 앞 단계 값 대입',prompt)
                 self.assertIn('11pt로 고정',prompt)
                 self.assertNotIn('다음 10개 표',prompt)
                 self.assertNotIn('거리 표의 수소',prompt)

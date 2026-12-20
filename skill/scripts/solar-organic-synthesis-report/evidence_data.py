@@ -285,7 +285,7 @@ def load_facts(skill_root: Path | None = None):
         "target": manifest["target"],
         "references": {model["name"]:model["revision"][:7] for model in manifest["models"]},
         "discovery": "Discovery Studio Visualizer 2025, 같은 CPK 구조의 측면, 염소 반대쪽, 염소 쪽. 중심 탄소는 반대쪽에서 일부 보임. PM7 최적화 좌표와 별개.",
-        "interpretation": "합성 실측 수율 없음. DRFP+ExtraTrees는 물질 입력, 온도 입력 없음. Yield-BERT 역스케일 정보 없음. ASKCOS 점수는 순위. 하네스는 각 1회, Pi는 치환에 앞 단계 값 대입, Feynman은 코드 블록 제거.",
+        "interpretation": "합성 실측 수율 없음. DRFP+ExtraTrees는 물질 입력, 온도 입력 없음. Yield-BERT 역스케일 정보 없음. ASKCOS 점수는 순위. W13은 같은 스킬로 각 1회 비교했다. 오답은 w13.same_skill.rows의 wrong만 근거로 하며 발생 원인은 알 수 없다.",
         "condition_temperatures_c": sorted({round(r["temperature"]-273.15,2)
                 for step in STEP_IDS for model in ("fp","graph")
                 for r in _read_json(inputs/f"conditions/raw/askcos_v2_{model}_{step}.json")["recommendations"][:3]}),

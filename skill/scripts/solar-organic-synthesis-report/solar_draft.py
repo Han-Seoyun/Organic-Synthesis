@@ -46,7 +46,7 @@ checked_files+=[bonus/'discovery'/file for file in ('profile.png','back.png','fr
 checked_files += [bonus / name for name in ('mopac/acid_base/summary.json','mopac/acid_base/manifest.json',
                  'discovery/distance.json','harness/w13/summary.json','harness/w13/input.txt')]
 checked_files+=[lid/'ensemble/README.md',lid/'ensemble/conformers.csv',root/'skill/scripts/lidocaine/ensemble/run.py']
-checked_files += [*MAP_FILES, INDEX_FILE, *checked_paths()]
+checked_files += [*MAP_FILES, INDEX_FILE, *checked_paths(),lid/'inputs/drfp_yield/evaluation.csv']
 checked_files += [Path(__file__).with_name(name+'.py') for name in (
     'figure_style','structure_panels','model_panels','bonus_panels','draft_figures',
     'typeset','layout_review','result_checks','evidence_guard','course_tables','korean_check',
@@ -123,21 +123,11 @@ def call(name,task,folder):
 
 
 MANUSCRIPT_CHECKS="""
-첫 블록은 id가 summary인 요약 heading이다. 이어지는 요약 paragraph에 아마이드 형성 후 치환을 우선한 이유와 조건 차이·수율 한계를 넣는다. 선정 근거 절을 별도로 둔다. 마지막 두 heading은 결론(conclusion), 실패·배제·개선 결과(failure_review) 순서다. 결론 자체에 선정 이유를 적고, 그 뒤에 SynthEx 실패, 조건 배제, 수율 해석의 후속 조치를 모은다. 참고문헌은 refs로 분리한다.
-tables의 본문 표 7종만 관련 본문 가까이에 각각 한 번 둔다. source_tables는 수치 대조용 원자료다. 본문 표나 부록으로 추가하지 않는다. 각 table 블록은 kind, name, caption만 쓴다. 표의 셀은 tables[name]에서 직접 불러오므로 rows를 쓰지 않는다. 본문에는 근거가 판단을 바꾼 이유를 적는다.
-- electron_flow는 1단계 아실 치환과 2단계 SN2의 전자쌍·형식전하, 염기·용매 역할이다. 별도 촉매는 확인되지 않았다.
-- condition_candidates는 주경로 두 단계의 모델별 상위 3개로 총 18행이다. 대표 온도와 조건 성분 비교는 conditions 그림에서 읽는다. 점수는 같은 모델 안에서 해석한다. v2의 성분 역할은 미지정이다. FP 1위는 수율 입력 비교 기준이다. 1단계 FP 3위 물과 산 염화물의 가수분해 위험, 1위의 산 포착제 부재, Graph 2·3위의 트리에틸아민(Et₃N)·DIPEA를 염기로 해석할 때의 한계, Parrot 2·3위 동일 용매와 온도 누락을 비교한다. 2단계 FP 세 온도와 Graph 세 온도를 디에틸아민 끓는점과 대조하고 채택·보류 이유를 설명한다.
-- yields는 주경로 두 단계와 Ugi에서 반응만 입력한 경우와 조건을 넣은 경우를 한 행에 짝지은 3행이다. 기본·성분 추가는 같은 반응에 추천 성분을 넣기 전후이며, DRFP만 %이고 BERT는 Yield-BERT 원시값임을 캡션에 밝힌다. 주경로의 Parrot과 ASKCOS FP 입력은 같아서 한 행에 묶었다. 20행과 고유 입력 17종은 전체 원자료 기준이다. Ugi FP 추가 성분 부재로 해당 입력은 없다. Buchwald–Hartwig 반응군에 한정된 교안 예시의 적용 불가 이유, 실제 USPTO Yield-BERT의 역변환 정보 부재, 별도 USPTO DRFP 회귀 추정치를 구분한다. Tanimoto 구간별 오차는 비단조이며 리도카인 실측 오차는 모른다.
-- model_settings는 여섯 과학 모델의 사용 기록이다. +dirty는 작업 트리 변경 표시다. SynthEx 내부 Gemini와 보고서 작성·심사 Solar Mini 4.5 MAX의 역할을 구분한다. execution_origin에서 이번 실행과 저장 자료 재사용, 과거 별도의 독립 생성·추가 검증을 구별한다. figure_evidence와 table_evidence의 출처·범위를 대조한다. 사용자 대화나 프롬프트를 싣지 않는다.
-- phase는 FP 또는 Graph 온도에서 고체나 기체인 물질을 단계별로 선별한 5행이다. 표는 판정에 사용한 전이점과 두 조건에서의 순물질 상만 대조하고, 온도는 그림에서 읽는다. 추정값에만 *를 붙였다. 이 기호의 뜻을 캡션에 쓴다. 60.61°C에서 중간체와 리도카인 고체, 디에틸아민 끓는점 초과 5.11°C를 혼합물의 용해·휘발성 검토에 연결한다.
-- acid_base는 ΔpKa=짝산−산으로 계산한다. 문헌 비교 +3.12, Ugi O–H 두 자리 +7.493, −1.356의 방향을 해석한다.
-- harness는 과거 동일 스킬 17항목 비교다. 현 버전 재실행으로 서술하지 않는다. 전체 원고 실험과 분리한다. 내부 필드명은 독자가 이해할 설명으로 풀어 쓰며 작성 지시를 인쇄하지 않는다.
-최우선 출력 규격. caption은 번호 없이 설명만 쓴다. 본문에는 표·그림 순번을 넣지 말고 문헌 [번호]를 보존한다.
-조건 본문과 conditions 그림 캡션에서 ASKCOS FP·Graph 두 모델의 온도와 세 모델의 조건 성분 추천을 분리한다. 이번 Parrot 비교 항목은 용매다.
-paired.mae_drfp_minus_morgan_pp의 0.266%p는 생성물 기준으로 분할한 고정 검증셋에서 DRFP MAE에서 Morgan MAE를 뺀 값이다. 중앙값이 아니다. 재표본추출의 95% 구간은 0.031~0.489%p다.
-생성물 군집 재표본추출 5,000회(seed 3676)로 고정된 예측쌍을 비교했다. 재학습·실험 변동은 제외한다. 두 지문의 오차 차이가 실제 선택에 미치는 영향과 불확실성을 해석한다. 3.86%p는 반응만 입력한 두 단계의 추정값 차이다. 검증 MAE로 단계별 차이의 크기나 유의성을 판정하지 않는다.
-단일 구조에서 치환 중심의 후면은 부분적으로 보이며 주변 원자 때문에 완전히 비어 있지는 않다. 이 관찰이 치환 가설에 주는 근거와 한계를 연결한다. 에너지 범위가 극히 작은 앙상블의 상관계수로 반응성을 추정하지 않는다.
-반응명을 직접 쓰고 디에틸아민 치환의 Graph 예측 3.43°C는 저온으로 서술한다. 반복되는 한계는 관련 결과 한 곳에서만 논의한다.
+마지막으로 전체 JSON을 점검한다. title은 리도카인 유리염기의 합성 경로 예측과 반응 조건·수율 분석. refs는 원본 배열 그대로다.
+- 본문 12절 순서 summary selection methods routes mechanism conditions yields properties access harness conclusion failure_review. 표지 없이 요약으로 시작한다. 연구 방법에서 그림·표 통합 근거 목록을 안내한다. 각 논점을 2~3문장의 별개 paragraph로 나눈다. 240자가 넘는 문단을 쪼갠다.
+- 각 문헌을 실제 본문에 빠짐없이 인용한다. 구조 [1], 전통 경로 [2], 네 성분 Ugi [3], AiZynthFinder [4], SynthEx [5], ASKCOS [6], Parrot [7], Yield-BERT [8], DRFP [9, 10], PM6 O–H pKa 방법 [11], 디에틸암모늄 [12], 양성자화 리도카인 [13]. 자체 수치와 방법 인용은 구분한다.
+- 첫 전략의 곁사슬이 갖춰진 산 염화물과 문헌 두 단계의 chloroacetyl chloride를 구별한다. 아마이드 질소 전자쌍의 비편재화, SN2 이후 탈양성자화와 ΔpKa 부호를 확인한다. 검증 오차는 크고 단계별 예측 차이는 작다. W13 오답은 same_skill만 근거로 한다.
+- 그림 13종 target route alternatives stock mechanism conditions yields domain literature_yield properties access distance ensemble. 본문 표 7종 model_settings electron_flow condition_candidates yields phase acid_base harness. 각각 한 번만 사용한다. caption은 번호 없이 짧게 쓴다. 내부 식별자를 인쇄하지 않는다.
 """
 
 
@@ -186,19 +176,7 @@ if stage=='manuscript':
     task+='\n확정 표·참고문헌 URL·검증 자료\n'+packed(packet)
 task+='\n'+author_check()
 if stage=='manuscript':
-    task+='''최종 출력 점검. refs는 제공 배열과 정확히 일치시키고 [1] 접두어는 표제에 붙이지 않는다. 실제 본문 paragraph text에 대괄호 인용을 넣는다.
-필수 그림 이름 target route alternatives mechanism stock domain literature_yield access distance ensemble conditions properties yields. 표는 tables의 일곱 이름만 사용한다. conditions와 distance는 그림으로만 배치한다. 대안 5개 반응의 상위 후보 목록은 원자료에 보관한다. 패널 문자 생략. 내부 ID 금지. 전자쌍·형식전하·아마이드 환원·Tanimoto·원고·순물질 고체·시간 초과 표현을 실제 결과에 연결한다. 문헌과 SynthEx의 아마이드 형성 후 치환을 우선 검토하는 결론에 전구체와 수율 오차, 휘발성 근거를 작성한다. 모든 본문은 Solar 자신이 쓴다.
-매우 중요한 최종 점검
-1. AiZynthFinder 추출 5개는 최종 염소 치환, 세 성분 총괄식, 에스터 아마이드화, 브로민 치환, 아마이드 환원이다. 문헌의 첫 아마이드 형성이나 Ugi를 이 목록에 넣지 말 것.
-2. 동일 스킬 검토 표와 별도 문단으로 전체 논문 원고 실험을 서술한다. 과거 실험만 동일 입력 및 Solar Pro 4 MAX, OpenCode 10/10, Feynman과 Pi 각각 9/10, 두 원고에 온도 차이 57.18의 숫자 표기가 빠짐, Pi는 첫 실행 실패 후 재시도 성공. 문자열 포함과 사실 정확도를 구별한다.
-3. 모든 한계는 판단에 연결한다. ‘않는다’, ‘아니다’, ‘없다’, '못한다', ‘귀속했다’, ‘표로 제시’, '명시한다'와 같은 작성 지시·반복 면책 대신 연구 결과를 직접 진술한다. 모든 캡션은 관찰 내용만 쓴다. Ugi 69%, 66.09%, 2.91%p에는 조건 차이를 설명하고 단계 수율의 곱은 생략한다.
-4. 검증값은 DRFP MAE 20.51%p, DRFP R² 0.078, Morgan MAE 20.25%p, Morgan R² 0.105. 부트스트랩 구간은 표기할 때만 paired 자료의 반올림 수치 사용. 유사도 구간별 MAE는 정성적으로 해석한다.
-5. 구조 해석에 필요한 전하만 선별한다. 중간체와 리도카인의 차이는 디에틸아민 치환 전후에 해당한다. 앞 단계 아마이드 형성 전후로 혼동하지 않는다. 원자별 전하 전수 나열을 피한다.
-6. Tanimoto는 반드시 paragraph에서 학습 범위와 오차의 관계를 해석한다. caption에는 내부 기호와 수치 목록을 넣지 않는다. chloroacetyl chloride는 영어 원어로 쓴다. ‘귀속했다’, ‘전용하지 않’, ‘명시한다’ 등 작업 지시를 옮긴 어구를 모두 삭제한다.'''
-
     task+=MANUSCRIPT_CHECKS
-    task+='\ntitle은 다음 문구로 고정한다. 리도카인 유리염기의 합성 경로 예측과 반응 조건·수율 분석. 모든 수치는 제공 자료와 단위를 따른다. 파생값은 근거가 있는 차이만 쓴다. 전구체 부담과 수율 오차, 휘발성을 선택 이유에 연결한다. 자체 계산과 하네스 관찰은 해당 방법과 입력을 밝히고 관계없는 소프트웨어 인용을 붙이지 않는다. Parrot의 2·3위 용매 일치는 첫 단계로 한정한다. 디에틸아민의 상을 비교할 때 각 모델의 온도를 짝지어 쓴다. ΔpKa 부호의 의미를 설명한다. distance 그림 옆 본문에 3.0 Å 접근점, 제외 원자, 3.5 Å 이내 원자 수와 최근접 원자·거리, 후면 접근 해석을 연결한다. 수소를 중복 집계하지 않는다. 본문에 표의 모든 값이나 버전 번호를 나열하지 않는다.'
-    task+='\n각 절은 그림·표와 짧은 평서문으로 구성한다. alternatives 캡션에는 화면에 그린 네 대안만 쓰고 추출 총수는 본문에 둔다. PM6 O-H pKa와 [11]을 한 문장에 둔다. PM7 전하는 별도 문장으로 쓴다. DRFP MAE와 중앙값 기준 오차는 각각 이름과 수치를 짝지어 쓴다. 요약과 결론의 경로 선택과 이유가 일치하는지 확인한다.'
 
 for suffix in ('.request.json','.response.json','.json'):
     if (out/(stage+suffix)).exists():

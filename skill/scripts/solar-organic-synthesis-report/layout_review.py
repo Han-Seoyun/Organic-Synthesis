@@ -6,7 +6,9 @@ import json
 import re
 import shutil
 import subprocess
+import tempfile
 import unicodedata
+import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 
@@ -69,6 +71,72 @@ def _image_pages(pdf: Path) -> Counter:
         if match:
             pages[int(match.group(1))] += 1
     return pages
+
+
+def _figure_fit_evidence(xml: bytes, pdf_height: float, gaps: list[dict]) -> list[dict]:
+    """Prove that the next page's complete figure and first caption line cannot fit."""
+    pages = ET.fromstring(xml).findall("page")
+    evidence = []
+    for item in gaps:
+        page_number = item["page"]
+        if page_number >= len(pages):
+            continue
+        page = pages[page_number]
+        scale = float(page.get("height")) / pdf_height
+        figures = sorted(page.findall("image"), key=lambda node: float(node.get("top")))
+        if not figures:
+            continue
+        figure = figures[0]
+        top = float(figure.get("top"))
+        bottom = top + float(figure.get("height"))
+        captions = []
+        for node in page.findall("text"):
+            text = "".join(node.itertext()).strip()
+            node_top = float(node.get("top"))
+            if node_top >= bottom - 2 and text.startswith("그림"):
+                captions.append(node)
+        if not captions:
+            continue
+        caption = min(captions, key=lambda node: float(node.get("top")))
+        required = (float(caption.get("top")) + float(caption.get("height")) - top) / scale
+        available = float(item["bottom_gap_pt"])
+        evidence.append({
+            "page": page_number,
+            "next_page": page_number + 1,
+            "available_gap_pt": round(available, 1),
+            "next_figure_and_caption_pt": round(required, 1),
+            "cannot_fit": required > available,
+        })
+    return evidence
+
+
+def _unavoidable_figure_gaps(pdf: Path, gaps: list[dict]) -> list[dict]:
+    """Measure the following figure instead of assuming image-page gaps are harmless."""
+    if not gaps:
+        return []
+    info = subprocess.check_output(["pdfinfo", str(pdf)], timeout=30).decode(
+        "utf-8", errors="replace"
+    )
+    size = re.search(r"(?m)^Page size:\s+[\d.]+ x ([\d.]+) pts", info)
+    if not size:
+        return []
+    try:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as directory:
+            # pdftohtml writes extracted images beside its input even with stdout.
+            # Work from a disposable PDF copy so review never mutates the run.
+            local_pdf = Path(directory) / "layout.pdf"
+            shutil.copyfile(pdf, local_pdf)
+            xml = subprocess.check_output(
+                ["pdftohtml", "-xml", "-stdout", "-hidden", "-nodrm", "-noframes",
+                 local_pdf.name],
+                cwd=directory,
+                timeout=90,
+            )
+    except (FileNotFoundError, subprocess.CalledProcessError, subprocess.TimeoutExpired):
+        # Missing proof must never downgrade a severe gap, but it also must not
+        # abort the rest of the established layout review.
+        return []
+    return _figure_fit_evidence(xml, float(size.group(1)), gaps)
 
 
 def _caption_pages(docx: Path, pages: list[str], prefix="그림"):
@@ -228,6 +296,8 @@ def review_layout(docx: Path, pdf: Path, out: Path, metrics: dict) -> dict:
         errors.append("보고서가 최대 20쪽을 초과한다.")
     if metrics.get("title_midword"):
         errors.append("문서 제목이 단어 중간에서 분리되었다.")
+    if metrics.get("title_punctuation_start"):
+        errors.append("문서 제목의 둘째 줄이 문장부호로 시작한다.")
     if metrics.get("short_references"):
         errors.append("참고문헌만 남은 정보 밀도가 낮은 마지막 페이지가 생성되었다.")
 
@@ -236,7 +306,13 @@ def review_layout(docx: Path, pdf: Path, out: Path, metrics: dict) -> dict:
         for index, gap in enumerate(metrics.get("bottom_gap_pt", [])[:-1])
         if gap > 190
     ]
-    severe_gaps = [item for item in large_gaps if item["bottom_gap_pt"] > 260]
+    severe = [item for item in large_gaps if item["bottom_gap_pt"] > 260]
+    figure_candidates = [item for item in severe if item["page"] in images]
+    fit_evidence = _unavoidable_figure_gaps(pdf, figure_candidates)
+    unavoidable = {item["page"] for item in fit_evidence if item["cannot_fit"]}
+    # Downgrade a scientific-figure gap only after measuring that the next
+    # complete figure plus its first caption line exceeds the available space.
+    severe_gaps = [item for item in severe if item["page"] not in unavoidable]
     if severe_gaps:
         errors.append("본문 페이지에 260pt를 넘는 과도한 하단 공백이 있다.")
     elif large_gaps:
@@ -282,6 +358,7 @@ def review_layout(docx: Path, pdf: Path, out: Path, metrics: dict) -> dict:
             "pages": metrics["pages"],
             "bottom_gap_pt": metrics.get("bottom_gap_pt", []),
             "large_bottom_gaps": large_gaps,
+            "unavoidable_figure_gaps": fit_evidence,
             "empty_pages": empty_pages,
             "figure_captions": captions,
             "print_sizes": print_sizes,

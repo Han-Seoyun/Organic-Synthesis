@@ -86,6 +86,41 @@ def matches(value, raw):
         return False
 
 
+# Restrict hard failures to unambiguous, previously observed inversions.
+# Broader scientific judgments belong to the independent Solar review.
+KNOWN_INVERSIONS = (
+    (r'DRFP(?:의)?\s*검증\s*오차가\s*(?:작아|낮아)(?:서)?\s',
+     '검증 MAE는 단계별 예측 차이보다 크다. 오차와 추정치 차이의 방향을 대조한다.'),
+    (r'마지막에\s*아마이드.{0,18}만들려면[^.]{0,105}(?:chloroacetyl chloride|클로로아세틸 클로라이드)가\s*필요',
+     '마지막 아마이드화에 쓰는 산 염화물은 2-(디에틸아미노)아세틸 클로라이드다. 두 전략의 반응식을 대조한다.'),
+    (r'아마이드\s*질소는\s*카보닐\s*쪽으로\s*전자[를을]\s*끌어당',
+     '아마이드 질소 비공유 전자쌍과 카보닐 π계의 비편재화를 설명한다.'),
+    (r'Pi의?\s*치환에(?:는)?\s*앞\s*단계\s*값(?:이|을)?\s*대입',
+     'W13 동일 스킬 검토에서 Pi는 치환 온도를 맞혔다. 다른 실험의 오류를 제외한다.'),
+)
+
+
+def body_checks(blocks, errors):
+    citations={}
+    for index,block in enumerate(blocks):
+        if block['kind']!='paragraph':
+            continue
+        text=block['text']
+        for group in re.findall(r'\[(\d+(?:\s*,\s*\d+)*)\]',text):
+            for number in map(int,group.split(',')):
+                citations.setdefault(number,[]).append(index)
+        for pattern,message in KNOWN_INVERSIONS:
+            if re.search(pattern,text,re.I):
+                errors.append(f'blocks[{index}] {message}')
+    expected=set(range(1,len(REFERENCES)+1))
+    if expected-citations.keys():
+        errors.append('본문 근거 문장에 누락된 문헌 번호를 붙인다. '+', '.join(
+            f'[{n}] {REFERENCES[n-1][0][:45]}' for n in sorted(expected-citations.keys())))
+    if citations.keys()-expected:
+        errors.append('등록되지 않은 본문 인용 번호 '+str(sorted(citations.keys()-expected)))
+    return {str(k):citations[k] for k in sorted(citations)}
+
+
 def publication_checks(data, facts=None, labels=None):
     """Trace quantities to result fields. Solar separately checks attribution and meaning."""
     packet=contract(load_facts() if facts is None else facts)
@@ -113,6 +148,7 @@ def publication_checks(data, facts=None, labels=None):
             i,section=sections[name]
             if not re.search(r'아마이드.*?치환',section,re.S):
                 errors.append(f'blocks[{i}] 경로 순서 누락. '+POLICY['priority'])
+    citations=body_checks(blocks,errors)
     inventory=list(evidence_values(packet))
     trace=[]
     fields=[('title',data['title']),('running',data['running'])]
@@ -127,6 +163,6 @@ def publication_checks(data, facts=None, labels=None):
             trace.append(dict(location=where,printed=token,candidates=candidates))
     if errors:
         raise EvidenceError('\n'.join(dict.fromkeys(errors)))
-    return {'source':'evidence.json','measurements':trace,
+    return {'source':'evidence.json','measurements':trace,'body_citations':citations,
             'section_starts':{name:start for name,(start,_) in sections.items()},'figures':figures,
             'tables':[t['name'] for t in tables],'priority':POLICY['priority']}

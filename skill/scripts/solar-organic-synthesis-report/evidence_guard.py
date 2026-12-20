@@ -39,6 +39,13 @@ def digest(path):
 
 def contract(facts):
     studies={k:study_json(k+'/summary.json') for k in ('chemistry','quant','stock','ensemble','paper','holdout')}
+    # Derive the two marginal counts from the very same scatter plot population.
+    evaluation=csv_rows('inputs/drfp_yield/evaluation.csv')
+    studies['quant']['scatter_band']={
+        'source':'inputs/drfp_yield/evaluation.csv', 'n':len(evaluation),
+        'interval_pct_inclusive':[60,70],
+        **{column+'_count':sum(60<=float(row[column])<=70 for row in evaluation)
+           for column in ('observed_pct','predicted_pct')}}
     # The axial sample count and cone directions refer to different parts of the calculation.
     note=(LID/'ensemble/README.md').read_text('utf-8-sig')
     match=re.search(r'(\d+)°\s*원뿔의\s*(\d+)개\s*방향',note)
@@ -59,8 +66,11 @@ def contract(facts):
             'contract':dict(POLICY,optional=[],last_headings=['conclusion','failure_review']),
             'figure_evidence':FIGURE_MAP,'table_evidence':TABLE_MAP,'execution_origin':execution_origin(),
             'studies':studies,
+            'pathway_reactions':{
+                'selected_and_ugi':study_json('inputs/steps.json')[:3],
+                'synthex_independent':study_json('bonus/synthex/7f412cab4f722e71-comparison.json')['routes']},
             'drfp_changes_pp':yield_deltas(csv_rows('inputs/yields/summary.csv')),
-            'evidence':{k:v for k,v in facts.items() if k not in HEADERS and not k.endswith("_columns")}}
+            'evidence':{k:v for k,v in facts.items() if k not in HEADERS and not k.startswith("legacy_harness") and not k.endswith("_columns")}}
 
 
 # The semantic pass below checks paraphrases, pronouns and cross-paragraph contradictions.
@@ -413,6 +423,8 @@ def audit_prompt(manuscript,labels,facts,printed=None):
 2. conclusion. 문헌과 SynthEx 두 번째 전략에 근거한 아마이드 형성 후 친핵성 치환이 요약과 결론의 우선 경로인가? 전구체 준비 부담, 수율 예측의 불확실성과 휘발성이 선택에 미치는 핵심 판단을 확인한다. 같은 뜻의 다른 표현, 이유의 순서, 예측 차이와 검증 오차의 구별은 허용한다.
 결론(conclusion) 자체에서 우선 경로와 화학적 선정 이유를 확인한다. 뒤따르는 실패·배제·개선 결과(failure_review)는 별도로 읽고 SynthEx의 실패와 실제 후속 경로, 보류·배제 조건, 수율 적용 한계가 후속 판단과 모순되는지 확인한다. execution_origin에서 이번 실행, 저장 결과의 재사용, 과거 독립 경로 생성과 동일 검증셋 비교를 구별한다. 실행 실패를 화학적 불가능으로 쓰거나 저장된 계산을 신규 실험으로 오인해 근거가 달라진 경우 conclusion에 기록한다. 문체나 단순 표현 차이로 보류하지 않는다.
 수치와 결론의 근거를 읽을 때 figure_evidence와 실제 인쇄 패널·캡션을, table_evidence와 실제 표 및 원자료를 대조한다. 그래프의 비교군이 서로 뒤바뀌거나 문헌값과 자체 계산을 혼동한 명백한 경우는 numbers에 기록한다. 동일 검증에서 DRFP 대 중앙값과 DRFP 대 Morgan은 다른 비교다. 화학적 해석이 경로를 바꾸는 경우도 확인한다. SN2의 동시 결합 변화와 후속 탈양성자화, 아실 치환의 사면체 중간체, Ugi 비교 경로를 구분한다. 원자료 지도에 없는 소프트웨어를 실험값의 출처로 오인하지 않는다.
+요약에서 검증 오차가 작다고 방향을 뒤집지 않았는지 확인한다. DRFP의 큰 검증 오차 때문에 작은 단계 차이로 우열을 정하기 어렵다. scatter_band는 관측·예측 각각의 60~70% 포함 건수다. DRFP−Morgan이 양수면 Morgan의 오차가 더 작다. 95% 구간은 고정 예측쌍의 차이에 한정한다.
+pathway_reactions에서 첫 전략의 Et₂NCH₂COCl과 두 번째 전략 첫 단계의 ClCH₂COCl을 구분한다. 아마이드 질소 비공유 전자쌍의 비편재화, 치환 후 탈양성자화, ΔpKa=디에틸암모늄−산의 양·음 방향을 확인한다. W13 오답은 evidence.w13.same_skill.rows에서 비교한다. Pi의 온도는 맞았고 최근접 원자와 거리는 틀렸다. 17항목 검토와 전체 원고 비교의 점수를 섞지 않는다.
 문체, 용어 선택, 문단 길이, 인용 위치, 개별 단어의 동시 등장, 선택적인 수치 생략은 반려 사유에서 제외한다. 조판은 렌더링 검사에서 처리한다. 명백한 불일치만 issues에 위치, 원고 수치 또는 판단, 대조 근거를 짧게 쓴다. 통과 시 issues는 빈 배열이다.
 검사 항목
 """ + packed(CHECKS)+'\n근거\n'+packed(contract(facts))+'\n패널\n'+packed(printed or labels)+'\n귀속 재확인 참고사항. 단독 반려 근거로 사용하지 않는다.\n'+packed(figure_notes(manuscript))+'\n검사 대상\n'+packed(manuscript)

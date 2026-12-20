@@ -39,6 +39,40 @@ def sample():
 
 
 class PublicationTests(unittest.TestCase):
+    def test_reproduction_sources_and_body_citations(self):
+        from result_checks import publication_checks
+        from evidence_guard import contract
+        packet=contract(load_facts())
+        self.assertFalse(any(k.startswith('legacy_harness') for k in packet['evidence']))
+        self.assertNotIn('앞 단계 값',packet['evidence']['interpretation'])
+        route=packet['pathway_reactions']['synthex_independent'][0]['forward_steps'][0]
+        self.assertIn('CCN(CC)CC(=O)Cl',route['reaction'])
+        band=packet['studies']['quant']['scatter_band']
+        self.assertEqual((band['n'],band['observed_pct_count'],band['predicted_pct_count']),(3199,407,1721))
+        data=sample()
+        trace=publication_checks(data)
+        self.assertEqual(set(map(int,trace['body_citations'])),set(range(1,14)))
+        for b in data['blocks']:
+            if b['kind']=='paragraph':
+                b['text']=b['text'].replace('[5]','').replace('[7]','')
+        with self.assertRaisesRegex(EvidenceError,r'본문.*\[5\].*\[7\]'):
+            publication_checks(data)
+
+    def test_unambiguous_inversions_only(self):
+        from result_checks import body_checks
+        for claim in ('DRFP 검증 오차가 작아 순위를 정하기 어렵다.',
+                      '마지막에 아마이드 C–N을 만들려면 2,6-디메틸아닐린과 chloroacetyl chloride가 필요하다.',
+                      '아마이드 질소는 카보닐 쪽으로 전자를 끌어당겨 비공유쌍이 덜 드러난다.',
+                      'Pi의 치환에는 앞 단계 값이 대입되었다.'):
+            errors=[]
+            body_checks(sample()['blocks']+[dict(kind='paragraph',text=claim)],errors)
+            self.assertEqual(len(errors),1,claim)
+        errors=[]
+        body_checks(sample()['blocks']+[dict(kind='paragraph',text=(
+            'DRFP 검증 오차가 작지 않다. 검증 오차의 차이가 작아 순위를 보류했다. '
+            '첫 단계에는 chloroacetyl chloride가 필요하다.'))],errors)
+        self.assertFalse(errors)
+
     def test_trace_and_scope(self):
         from result_checks import publication_checks
         d=sample()

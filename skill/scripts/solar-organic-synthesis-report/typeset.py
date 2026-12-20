@@ -263,11 +263,17 @@ def layout_metrics(pdf, title):
     # Title height can vary across renderers. Only classify identifiable title breaks.
     key=''.join(title.split())
     split=False
+    punctuation_start=False
+    balance=0
     if len(title_lines)>1 and key.startswith(title_lines[0]):
         boundary=len(title_lines[0])
         split=boundary not in {len(''.join(title.split()[:i])) for i in range(1,len(title.split())+1)}
+        punctuation_start=any(line.startswith(('·', '•', ',', '.', '、', '。')) for line in title_lines[1:])
+        balance=max(map(len,title_lines))-min(map(len,title_lines))
     tail=len(pages)>1 and gaps[-1]>440 and any(re.match(r'^\[\d+\]',s) for s in last_lines)
-    return dict(pages=len(pages),bottom_gap_pt=gaps,title_midword=split,short_references=tail)
+    return dict(pages=len(pages),bottom_gap_pt=gaps,title_midword=split,
+                title_punctuation_start=punctuation_start,title_line_imbalance=balance,
+                short_references=tail)
 
 
 def tune(doc,variant):
@@ -279,13 +285,20 @@ def tune(doc,variant):
             for cell in row.cells:
                 for p in cell.paragraphs:
                     p.paragraph_format.space_before=p.paragraph_format.space_after=Pt(3)
-    if variant in (2,3):
+    if variant in (2,3,4):
         # Reflow whitespace first. A shrunken bitmap also shrinks its title.
         for p in doc.paragraphs:
             if p.style.name in ("Normal","Caption") and p.text:
-                p.paragraph_format.space_after=Pt(4 if variant==2 else 3)
-                if variant==3:
+                p.paragraph_format.space_after=Pt({2:4,3:3,4:2}[variant])
+                if variant in (3,4):
                     p.paragraph_format.space_before=Pt(1)
+                if variant==4 and p.style.name=='Normal':
+                    p.paragraph_format.line_spacing=Pt(14)
+    if variant==4:
+        for p in doc.paragraphs:
+            if p.text.startswith('['):
+                p.paragraph_format.line_spacing=Pt(10.5)
+                p.paragraph_format.space_before=p.paragraph_format.space_after=Pt(0)
 
 
 def save_checked(doc,out,*,optimize=False):
@@ -297,13 +310,15 @@ def save_checked(doc,out,*,optimize=False):
         source=io.BytesIO()
         doc.save(source)
         candidates=[]
-        for variant in range(4 if optimize else 1):
+        for variant in range(5 if optimize else 1):
             current=Document(io.BytesIO(source.getvalue()))
             tune(current,variant)
-            if variant and candidates[0][2]['title_midword']:
+            if variant and (candidates[0][2]['title_midword'] or
+                            candidates[0][2]['title_punctuation_start'] or
+                            candidates[0][2]['title_line_imbalance']>12):
                 title=current.paragraphs[0]
                 # Adjust only line width, never insert or remove manuscript characters.
-                title.paragraph_format.right_indent=Cm(1.4 if variant==1 else 2.7)
+                title.paragraph_format.right_indent=Cm(1 if variant==1 else 2.7)
             draft=work/f'layout-{variant}.docx'
             current.save(draft)
             subprocess.run([office,'-env:UserInstallation='+(work/'profile').as_uri(),
@@ -320,6 +335,7 @@ def save_checked(doc,out,*,optimize=False):
                 raise ValueError('Conflicting PDF page counts')
             excessive=sum(max(0,x-155) for x in stats['bottom_gap_pt'][:-1])
             score=(pages>20, stats['short_references'], stats['title_midword'],
+                   stats['title_punctuation_start'], stats['title_line_imbalance'],
                    any(x>260 for x in stats['bottom_gap_pt'][:-1]), excessive, variant)
             candidates.append((score,draft,stats))
             if not any(score[:-1]):

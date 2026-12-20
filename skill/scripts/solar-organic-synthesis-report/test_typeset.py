@@ -50,6 +50,34 @@ class LayoutTest(unittest.TestCase):
         self.assertTrue(all(p.paragraph_format.line_spacing==Pt(12)
                             for p in doc.paragraphs if p.text.startswith('[')))
 
+    def test_title_layout_rejects_punctuation_start_and_prefers_balance(self):
+        from typeset import layout_metrics
+        import json
+        with TemporaryDirectory() as tmp:
+            out=Path(tmp)
+            data=fixture(1,1)
+            data['title']='리도카인 유리염기의 합성 경로 예측과 반응 조건·수율 분석'
+            save_checked(compose(out,data,{}),out,optimize=True)
+            trace=json.loads((out/'layout_checks.json').read_text('utf8'))
+            chosen=trace['candidates'][trace['selected']]
+            self.assertFalse(chosen['title_midword'])
+            self.assertFalse(chosen['title_punctuation_start'])
+            self.assertLessEqual(chosen['title_line_imbalance'],12)
+
+    def test_figure_gap_is_downgraded_only_with_measured_nonfit(self):
+        from layout_review import _figure_fit_evidence
+        xml='''<pdf2xml><page number="1" height="1260" width="890" />
+        <page number="2" height="1260" width="890">
+          <image top="79" left="97" width="723" height="497" />
+          <text top="579" left="86" width="477" height="21">그림 3. 시험</text>
+        </page></pdf2xml>'''.encode()
+        measured=_figure_fit_evidence(xml,840,[{'page':1,'bottom_gap_pt':344.9}])
+        self.assertEqual(len(measured),1)
+        self.assertEqual(measured[0]['next_figure_and_caption_pt'],347.3)
+        self.assertTrue(measured[0]['cannot_fit'])
+        fits=_figure_fit_evidence(xml,840,[{'page':1,'bottom_gap_pt':350.0}])
+        self.assertFalse(fits[0]['cannot_fit'])
+
     def test_known_tables_use_readable_widths_and_long_table_can_split(self):
         a=fixture(1,1)
         rows=[['반응','입력','DRFP (%)','Yield-BERT (raw)']]

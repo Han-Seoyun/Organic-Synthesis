@@ -8,8 +8,8 @@
 |---|---|---|
 | 표적 구조 | [1] [PubChem](https://pubchem.ncbi.nlm.nih.gov/compound/3676) · [정방향 입력](lidocaine/inputs/steps.json) | 유리염기의 두 질소와 형성 결합을 구분한다. |
 | 전통 2단계 경로 | [2] [Fitzpatrick 등, 그림 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC6391944/) | 기존 85%, 90%는 이 논문이 재인용한 전체 수율이다. |
-| Ugi의 네 성분과 분리수율 | [3] [Cerra 등, Scheme 5](https://pubs.rsc.org/en/content/articlehtml/2023/re/d2re00454b) | 69%의 실험 조건과 계산 입력이 다르다. 두 단계 경로를 뒷받침하는 문헌으로 돌리지 않는다. |
-| 모델의 방법과 실행 | [4]~[10] [저장소·실행 방법](solar-organic-synthesis-report/references/models.md) · [실행 기록](lidocaine/inputs/run_manifest.json) | 알고리즘 출처와 기존 학습·평가 결과를 다른 문장에 둔다. |
+| Ugi의 네 성분과 분리수율 | [3] [Cerra 등, Scheme 5](https://pubs.rsc.org/en/content/articlehtml/2023/re/d2re00454b) | CHCl₃에서 80 °C, 체류 66분, 자동 플래시 크로마토그래피 후 분리수율 69%다. [계산 입력 대조](lidocaine/quant/summary.json)와 비교한다. 두 단계 경로를 뒷받침하는 문헌으로 돌리지 않는다. |
+| 모델의 방법과 실행 | [4]~[10] [저장소·실행 방법](solar-organic-synthesis-report/references/models.md) · [실행 기록](lidocaine/inputs/run_manifest.json) | AiZynthFinder [4], SynthEx [5], ASKCOS [6], Parrot [7], Yield-BERT [8], DRFP [9, 10]을 해당 방법에 붙인다. 자체 성능과 구별한다. |
 | O–H pKa | [11] [MOPAC PM6 방법](https://openmopac.net/Manual/pka.html) · [계산 기록](lidocaine/bonus/mopac/acid_base/summary.json) | PM6 방법과 수소결합 영향에만 인용한다. |
 | 디에틸암모늄과 양성자화 리도카인 | [12] [OpenStax 표 24.1](https://openstax.org/books/organic-chemistry/pages/24-3-basicity-of-amines) · [13] [FDA 6쪽](https://www.accessdata.fda.gov/drugsatfda_docs/label/2012/021451s008lbl.pdf) | 각각 10.98과 7.86이다. 수용액의 산성도 경향으로 한정한다. |
 
@@ -35,5 +35,7 @@
 `sources.json`은 이번 재현에서 확인한 파일과 해시다. `evidence.json`의 표·원자료 요약을 `manuscript.json`과 대조한다. `solar_run.jsonl`과 `audit.json`에서 작성자 및 판정을 확인한다. 문체 진단은 `style_notes.json`, 조판 결과는 `review.json`과 `layout_checks.json`에서 확인한다. 근거가 다르거나 빠지면 원고의 숫자를 임의로 정정하지 않는다.
 
 ## 그림 출처와 해석
+
+[그림·표 통합 근거 목록](visual-sources.md)은 인쇄 항목별 근거다. 연구 방법에 이 목록의 위치와 용도를 한 문장으로 알린다. [검증 산점도 원자료](lidocaine/inputs/drfp_yield/evaluation.csv)에서 관측값과 예측값을 각각 60% 이상 70% 이하로 집계한 항목이 scatter_band다. 같은 구간의 빈도와 양 극단의 경향을 해석한다.
 
 [그림별 출처 지도](../assets/figure-evidence.json)는 실제 그림 13종에 해당하는 파일을 연결한다. related_refs는 관련 문헌의 번호이며 자체 계산의 출처 번호가 아니다. EPI Suite 물성·PM7·Discovery Studio·RDKit 결과는 자체 분석으로 밝힌다. [6]은 ASKCOS의 온도, [8]은 Yield-BERT, [9, 10]은 DRFP 방법에 대응한다. 문헌 수율에 [2, 3]을 연결하고 직접 계산한 수율을 문헌 실험으로 표현하지 않는다.

@@ -137,7 +137,7 @@ _LIMIT_ENDING = re.compile(
     r'검증하지 않는다|단정하지 않는다)\s*[.!?。]?$'
 )
 _GENERIC_CAPTION_ENDING = re.compile(r'(?:보여\s*준다|정리한다|표시한다)\s*[.!?。]?$')
-_SENTENCE = re.compile(r'[^.!?。\n]+[.!?。]?')
+_SENTENCE = re.compile(r'.+?(?:[.!?。](?=\s|$)|$)',re.M)
 
 
 def _manuscript_parts(manuscript):
@@ -195,9 +195,12 @@ def style_notes(manuscript):
     """
     paragraphs,captions=_manuscript_parts(manuscript)
     notes=figure_notes(manuscript)
-    long_paragraphs=[i+1 for i,text in enumerate(paragraphs) if len(text)>520]
+    long_paragraphs=[i+1 for i,text in enumerate(paragraphs) if len(text)>240]
     if long_paragraphs:
         notes.append('긴 본문 문단을 논점 전환에서 나눈다: '+', '.join(map(str,long_paragraphs)))
+    if (any(b.get('id')=='methods' for b in manuscript.get('blocks',[]) if isinstance(b,dict))
+            and not any('그림·표 통합 근거 목록' in text for text in paragraphs)):
+        notes.append('연구 방법에 과목 스킬의 그림·표 통합 근거 목록을 한 문장으로 안내한다.')
     long_sentences=[]
     negative_endings=[]
     for paragraph_no,text in enumerate(paragraphs,1):
@@ -238,6 +241,15 @@ def style_notes(manuscript):
             hits=sum(bool(re.search(expr,s,re.I)) for s in sentences)
             if hits>1:
                 notes.append(f'{index}절 같은 한계형 서술 반복 {label} {hits}회. 절 본문 한 곳에서 설명한다.')
+    closing=False
+    for block in manuscript.get('blocks',[]):
+        if not isinstance(block,dict):
+            continue
+        if block.get('kind')=='heading':
+            closing=block.get('id') in ('conclusion','failure_review')
+        elif closing and block.get('kind')=='paragraph' and len(re.findall(r'\d+\.\d+',str(block.get('text',''))))>=3:
+            notes.append('마지막 두 절의 수치 나열을 줄이고 선택 이유와 후속 조치를 분리한다.')
+            break
     return notes
 
 
