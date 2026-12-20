@@ -9,6 +9,7 @@ from docx.oxml.ns import qn
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
 
 from docx.enum.section import WD_ORIENT
+from docx.enum.text import WD_ALIGN_PARAGRAPH
 
 from figure_style import WIDTH_CM
 
@@ -196,6 +197,11 @@ def compose(out,a,layout):
         t.rows[0]._tr.get_or_add_trPr().append(elem('tblHeader'))
 
     head(a['title'],title=True)
+    # Keep student details local to the title block, outside the model input.
+    student=fmt(d.add_paragraph(style='No Spacing'),12,0,0)
+    student.alignment=WD_ALIGN_PARAGRAPH.LEFT
+    student.paragraph_format.keep_with_next=True
+    style(student.add_run('20251261 한서윤'),11,navy)
     sequence={'figure':0,'table':0}
     for index,b in enumerate(a['blocks']):
         if b['kind'] in sequence:

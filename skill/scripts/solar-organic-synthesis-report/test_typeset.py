@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from docx.shared import Pt
+from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
 from typeset import compose, save_checked
 from layout_review import review_layout
@@ -39,6 +40,15 @@ class LayoutTest(unittest.TestCase):
         title=next(p for p in doc.paragraphs if p.style.name=='Title')
         self.assertEqual(title.text,a['title'])
         self.assertEqual(title.runs[0].font.size,Pt(22))
+        self.assertEqual([p.text for p in doc.paragraphs[:3]],
+                         [a['title'],'20251261 한서윤',a['blocks'][0]['text']])
+        self.assertEqual(sum('20251261' in p.text for p in doc.paragraphs),1)
+        self.assertEqual(doc.paragraphs[1].runs[0].font.size,Pt(11))
+        self.assertEqual(doc.paragraphs[1].alignment,WD_ALIGN_PARAGRAPH.LEFT)
+        self.assertTrue(doc.paragraphs[1].paragraph_format.keep_with_next)
+        from solar_profile import course_rules
+        for labels in (True,False):
+            self.assertNotIn('20251261',course_rules(labels=labels))
         spacing=title.runs[0]._r.rPr.find(qn('w:spacing'))
         self.assertEqual(spacing.get(qn('w:val')),'-2')
         table=doc.tables[0]
