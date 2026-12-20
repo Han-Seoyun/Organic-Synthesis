@@ -72,7 +72,8 @@ Solar 작성 실행은 `solar_draft.py RUN labels4` → `draft_figures.py RUN` �
 - AiZynthFinder 최종 치환 단계와 SynthEx 전체 두 단계 경로의 일치 범위를 구분하고, SynthEx 과거 검증과 최신 `origin: generated` 실행을 분리함
 - Ugi 반응 성분이 고정 reaction SMILES와 일치하고, 그림 패널·캡션·본문 설명이 같은 경로와 실행을 가리킴
 - 참고문헌은 PubChem, 두 문헌과 여섯 모델 저장소의 검증된 URL 9개를 정해진 순서로 사용하고 관련 본문 인용에 연결함. 추가 분석의 추정 URL은 만들지 않음
-- 마지막 절 제목 id가 `conclusion`이고 결론의 모델 귀속·수치·실패·선택 근거를 원자료에서 역추적할 수 있음
+- 결론(conclusion)에서 우선 경로와 대안의 화학적 차이를 확인하고, 바로 뒤의 실패·배제·개선 결과(failure_review)에서 SynthEx 시도, 조건 후보 배제, 수율 모델의 한계를 후속 판단에 연결했는지 확인한다. 그 다음은 참고문헌이다.
+- [그림·표 통합 근거 목록](../visual-sources.md)과 새 실행의 visual_sources.json에서 실제 번호와 캡션을 대조한다. 모델 설정표의 과거 실행과 이번 작성 작업, 과거 독립 생성과 동일 검증셋 비교를 구분한다.
 - AI 예측, 문헌값, 실측값이 구분됨
 - 도구 실패/미실행과 적용 범위 밖 결과가 빠지지 않음
 - 그림과 표가 중복되지 않고 렌더 시 읽을 수 있음

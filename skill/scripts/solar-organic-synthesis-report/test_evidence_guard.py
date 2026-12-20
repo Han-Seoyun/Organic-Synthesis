@@ -3,7 +3,7 @@ import copy
 from pathlib import Path
 import unittest
 
-from evidence_guard import (REFERENCES, HEADERS, URLS, CHECKS, EvidenceError, load_facts,
+from evidence_guard import (REFERENCES, URLS, CHECKS, EvidenceError, load_facts,
                             validate_manuscript, check_review, check_claims)
 
 
@@ -22,20 +22,103 @@ def sample():
         {'kind':'paragraph','text':'동일 스킬 각 1회 정보 추출 및 검토. OpenCode, Pi, Feynman. Ugi PM6 pKa 3.487, 12.336 [11]. 디에틸암모늄 10.98 [12], 리도카인 7.86 [13]. 차이 3.12, 7.493, −1.356. 접근점 3.5 Å 이내 3개, 산소 2.326 Å.'},
     ]
     for i,(name,caption) in enumerate(zip(
-            ('target','route','alternatives','sx','conditions','yields','properties','access'),
-            ('리도카인','문헌','대안','SynthEx 첫 전략의 아마이드 형성','Parrot 용매','예측 수율','물성','입체 구조')),1):
+            ('target','route','alternatives','conditions','yields','properties','access'),
+            ('리도카인','문헌','대안','Parrot 용매','예측 수율','물성','입체 구조')),1):
         blocks.append(dict(kind='figure',name=name,caption=f'그림 {i}. {caption}'))
-    for i,name in enumerate(['domain','mechanism','literature_yield','ensemble','stock','distance'],9):
+    for i,name in enumerate(['domain','mechanism','literature_yield','ensemble','stock','distance'],8):
         blocks.append(dict(kind='figure',name=name,caption=f'그림 {i}. 자료'))
-    for i,(name,head) in enumerate(HEADERS.items(),1):
-        blocks.append(dict(kind='table',name=name,caption=f'표 {i}. 자료',rows=[head]+facts[name]))
-    from course_tables import tables
-    for i,name in enumerate(sorted(tables(facts).keys()-HEADERS.keys()),4):
-        blocks.append(dict(kind='table',name=name,caption=f'표 {i}. 자료'+(' (* 추정값)' if name=='phase' else '')))
+    from course_tables import tables, report_tables
+    for i,(name,rows) in enumerate(report_tables(tables(facts)).items(),1):
+        blocks.append(dict(kind='table',name=name,caption=f'표 {i}. 자료'+(' (* 추정값)' if name=='phase' else ''),rows=rows))
     blocks.extend([dict(kind='heading',id='conclusion',text='결론'),
                    dict(kind='paragraph',text='문헌과 SynthEx가 지지한 아마이드 형성 후 치환을 우선 검토. 전구체 부담, 수율 오차, 휘발성.')])
-    return dict(title='시험',running='시험',blocks=blocks,refheading='참고문헌',
+    blocks.extend([dict(kind='heading',id='failure_review',text='실패·배제·개선 결과'),
+                   dict(kind='paragraph',text='SynthEx 시간 초과 전략 제외. 조건 후보의 가수분해 점검. 수율 원시값은 비교에서 제외.')])
+    return dict(title='리도카인 유리염기의 합성 경로 예측과 반응 조건·수율 분석',running='시험',blocks=blocks,refheading='참고문헌',
                 refs=copy.deepcopy(REFERENCES))
+
+
+class PublicationTests(unittest.TestCase):
+    def test_trace_and_scope(self):
+        from result_checks import publication_checks
+        d=sample()
+        d['blocks'][3]['text']+=' 중앙값 기준 21.60%p와 DRFP MAE 20.51%p, Graph 3.43°C. PM7 전하 −0.555 e.'
+        trace=publication_checks(d)
+        self.assertTrue(all(row['candidates'] for row in trace['measurements']))
+        self.assertIn('21.60%p',[row['printed'] for row in trace['measurements']])
+        for value in ('91.8765°C','−0.555142 e','3,188건'):
+            with self.subTest(value=value),self.assertRaises(EvidenceError):
+                publication_checks(d,labels={'test':[value]})
+
+    def test_changes_use_unrounded_yield_predictions(self):
+        from result_checks import publication_checks
+        from evidence_guard import contract
+        changes=contract(load_facts())["drfp_changes_pp"]
+        self.assertEqual(len(changes),13)
+        self.assertNotIn("U1/askcos_fp_selected",changes)
+        self.assertEqual(round(changes["A4/askcos_fp_selected"],2),2.04)
+        d=sample()
+        d["blocks"][3]["text"]+=" 브로민화물 치환의 FP 성분 추가 변화는 +2.04%p다."
+        trace=publication_checks(d)
+        self.assertTrue(any('/drfp_changes_pp/A4/askcos_fp_selected' in row['candidates']
+                            for row in trace['measurements'] if row['printed']=='+2.04%p'))
+
+    def test_cone_and_axis_are_distinct(self):
+        import csv
+        from evidence_guard import contract, LID, audit_prompt
+        from result_checks import publication_checks
+        facts=load_facts()
+        ensemble=contract(facts)['studies']['ensemble']
+        method=ensemble['method']
+        n=method['cone']['directions']
+        self.assertEqual((method['sample_count'],n),(61,1+4*len(range(0,360,15))))
+        with (LID/'ensemble/conformers.csv').open(encoding='utf-8-sig',newline='') as f:
+            values=[float(row['cone_open_fraction'])*n for row in csv.DictReader(f)]
+        self.assertEqual(len(values),method['converged_conformers'])
+        self.assertTrue(all(abs(x-round(x))<1e-8 for x in values))
+        d=sample()
+        d['blocks'][3]['text']+=' 축 61개와 40도 원뿔 97방향.'
+        trace=publication_checks(d)
+        self.assertIn('40도',[t['printed'] for t in trace['measurements']])
+        self.assertIn('/studies/ensemble/method/cone/directions',
+                      next(t['candidates'] for t in trace['measurements'] if t['printed']=='97방향'))
+        self.assertIn('"directions":97',audit_prompt(d,{},facts).split('검사 대상')[0])
+        d['blocks'][3]['text']+=' 원뿔 938방향.'
+        with self.assertRaises(EvidenceError):
+            publication_checks(d)
+
+    def test_structure_and_priority(self):
+        from result_checks import publication_checks
+        for kind in ('table','figure'):
+            d=sample()
+            d['blocks'].remove(next(b for b in d['blocks'] if b['kind']==kind))
+            with self.assertRaises(EvidenceError):
+                publication_checks(d)
+        d=sample()
+        d['blocks'][-3]['text']='Ugi를 우선한다.'
+        with self.assertRaises(EvidenceError):
+            publication_checks(d)
+
+
+    def test_failure_review_does_not_replace_the_conclusion(self):
+        from result_checks import publication_checks
+        document=sample()
+        starts=publication_checks(document)['section_starts']
+        self.assertLess(starts['conclusion'],starts['failure_review'])
+        for case in ('missing','empty','order','echo','conditions','yield','synthex'):
+            data=copy.deepcopy(document)
+            blocks=data['blocks']
+            if case=='missing': del blocks[-2:]
+            if case=='empty': blocks.pop()
+            if case=='order': blocks[-4:]=blocks[-2:]+blocks[-4:-2]
+            if case=='echo':
+                blocks[-1]['text']+=blocks[-3]['text']
+                blocks[-3]['text']='다른 경로를 우선 검토한다.'
+            if case=='conditions': blocks[-1]['text']='SynthEx 실행 실패. 수율 해석 보류.'
+            if case=='yield': blocks[-1]['text']='SynthEx 시간 초과. 조건 후보 보류.'
+            if case=='synthex': blocks[-1]['text']='조건 후보와 수율 검토.'
+            with self.subTest(case=case), self.assertRaises(EvidenceError):
+                publication_checks(data)
 
 
 class GuardTests(unittest.TestCase):
@@ -162,8 +245,11 @@ class GuardTests(unittest.TestCase):
     def test_contract(self):
         base=sample()
         validate_manuscript(base)
-        for name in HEADERS:
-            for col in range(len(HEADERS[name])):
+        for block in base['blocks']:
+            if block['kind']!='table':
+                continue
+            name=block['name']
+            for col in range(len(block['rows'][0])):
                 data=copy.deepcopy(base)
                 row=next(b for b in data['blocks'] if b['kind']=='table' and b.get('name')==name)['rows'][1]
                 row[col]='잘못된 값'
@@ -173,8 +259,8 @@ class GuardTests(unittest.TestCase):
             data=copy.deepcopy(base)
             blocks=data['blocks']
             if failure=='caption':
-                next(b for b in blocks if b.get('name')=='sx')['caption']='그림 4. 두 단계 경로를 함께 제시한다.'
-            if failure=='conclusion': blocks[-1]['text']='아마이드 환원를 우선한다.'
+                next(b for b in blocks if b.get('name')=='alternatives')['caption']='그림 3. 다섯 경로의 구조'
+            if failure=='conclusion': blocks[-3]['text']='아마이드 환원를 우선한다.'
             if failure=='orphan': blocks[3]['text']=blocks[3]['text'].replace('[1]','')
             if failure=='source': data['refs'][0][1]='https://example.org'
             if failure=='contradiction': blocks[-1]['text']+=' AiZynthFinder도 두 단계 모두 일치한다.'

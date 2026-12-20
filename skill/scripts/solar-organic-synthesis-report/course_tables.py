@@ -26,6 +26,17 @@ def csv_rows(name):
         return list(csv.DictReader(stream))
 
 
+def yield_deltas(rows):
+    """Percentage-point changes from the unrounded predictions used in the plot."""
+    from decimal import Decimal
+    values = {(r["step_id"], r["condition_source"]): Decimal(r["drfp_predicted_yield_pct"])
+              for r in rows}
+    if len(values) != len(rows):
+        raise ValueError("Duplicate yield input")
+    return {f"{step}/{source}": float(value - values[step, "baseline"])
+            for (step, source), value in values.items() if source != "baseline"}
+
+
 def electron_rows():
     """W9-2. Compact atom/arrow notation keyed to the verified main route."""
     main = read("inputs/run_manifest.json")["route_map"]["traditional"]
@@ -42,14 +53,14 @@ def electron_rows():
         raise ValueError("Missing alternative mechanism evidence")
     return [
         ["단계","작용기·결합 변화","전자쌍의 출발 → 도착","형식전하 변화","시약·용매 역할"],
-        ["1단계\n아실 치환","산 염화물 → 아마이드\n아실 C–N 형성, 아실 C–Cl 절단",
-         "아닐린 N 비공유쌍 → 카보닐 C\nC=O π → O\nO 비공유쌍 → C=O 재형성\nC–Cl → Cl\n염기 → H, N–H → N",
-         "사면체 N⁺·O⁻ → O 중성화 및 Cl⁻ 이탈 → N 중성화",
-         "아닐린 유도체는 친핵체, 산 염화물은 친전자체. DCM은 매질. 산 포착 염기는 별도 검토"],
-        ["2단계\nSN2","알킬 염화물 → 3차 아민\nCH₂–N 형성, CH₂–Cl 절단",
-         "디에틸아민 N 비공유쌍 → CH₂ 후면\n동시에 C–Cl → Cl\n염기 → H, N–H → N",
-         "암모늄 N⁺ 및 Cl⁻ → 탈양성자화로 중성 아민",
-         "디에틸아민은 친핵체, 과량이면 염기 후보. EtOH는 양성자성 매질 후보"],
+        ["1단계\n아실 치환","산 염화물\n→ 아마이드\n아실 C–N 형성\n아실 C–Cl 절단",
+         "아닐린 N 비공유쌍\n→ 카보닐 C\nC=O π → O\nO 비공유쌍 → C=O\n아실 C–Cl → Cl\n염기 비공유쌍 → H\nN–H → N",
+         "사면체 N⁺/O⁻\n→ O 중성화\n및 Cl⁻ 이탈\n→ N 중성화\n염기 양성자화",
+         "아닐린계 친핵체\n산 염화물은\n친전자체\nDCM은 매질 후보\n산 포착 염기는\n별도 검토"],
+        ["2단계\nSN2","알킬 염화물\n→ 3차 아민\nCH₂–N 형성\nCH₂–Cl 절단",
+         "디에틸아민 N 비공유쌍\n→ CH₂ 후면\n동시에 C–Cl → Cl\n염기 비공유쌍 → H\nN–H → N",
+         "암모늄 N⁺, Cl⁻\n→ 양성자 전달\n아민 중성화\n염기 양성자화",
+         "디에틸아민은\n친핵체, 과량이면\n염기 후보\nEtOH는 양성자성\n매질 후보"],
         ["Ugi","이미늄 형성 후 C–C 결합 형성, 아마이드 생성",
          "아민 N → 알데하이드 C\n이소시아나이드 C → 이미늄 C\n카복실레이트 O → 니트릴륨 C",
          "이소시아나이드 N⁺/C⁻는 공명 표기. 이미늄·니트릴륨은 추정 중간체",
@@ -141,6 +152,61 @@ def tables(facts):
     return bundle
 
 
+def _report_yields(rows):
+    """Keep the two chosen steps and the Ugi comparison, merging identical inputs only."""
+    from evidence_data import DISPLAY, YIELD_SOURCES
+    by_input = {(r["step_id"], r["condition_source"]): r["reaction"]
+                for r in csv_rows("inputs/yields/summary.csv")}
+    by_label = {(r[0],r[1]):r for r in rows[1:]}
+    selected = [["반응","추가 성분 출처","DRFP (%)\n기본","DRFP (%)\n성분 추가",
+                 "BERT 원시\n기본","BERT 원시\n성분 추가"]]
+    for step in ("S1","S2","U1"):
+        name = DISPLAY[step]
+        baseline = by_label[name,YIELD_SOURCES["baseline"][0]]
+        parrot = by_label[name,YIELD_SOURCES["parrot_top1"][0]]
+        if step != "U1":
+            fp = by_label[name,YIELD_SOURCES["askcos_fp_selected"][0]]
+            if (by_input[step,"parrot_top1"] != by_input[step,"askcos_fp_selected"]
+                    or parrot[2:] != fp[2:]):
+                raise ValueError("Cannot merge distinct condition inputs or predictions: "+step)
+        selected.append([name,"Parrot" if step == "U1" else "Parrot · FP",
+                         baseline[2],parrot[2],baseline[3],parrot[3]])
+    return selected
+
+
+def _report_phases(rows):
+    """Pair FP/Graph for a given step and substance, retaining solid or gas flags."""
+    paired = {}
+    for tag,name,cas,mp,bp,temp,phase in rows[1:]:
+        step,model = tag.split()
+        paired.setdefault((step,name,cas,mp,bp),{})[model]=(temp,phase)
+    selected = [["단계","물질","판단 기준 (°C)","FP 순물질 상","Graph 순물질 상"]]
+    for (step,name,_,mp,bp),values in paired.items():
+        if all(phase=="액체" for _,phase in values.values()):
+            continue
+        phases = [values[m][1] for m in ("FP","Graph")]
+        thresholds = []
+        if "고체" in phases:
+            thresholds.append("녹는점 "+mp)
+        if "기체" in phases:
+            thresholds.append("끓는점 "+bp)
+        selected.append([step,name," / ".join(thresholds),*phases])
+    return selected
+
+
+def report_tables(source):
+    """The DOCX selection is independent of the full ten-table evidence export."""
+    return {
+        "electron_flow":source["electron_flow"][:3],
+        "condition_candidates":source["condition_candidates"],
+        "yields":_report_yields(source["yields"]),
+        "model_settings":source["model_settings"],
+        "harness":source["harness"],
+        "phase":_report_phases(source["phase"]),
+        "acid_base":source["acid_base"],
+    }
+
+
 def materialize(data,source):
     """Resolve named table references on a copy for audit and typesetting alike."""
     blocks = []
@@ -185,6 +251,8 @@ def export_evidence(out,facts):
                  "yieldbert_applicable_as_yield_prediction":False,
                  "drfp_extratrees_estimate_pct":float(r["drfp_predicted_yield_pct"]),
                  "measured_yield_pct":None} for r in csv_rows("inputs/yields/summary.csv")]})
+    from report_sources import catalogue
+    save("visual_sources.json",catalogue())
     save("manifest.json",{"target":facts["target"],"mode":"offline evidence replay",
           "source_root":"skill/references/lidocaine","candidate_records":len(candidates),
           "files":{f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(folder.iterdir())}})

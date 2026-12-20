@@ -67,7 +67,8 @@ class LayoutTest(unittest.TestCase):
         self.assertFalse(table.rows[2].cells[0].paragraphs[0].paragraph_format.keep_with_next)
 
     def test_caption_order_and_highlights(self):
-        from evidence_guard import HEADERS,load_facts
+        from evidence_guard import load_facts
+        from course_tables import report_tables,tables
         from PIL import Image
         with TemporaryDirectory() as tmp:
             root=Path(tmp)
@@ -75,21 +76,21 @@ class LayoutTest(unittest.TestCase):
             Image.new('RGB',(400,100),'white').save(root/'figures/target.png')
             a=fixture(1,1)
             a['blocks'].append(dict(kind='figure',name='target',caption='그림 1. 구조'))
-            facts=load_facts()
-            for i,name in enumerate(('conditions','yields','harness'),1):
-                a['blocks'].append(dict(kind='table',name=name,caption=f'표 {i}. 결과',rows=[HEADERS[name]]+facts[name]))
+            data=report_tables(tables(load_facts()))
+            for i,name in enumerate(('condition_candidates','yields','harness'),1):
+                a['blocks'].append(dict(kind='table',name=name,caption=f'표 {i}. 결과',rows=data[name]))
             doc=compose(root,a,{})
             captions=[p for p in doc.paragraphs if p.style.name=='Caption']
             self.assertEqual(len(captions),4)
             for i,p in enumerate(captions):
                 self.assertEqual(p.alignment,1)
-                self.assertEqual(p.runs[0].font.size,Pt(10))
+                self.assertEqual(p.runs[0].font.size,Pt(10 if i else 11))
                 if i:self.assertEqual(p._p.getprevious().tag,qn('w:tbl'))
                 else:self.assertTrue(p._p.getprevious().xpath('.//w:drawing'))
             for t,b in zip(doc.tables,a['blocks'][-3:]):
                 self.assertEqual([[c.text for c in row.cells] for row in t.rows],b['rows'])
                 red=[r.text for row in t.rows for c in row.cells for r in c.paragraphs[0].runs if str(r.font.color.rgb)=='B32025' and r.bold]
-                self.assertEqual(red,{'conditions':['60.61','3.43'],'yields':['57.31','69.10'],'harness':['14/17','13/17','16/17']}[b['name']])
+                self.assertEqual(red,{'condition_candidates':[],'yields':[],'harness':['14/17','13/17','16/17']}[b['name']])
 
     def test_short_references_trigger_layout_retry(self):
         import json
@@ -144,7 +145,12 @@ class LayoutTest(unittest.TestCase):
             data['blocks'].append(dict(kind='figure',name='ensemble',caption='앙상블 시험'))
             doc=compose(out,data,{})
             self.assertEqual(doc.core_properties.author,'Upstage Solar Mini 4.5')
-            self.assertAlmostEqual(doc.inline_shapes[0].width.cm,17.1,places=1)
+            from typeset import tune
+            for variant in range(4):
+                tune(doc,variant)
+                self.assertAlmostEqual(doc.inline_shapes[0].width.cm,17,places=2)
+            with self.assertRaisesRegex(ValueError, '17 cm'):
+                compose(out,data,{'width_cm':{'ensemble':14.4}})
 
     def test_render_boundary(self):
         with TemporaryDirectory() as tmp:

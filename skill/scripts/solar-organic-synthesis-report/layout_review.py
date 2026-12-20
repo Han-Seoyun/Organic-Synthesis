@@ -96,7 +96,14 @@ def _wrapped_last_row(pdf, page_number, table, caption):
     tree=ET.fromstring(raw).find(".//{*}page")
     if tree is None:
         return False
-    words=sorted(tree.findall(".//{*}word"),key=lambda w:(round(float(w.get("yMin"))),float(w.get("xMin"))))
+    # Korean and Latin runs share a baseline but their top edges differ by ~4 pt.
+    # Sort within each line by x so a wrapped word such as 탈양성자/화로 stays whole.
+    lines=[]
+    for word in sorted(tree.findall(".//{*}word"),key=lambda w:float(w.get("yMax"))):
+        if not lines or float(word.get("yMax"))-float(lines[-1][0].get("yMax"))>1.5:
+            lines.append([])
+        lines[-1].append(word)
+    words=[word for line in lines for word in sorted(line,key=lambda w:float(w.get("xMin")))]
     stream=""
     offsets=[]
     for w in words:
@@ -118,6 +125,51 @@ def _wrapped_last_row(pdf, page_number, table, caption):
     return True
 
 
+def check_print_sizes(document, record, errors):
+    """Bind each Word picture to its rendered bytes and verify physical scale."""
+    sizes = {}
+    by_hash = {digest: name for name, digest in record["figures"].items()}
+    for shape in document.inline_shapes:
+        embed = shape._inline.graphic.graphicData.pic.blipFill.blip.embed
+        blob = document.part.related_parts[embed].blob
+        name = by_hash.get(hashlib.sha256(blob).hexdigest())
+        if not name or name in sizes:
+            errors.append("문서에 미등록 또는 중복 그림이 있다.")
+            continue
+        spec = record["print_layout"][name]
+        sizes[name] = dict(width_cm=round(shape.width.cm, 3), height_cm=round(shape.height.cm, 3),
+                           title_pt=spec["title_pt"], body_pt=spec["body_pt"])
+        if (abs(shape.width.cm - 17) > .005 or abs(shape.height.cm - spec["height_cm"]) > .02
+                or spec["width_cm"] != 17 or spec["title_pt"] != 11
+                or not spec["body_pt"] or not all(8 <= pt < 11 for pt in spec["body_pt"])):
+            errors.append("인쇄 크기 또는 글꼴 확인 " + name)
+    if sizes.keys() != record["figures"].keys():
+        errors.append("그림 인벤토리와 문서의 그림이 일치하지 않는다.")
+    for para in document.paragraphs:
+        if para.style.name == "Caption" and para.text.strip().startswith("그림"):
+            if any(run.text and (run.font.size is None or run.font.size.pt != 11) for run in para.runs):
+                errors.append("그림 캡션 11pt 확인 " + para.text[:18])
+    return sizes
+
+
+def check_visual_order(document, print_sizes, order, rows, errors):
+    """Compare actual Word captions, image order and displayed table cells with their sources."""
+    captions = [p.text for p in document.paragraphs if p.style.name == "Caption"]
+    if captions != [item["caption"] for item in order]:
+        errors.append("문서의 그림·표 캡션 또는 순서가 통합 근거 목록과 다르다.")
+    if list(print_sizes) != [item["name"] for item in order if item["kind"] == "figure"]:
+        errors.append("문서의 그림 순서가 통합 근거 목록과 다르다.")
+    tables = [item for item in order if item["kind"] == "table"]
+    if len(document.tables) != len(tables):
+        errors.append("문서의 표 개수가 통합 근거 목록과 다르다.")
+    for table, item in zip(document.tables, tables):
+        # Include text inside the model repository hyperlinks and retain line breaks.
+        cells = [["".join(run.text for run in cell._tc.xpath(".//w:r")) for cell in row.cells]
+                 for row in table.rows]
+        if cells != rows.get(item["name"]):
+            errors.append(f"표 {item['number']}의 셀 또는 순서가 발행용 근거와 다르다.")
+
+
 def review_layout(docx: Path, pdf: Path, out: Path, metrics: dict) -> dict:
     """Create page PNGs and return an automatic review distinct from human review."""
     out = Path(out)
@@ -137,6 +189,17 @@ def review_layout(docx: Path, pdf: Path, out: Path, metrics: dict) -> dict:
     errors = []
     warnings = []
     document=Document(docx)
+    manifest=out/"figures.sha256.json"
+    print_sizes={}
+    if manifest.exists():
+        record=json.loads(manifest.read_bytes())
+        if "print_layout" in record:
+            print_sizes=check_print_sizes(document,record,errors)
+    index = out / "visual_sources.json"
+    if index.exists():
+        order = json.loads(index.read_bytes())["display_order"]
+        rows = json.loads((out / "evidence.json").read_bytes())["tables"]
+        check_visual_order(document, print_sizes, order, rows, errors)
     tables=_caption_pages(docx,texts,"표")
     if len(tables)!=len(document.tables):
         errors.append("표와 캡션 수가 다르다.")
@@ -184,8 +247,11 @@ def review_layout(docx: Path, pdf: Path, out: Path, metrics: dict) -> dict:
         errors.append("그림 캡션 일부를 PDF의 정확한 한 페이지에서 찾지 못했다.")
     caption_counts = Counter(item["pages"][0] for item in captions if len(item["pages"]) == 1)
     image_caption_mismatch = []
-    for page, count in sorted(images.items()):
-        if caption_counts[page] < count:
+    if len(captions)!=len(document.inline_shapes):
+        errors.append("삽입 그림과 캡션 개수가 다르다.")
+    for page in sorted(set(images) | set(caption_counts)):
+        count=images[page]
+        if caption_counts[page]!=count:
             image_caption_mismatch.append({
                 "page": page,
                 "raster_images": count,
@@ -218,6 +284,7 @@ def review_layout(docx: Path, pdf: Path, out: Path, metrics: dict) -> dict:
             "large_bottom_gaps": large_gaps,
             "empty_pages": empty_pages,
             "figure_captions": captions,
+            "print_sizes": print_sizes,
             "table_captions": tables,
             "raster_images_by_page": dict(sorted(images.items())),
             "image_caption_mismatch": image_caption_mismatch,

@@ -1,0 +1,176 @@
+{
+  "target": {
+    "scope": "유리염기에서 ① 아마이드 C–N, ② 메틸렌과 3차 아민 질소 사이 C–N. 두 위치는 결합 형성 단계에 대응한다.",
+    "related_refs": [
+      1
+    ],
+    "sources": [
+      "inputs/steps.json",
+      "references.json"
+    ],
+    "title": "표적의 두 결합"
+  },
+  "route": {
+    "scope": "전통 아마이드 형성 후 치환과 별도 네 성분 Ugi의 주생성물 중심 반응식. Ugi는 3단계가 아니다.",
+    "related_refs": [
+      2,
+      3
+    ],
+    "sources": [
+      "inputs/steps.json",
+      "chemistry/summary.json",
+      "references.json"
+    ],
+    "title": "문헌 두 단계와 Ugi"
+  },
+  "alternatives": {
+    "scope": "AiZynthFinder 추출 5개 중 첫 치환을 제외한 네 후보. 세 성분 총괄식은 단일 단계의 실험 근거가 아니다. 환원은 지방족 아마이드의 C–N을 보존한다.",
+    "related_refs": [
+      4
+    ],
+    "sources": [
+      "inputs/steps.json",
+      "chemistry/summary.json",
+      "inputs/routes.json",
+      "inputs/forward_checks.json"
+    ],
+    "title": "대안 네 경로"
+  },
+  "mechanism": {
+    "scope": "기전 해석. 친핵성 아실 치환에서의 사면체 중간체, SN2 동시 결합 형성·절단과 별도 탈양성자화. 관측 중간체로 단정하지 않는다.",
+    "related_refs": [],
+    "sources": [
+      "chemistry/summary.json",
+      "inputs/steps.json",
+      "inputs/run_manifest.json"
+    ],
+    "title": "주경로 전자 이동"
+  },
+  "stock": {
+    "scope": "추출 다섯 경로의 전구체 집합 Morgan 유사도와 한 종씩 제외한 일곱 재고 시나리오. 같은 잔여 경로 수의 다섯 시나리오만 묶는다. 재탐색이나 실시간 구매 정보가 아니다.",
+    "related_refs": [
+      4
+    ],
+    "sources": [
+      "stock/similarity.csv",
+      "stock/summary.json",
+      "inputs/routes.json"
+    ],
+    "title": "전구체 유사도와 재고"
+  },
+  "conditions": {
+    "scope": "상위 1위 추가 성분과 FP·Graph 온도. 역할 미지정 성분은 용매로 확정하지 않는다. 1단계 물과 산 염화물 충돌은 FP 3위이고 2단계 휘발 검토와 구별한다.",
+    "related_refs": [
+      6,
+      7
+    ],
+    "sources": [
+      "inputs/comparison.csv",
+      "inputs/conditions/raw/askcos_v2_fp_S1.json",
+      "bonus/epi/summary.csv",
+      "inputs/conditions/raw/parrot.csv",
+      "inputs/conditions/raw/askcos_v2_graph_S1.json",
+      "inputs/conditions/raw/askcos_v2_fp_S2.json",
+      "inputs/conditions/raw/askcos_v2_graph_S2.json",
+      "inputs/conditions/raw/askcos_v2_fp_U1.json",
+      "inputs/conditions/raw/askcos_v2_graph_U1.json",
+      "inputs/conditions/raw/askcos_v2_fp_A2.json",
+      "inputs/conditions/raw/askcos_v2_graph_A2.json",
+      "inputs/conditions/raw/askcos_v2_fp_A3.json",
+      "inputs/conditions/raw/askcos_v2_graph_A3.json",
+      "inputs/conditions/raw/askcos_v2_fp_A4.json",
+      "inputs/conditions/raw/askcos_v2_graph_A4.json",
+      "inputs/conditions/raw/askcos_v2_fp_A5.json",
+      "inputs/conditions/raw/askcos_v2_graph_A5.json"
+    ],
+    "title": "모델별 추천 성분과 온도"
+  },
+  "yields": {
+    "scope": "조건 성분 추가에 따른 DRFP + ExtraTrees 점 추정치 변화(%p)와 별도 검증 3,199건의 관측·예측 분포다. Parrot과 FP는 입력 성분을 공급한다. Ugi의 FP 값은 미기재다. 검증 오차로 개별 순위나 유의성을 판단하지 않는다.",
+    "related_refs": [
+      9,
+      10
+    ],
+    "sources": [
+      "inputs/comparison.csv",
+      "inputs/drfp_yield/evaluation.csv",
+      "quant/summary.json",
+      "inputs/yields/summary.csv",
+      "inputs/yields/raw/drfp_predictions_baseline.json",
+      "inputs/yields/raw/drfp_parrot_top.json",
+      "inputs/yields/raw/drfp_askcos_fp_top.json"
+    ],
+    "title": "성분 추가와 검증 분포"
+  },
+  "domain": {
+    "scope": "DRFP와 중앙값 기준의 전체 MAE 차이는 반올림 전 두 값으로 계산한다. 최대 학습 Tanimoto 구간별 MAE 변화는 비단조다. 별도의 Morgan·DRFP 대조를 이 그림에 귀속하지 않는다.",
+    "related_refs": [
+      9,
+      10
+    ],
+    "sources": [
+      "quant/summary.json",
+      "inputs/drfp_yield/evaluation.csv",
+      "inputs/drfp_yield/metrics.json",
+      "inputs/yields/summary.csv"
+    ],
+    "title": "검증 오차와 적용 범위"
+  },
+  "literature_yield": {
+    "scope": "Ugi 모델 추정과 문헌 분리수율 [3], 전통 경로 단계별 모델 추정, [2]가 재인용한 기존 연구의 전체 수율. 조건이 다른 사례의 서술 비교이며 검증 오차 그래프가 아니다.",
+    "related_refs": [
+      2,
+      3
+    ],
+    "sources": [
+      "quant/summary.json",
+      "quant/literature_yield.csv",
+      "references.json"
+    ],
+    "title": "문헌 수율과 단계별 추정"
+  },
+  "properties": {
+    "scope": "EPI Suite 순물질 전이점과 2단계 FP 에탄올·Graph DCM 성분의 온도 [6], 중간체와 리도카인의 치환 전후 PM7 부분전하를 비교한다. [6]은 ASKCOS 예측에만 해당한다. PM6 O–H pKa는 별도 표에 둔다.",
+    "related_refs": [
+      6
+    ],
+    "sources": [
+      "bonus/epi/summary.csv",
+      "inputs/comparison.csv",
+      "bonus/mopac/results/reactive_center.csv",
+      "inputs/conditions/raw/askcos_v2_fp_S2.json",
+      "inputs/conditions/raw/askcos_v2_graph_S2.json"
+    ],
+    "title": "전이점과 부분전하"
+  },
+  "access": {
+    "scope": "Discovery Studio 단일 중간체의 측면, 염소 반대편, 염소 방향. 같은 구조의 공간채움 모형과 접근 방향.",
+    "related_refs": [],
+    "sources": [
+      "bonus/discovery/profile.png",
+      "bonus/discovery/back.png",
+      "bonus/discovery/front.png",
+      "bonus/discovery/xyz.csv"
+    ],
+    "title": "중간체의 접근 방향"
+  },
+  "distance": {
+    "scope": "C12에서 C–Cl 반대쪽 3.0 Å 가상점과 인근 원자 사이의 거리 및 계수 민감도. 중심과 직접 결합 원자를 제외한다. 디에틸아민 질소 위치는 측정하지 않았다.",
+    "related_refs": [],
+    "sources": [
+      "bonus/discovery/distance.json",
+      "bonus/discovery/xyz.csv"
+    ],
+    "title": "가상점과 원자 거리"
+  },
+  "ensemble": {
+    "scope": "별도 RDKit·MMFF94 최적화 구조 27개가 사실상 같은 최소점에 수렴. 축 여유와 40° 원뿔의 97개 표본 방향 비율을 비교한다. 독립 콘포머 27종이나 반응 확률로 표현하지 않는다.",
+    "related_refs": [],
+    "sources": [
+      "ensemble/summary.json",
+      "ensemble/conformers.csv",
+      "ensemble/README.md"
+    ],
+    "title": "다중 초기 구조의 접근성"
+  }
+}

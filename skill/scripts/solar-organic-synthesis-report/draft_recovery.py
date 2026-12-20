@@ -3,9 +3,10 @@ import json
 import re
 from docx import Document
 from docx.shared import Cm, Pt, RGBColor
-from korean_check import original_response, PANELS, EXTRA_FIGURES
-from evidence_guard import digest, check_images
-from solar_profile import MODEL, EFFORT
+from korean_check import original_response
+from evidence_guard import digest, check_images, POLICY
+from figure_style import WIDTH_CM
+from solar_profile import MODEL, EFFORT, REPORT_TITLE
 
 
 def latest(out):
@@ -37,17 +38,20 @@ def latest(out):
 
 def partial(out, data, figures):
     """Best-effort rendering for incomplete blocks or an evidence-only interruption."""
-    from course_tables import tables
+    from course_tables import report_tables, tables
+    from typeset import TABLE_FONT_PT
     from evidence_data import load_facts
     doc = Document()
     doc.sections[0].page_width,doc.sections[0].page_height = Cm(21),Cm(29.7)
     doc.sections[0].left_margin=doc.sections[0].right_margin=Cm(2)
     doc.styles['Normal'].font.size=Pt(11)
-    doc.add_heading(str((data or {}).get('title') or '리도카인 합성 경로 분석'),0)
-    source = tables(load_facts())
+    doc.add_heading(REPORT_TITLE,0)
+    doc.core_properties.title=REPORT_TITLE
+    source = report_tables(tables(load_facts()))
+    shown = set()
     blocks = data['blocks'] if data else []
     if not data:
-        blocks = [dict(kind='figure',name=n) for n in (*PANELS,*EXTRA_FIGURES) if figures]
+        blocks = [dict(kind='figure',name=n) for n in POLICY['figures'] if figures]
         blocks += [dict(kind='table',name=n) for n in source]
     for b in blocks:
         if not isinstance(b,dict):
@@ -59,16 +63,17 @@ def partial(out, data, figures):
                 doc.add_heading(text,1)
             else:
                 doc.add_paragraph(text)
-        elif kind=='figure' and figures and isinstance(name,str) and (name in PANELS or name in EXTRA_FIGURES):
-            doc.add_picture(str(out/'figures'/(name+'.png')),width=Cm(16.5))
+        elif kind=='figure' and figures and isinstance(name,str) and name in POLICY['figures']:
+            doc.add_picture(str(out/'figures'/(name+'.png')),width=Cm(WIDTH_CM))
             if b.get('caption'):
-                doc.add_paragraph(str(b['caption']),'Caption')
-        elif kind=='table' and isinstance(name,str) and name in source:
+                doc.add_paragraph(style='Caption').add_run(str(b['caption'])).font.size=Pt(11)
+        elif kind=='table' and isinstance(name,str) and name in source and name not in shown:
+            shown.add(name)
             rows = source[name]
             table = doc.add_table(rows=len(rows),cols=len(rows[0]),style='Table Grid')
             for r,cells in zip(rows,table.rows):
                 for v,cell in zip(r,cells.cells):
-                    cell.text=str(v)
+                    cell.paragraphs[0].add_run(str(v)).font.size=Pt(TABLE_FONT_PT)
             if b.get('caption'):
                 doc.add_paragraph(str(b['caption']),'Caption')
     if data and isinstance(data.get('refs'),list):
@@ -91,7 +96,7 @@ def recover(out,stage):
     if data and figures:
         try:
             from typeset import compose
-            doc=compose(out,data,{})
+            doc=compose(out,dict(data,title=REPORT_TITLE),{})
             mode='manuscript'
         except Exception as exc:
             print('Partial layout:',type(exc).__name__,flush=True)

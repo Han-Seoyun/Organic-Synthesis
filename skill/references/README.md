@@ -107,4 +107,4 @@
 
 ## 현재 리도카인 원자료 검사
 
-[08번 대조 기록](08-audit.md)과 [근거표 구성](../scripts/solar-organic-synthesis-report/course_tables.py)을 참조한다. 프로젝트 루트에서 `python -B skill/scripts/reproduce.py --export-evidence`를 실행하면 모델을 호출하지 않고 `results/lidocaine/evidence-*/tables/`에 표 10종, 전체 후보 CSV·JSON, 반응식과 설정 근거, 수율 적용 범위, SHA-256 목록을 만든다. 기존 실행 기록을 덮어쓰지 않는다. 표 10종과 그림 13개는 이 자료에 맞춘 구성이다. 과목의 일괄 수량 제한으로 해석하지 않는다.
+[08번 대조 기록](08-audit.md)과 [근거표 구성](../scripts/solar-organic-synthesis-report/course_tables.py)을 참조한다. 프로젝트 루트에서 `python -B skill/scripts/reproduce.py --export-evidence`를 실행하면 모델을 호출하지 않고 `results/lidocaine/evidence-*/tables/`에 표 10종, 전체 후보 CSV·JSON, 반응식과 설정 근거, 수율 적용 범위, SHA-256 목록을 만든다. 기존 실행 기록을 덮어쓰지 않는다. 전체 근거표 10종은 보존한다. 본문에는 선별한 표 7종과 필수 그림 13개를 넣는다. 과목의 일괄 수량 제한으로 해석하지 않는다.

@@ -56,7 +56,7 @@ class SubmissionTests(unittest.TestCase):
         self.assertEqual(call.call_count, 3)
 
     def test_negative_verdict_never_revotes(self):
-        self.checks['chemistry'] = False
+        self.checks['numbers'] = False
         call = Mock(return_value=dict(checks=self.checks, issues=['wrong structure']))
         with self.assertRaises(EvidenceError):
             review_once_valid(call, 'test', self.folder, self.run_dir)
@@ -108,5 +108,8 @@ class SubmissionTests(unittest.TestCase):
                 reproduce.generate()
         self.assertEqual(original.read_bytes(),b'prior')
         draft,=report.glob('10_*_미승인.docx')
-        self.assertTrue(Document(draft).tables)
+        doc=Document(draft)
+        self.assertEqual(len(doc.tables),7)
+        for t in doc.tables:
+            self.assertTrue(all(r.xpath("./w:rPr/w:sz/@w:val")==["22"] for r in t._tbl.xpath(".//w:r[w:t]")))
         self.assertFalse(list(self.root.rglob('report.docx')))

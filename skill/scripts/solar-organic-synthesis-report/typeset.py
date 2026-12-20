@@ -10,13 +10,17 @@ from docx.opc.constants import RELATIONSHIP_TYPE as RT
 
 from docx.enum.section import WD_ORIENT
 
+from figure_style import WIDTH_CM
+
+TABLE_FONT_PT = 11
+
 def column_sizes(rows):
     """Measure 11 pt text at 4x resolution and distribute the printable 171 mm."""
     from PIL import ImageFont
     from matplotlib.font_manager import findfont,FontProperties
     def face(family,bold):
         prop=FontProperties(family=family,weight='bold' if bold else 'normal')
-        return ImageFont.truetype(findfont(prop),44)
+        return ImageFont.truetype(findfont(prop),TABLE_FONT_PT*4)
     fonts=[(face('Malgun Gothic',b),face('Calibri',b)) for b in (False,True)]
     def width(text,bold):
         kr,en=fonts[bold]
@@ -56,9 +60,9 @@ def highlights(rows):
 def compose(out,a,layout):
     validate('manuscript',a)
     if any(b['kind']=='table' and b.get('name') for b in a['blocks']):
-        from course_tables import materialize,tables
+        from course_tables import materialize,report_tables,tables
         from evidence_data import load_facts
-        a=materialize(a,tables(load_facts()))
+        a=materialize(a,report_tables(tables(load_facts())))
     if set(layout) - {'break_before', 'width_cm'}:
         raise ValueError('Unsupported layout setting')
     breaks = set(layout.get('break_before', []))
@@ -125,9 +129,9 @@ def compose(out,a,layout):
         if title:
             r._r.get_or_add_rPr().append(elem('spacing',val=-2))
 
-    def caption(text,with_interpretation=False):
-        p=fmt(d.add_paragraph(style='Caption'),13,2,6)
-        style(p.add_run(text),10,'364F62').italic=False
+    def caption(text,with_interpretation=False,*,figure=False):
+        p=fmt(d.add_paragraph(style='Caption'),15 if figure else 13,2,6)
+        style(p.add_run(text),11 if figure else 10,'364F62').italic=False
         p.paragraph_format.keep_together=True
         p.alignment=1
         p.paragraph_format.keep_with_next=with_interpretation
@@ -139,25 +143,23 @@ def compose(out,a,layout):
         f.line_spacing=1.0
         f.space_before=f.space_after=Pt(0)
         f.keep_with_next=True
-        cm=widths.get(name,{'target':16.64,'route':14.4,'sx':15.75,'alternatives':14.4,
-                            'access':17.1,'distance':17.1,'mechanism':17.1,
-                            'domain':17.1,'literature_yield':17.1,'ensemble':17.1}.get(name,17.0))
-        if not 0 < cm <= 17.1:
-            raise ValueError('Figure width outside text area')
+        cm=widths.get(name,WIDTH_CM)
+        if cm != WIDTH_CM:
+            raise ValueError("Figure width must be 17 cm to preserve 11 pt titles")
         pic=p.add_run().add_picture(str(out/'figures'/(name+'.png')),width=Cm(cm))
         pic._inline.docPr.set('descr',text)
-        caption(text,with_interpretation=with_interpretation)
+        caption(text,with_interpretation=with_interpretation,figure=True)
 
     def table(rows,name=None):
         t=d.add_table(rows=len(rows),cols=len(rows[0]))
         t.autofit=False
         t.alignment=1
         widths_cm={
-            'electron_flow':[1.95,3.25,4.45,3.05,4.4],
+            'electron_flow':[2.15,3.55,4.55,3.05,3.8],
             'condition_candidates':[1.6,2.6,3.1,2.05,2.25,5.5],
-            'alternative_candidates':[3.1,2.0,4.0,4.0,4.0],
-            'model_settings':[1.4,2.9,3.75,5.25,3.8],
-            'phase':[2.0,3.15,2.5,2.55,2.55,2.3,2.05],
+            'model_settings':[1.4,2.6,4.36,5.0,3.74],
+            'phase':[1.4,4.9,3.65,3.3,3.85],
+            'yields':[3.85,3.25,2.5,2.5,2.5,2.5],
         }
         column_widths=widths_cm.get(name) or column_sizes(rows)
         if len(column_widths)!=len(rows[0]) or abs(sum(column_widths)-17.1)>0.01:
@@ -182,7 +184,7 @@ def compose(out,a,layout):
                 if i and ((name in ('electron_flow','model_settings') and j>=1)
                           or (name=='condition_candidates' and j in (2,5))):
                     p.alignment=0
-                r=style(p.add_run(rows[i][j]),11,ink,not i or mark,'Calibri')
+                r=style(p.add_run(rows[i][j]),TABLE_FONT_PT,ink,not i or mark,'Calibri')
                 if name=='model_settings' and i and j==2:
                     from model_settings import REPOS
                     link=elem('hyperlink')
@@ -278,10 +280,12 @@ def tune(doc,variant):
                 for p in cell.paragraphs:
                     p.paragraph_format.space_before=p.paragraph_format.space_after=Pt(3)
     if variant in (2,3):
-        factor=.94 if variant==2 else .88
-        for image in doc.inline_shapes:
-            image.width=int(image.width*factor)
-            image.height=int(image.height*factor)
+        # Reflow whitespace first. A shrunken bitmap also shrinks its title.
+        for p in doc.paragraphs:
+            if p.style.name in ("Normal","Caption") and p.text:
+                p.paragraph_format.space_after=Pt(4 if variant==2 else 3)
+                if variant==3:
+                    p.paragraph_format.space_before=Pt(1)
 
 
 def save_checked(doc,out,*,optimize=False):
@@ -347,10 +351,10 @@ def save_checked(doc,out,*,optimize=False):
 
 if __name__=='__main__':
     out=Path(sys.argv[1]).resolve()
-    verified(out,'labels4')
     manuscript=verified(out,'manuscript')
-    from evidence_guard import validate_manuscript
-    validate_manuscript(manuscript)
+    from result_checks import publication_checks
+    if publication_checks(manuscript,labels=verified(out,'labels4'))!=json.loads((out/'result_checks.json').read_text('utf8')):
+        raise ValueError('Result trace differs from the approved manuscript')
     from evidence_guard import verify_audit
     verify_audit(out,manuscript)
     path=out/'layout.json'

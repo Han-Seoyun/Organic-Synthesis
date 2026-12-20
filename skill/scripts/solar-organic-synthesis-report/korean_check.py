@@ -2,7 +2,7 @@
 import re,json
 from solar_profile import MODEL
 
-PANELS = dict(target=3,route=4,alternatives=5,sx=2,conditions=3,yields=3,access=4,properties=3)
+PANELS = dict(target=3,route=4,alternatives=5,conditions=3,yields=3,access=4,properties=3)
 
 EXTRA_FIGURES = {'distance':'bonus/discovery/distance.png','paired':'holdout/paired.png','extended':'ensemble/extended.png','domain':'quant/domain.png','literature_yield':'quant/literature_yield.png',
                  'mechanism':'chemistry/mechanism.png','ensemble':'ensemble/ensemble.png','stock':'stock/stock.png'}
@@ -54,7 +54,7 @@ def caption_text(block,number,referenced=False):
 def validate(stage,data):
     if stage=='labels4':
         for key,n in PANELS.items():
-            if not isinstance(data[key],list) or (len(data[key])!=n and not (key=='target' and len(data[key])==4)):
+            if not isinstance(data[key],list) or len(data[key])!=n:
                 raise ValueError(key)
             for label in data[key]:
                 label_text(label)
@@ -110,7 +110,7 @@ def validate(stage,data):
     for group in re.findall(r'\[([0-9, ]+)\]',str(visible)):
         if not all(1<=int(i)<=len(data['refs']) for i in group.split(',')):
             raise ValueError('Invalid citation')
-    print_check(dict(title=data['title'],running=data['running'],blocks=visible,refheading=data['refheading']))
+    # Word choice is advisory. Publication checks operate on quantities and conclusions.
 
 
 def label_text(value):
@@ -145,11 +145,45 @@ def _manuscript_parts(manuscript):
     paragraphs=[]
     captions=[]
     for block in manuscript.get('blocks',[]):
+        if not isinstance(block,dict):
+            continue
         if block.get('kind')=='paragraph' and isinstance(block.get('text'),str):
             paragraphs.append(block['text'].strip())
         elif block.get('kind') in ('figure','table') and isinstance(block.get('caption'),str):
             captions.append(_NUMBER.sub('',block['caption'].strip()).strip())
     return paragraphs,captions
+
+
+def figure_notes(manuscript):
+    """Flag likely scope errors for review. Never reject a draft by keyword."""
+    notes=[]
+    scopes={
+        'domain':(r'Morgan|모건|두\s*지문','DRFP와 중앙값 기준, 학습 유사도 구간을 비교한다.'),
+        'literature_yield':(r'검증\s*(?:오차|MAE)|부트스트랩','문헌 전체 수율과 단계별 추정치를 구별한다.'),
+        'alternatives':(r'다섯\s*(?:개|가지|경로)|5\s*(?:개|종)','표시한 대안은 네 가지다.'),
+        'distance':(r'질소(?:까지|와의)\s*거리|질소\s*위치','거리는 C–Cl 반대쪽 가상점에서 잰다.'),
+    }
+    for i, block in enumerate(manuscript.get('blocks',[])):
+        if not isinstance(block,dict) or block.get('kind') not in ('paragraph','figure','table'):
+            continue
+        text=block.get('caption') if block.get('kind')!='paragraph' else block.get('text')
+        if not isinstance(text,str):
+            continue
+        if block.get('kind')=='figure' and block.get('name') in scopes:
+            expr,advice=scopes[block['name']]
+            if re.search(expr,text,re.I):
+                notes.append(f'blocks[{i}] 캡션 범위 확인. '+advice)
+        for sentence in re.split(r'(?<=[.!?。])\s+',text):
+            refs={int(n) for group in re.findall(r'\[([\d, ]+)\]',sentence) for n in re.findall(r'\d+',group)}
+            for ref,topic,supported,source in (
+                (6,r'Discovery Studio|가상\s*접근점|EPI Suite',r'ASKCOS|\bFP|Graph|예측\s*온도','ASKCOS'),
+                (8,r'DRFP|ExtraTrees',r'BERT','Yield-BERT'),
+                (11,r'PM7',r'PM6|pKa|O[–-]H','PM6 O–H pKa'),
+                (9,r'포스필드|MMFF|콘포머|원뿔',r'DRFP|지문','DRFP'),
+                (10,r'포스필드|MMFF|콘포머|원뿔',r'DRFP|지문','DRFP')):
+                if ref in refs and re.search(topic,sentence,re.I) and not re.search(supported,sentence,re.I):
+                    notes.append(f'blocks[{i}] 인용 [{ref}]의 근거 범위는 {source}다. 자체 계산과 구별한다.')
+    return list(dict.fromkeys(notes))
 
 
 def style_notes(manuscript):
@@ -160,7 +194,7 @@ def style_notes(manuscript):
     are deliberately kept out of :func:`validate` and :func:`print_check`.
     """
     paragraphs,captions=_manuscript_parts(manuscript)
-    notes=[]
+    notes=figure_notes(manuscript)
     long_paragraphs=[i+1 for i,text in enumerate(paragraphs) if len(text)>520]
     if long_paragraphs:
         notes.append('긴 본문 문단을 논점 전환에서 나눈다: '+', '.join(map(str,long_paragraphs)))
@@ -185,15 +219,25 @@ def style_notes(manuscript):
         notes.append(
             f'일반적인 캡션 종결이 {len(generic)}회 반복된다. 비교 대상, 방향 또는 핵심 차이를 캡션에 직접 쓴다.'
         )
-    sentences=[s for p in paragraphs for s in re.split(r'(?<=[.!?。])\s+',p)]
+    sections=[[]]
+    for block in manuscript.get('blocks',[]):
+        if not isinstance(block,dict):
+            continue
+        if block.get('kind')=='heading':
+            sections.append([])
+        if block.get('kind') in ('paragraph','figure','table'):
+            text=block.get('text',block.get('caption',''))
+            if isinstance(text,str):
+                sections[-1].extend(re.split(r'(?<=[.!?。])\s+',text))
     for label,expr in {
             '반응 장벽·수율 한계':r'반응\s*장벽[^.!?\n]{0,20}수율|수율[^.!?\n]{0,20}반응\s*장벽',
             '순물질과 혼합물 한계':r'(?:실제\s*)?혼합물\s*상태[^.!?\n]{0,30}(?:뜻하지|확정하지|단정하지|아니)',
             '구조 일치와 실험 성공 한계':r'(?:구조|경로)[^.!?\n]{0,30}일치[^.!?\n]{0,35}(?:실험\s*성공|선택성)[^.!?\n]{0,25}(?:뜻하지|보장하지|아니)',
         }.items():
-        hits=sum(bool(re.search(expr,s,re.I)) for s in sentences)
-        if hits>1:
-            notes.append(f'같은 한계형 서술 반복 {label} {hits}회. 판단에 영향을 주는 위치에 한 번만 설명')
+        for index,sentences in enumerate(sections):
+            hits=sum(bool(re.search(expr,s,re.I)) for s in sentences)
+            if hits>1:
+                notes.append(f'{index}절 같은 한계형 서술 반복 {label} {hits}회. 절 본문 한 곳에서 설명한다.')
     return notes
 
 

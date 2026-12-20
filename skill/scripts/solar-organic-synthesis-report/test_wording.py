@@ -43,6 +43,20 @@ class WordingTests(unittest.TestCase):
         self.assertTrue(any('캡션 종결' in note for note in notes))
         self.assertEqual(style_notes({'blocks':[{'kind':'paragraph','text':'두 조건의 온도 차이가 경로 선택에 영향을 주었다.'}]}),[])
 
+    def test_scope_and_section_notes_are_advisory(self):
+        note="이 값은 반응 장벽이나 수율을 뜻하지 않는다."
+        paragraph=dict(kind='paragraph',text=note)
+        fig=dict(kind='figure',name='distance',caption=note)
+        heading=dict(kind='heading',id='other',text='별도 분석')
+        self.assertEqual(style_notes(dict(blocks=[heading,paragraph,heading,fig])),[])
+        self.assertTrue(any('같은 한계형' in n for n in style_notes(dict(blocks=[heading,paragraph,fig]))))
+        for name,text in [('domain','Morgan과 DRFP 오차'),('literature_yield','검증 MAE'),
+                          ('properties','PM7 부분전하 [11]'),('distance','Discovery Studio [6]'),
+                          ('ensemble','MMFF94 원뿔 [9, 10]'),('yields','DRFP 결과 [8, 9]')]:
+            self.assertTrue(style_notes(dict(blocks=[dict(kind='figure',name=name,caption=text)])))
+        self.assertFalse(style_notes(dict(blocks=[None,dict(kind='paragraph',
+            text='PM6 O–H pKa [11]와 PM7 부분전하. Yield-BERT [8]와 DRFP [9, 10].')])))
+
     def test_display_numbers_are_layout_metadata(self):
         from korean_check import caption_text
         from test_evidence_guard import sample
@@ -75,7 +89,7 @@ class WordingTests(unittest.TestCase):
     def test_first_request_and_recovery(self):
         labels={'target':['표적','아마이드','아민'],'route':['경로','아마이드','치환','Ugi'],
                 'alternatives':['대안','세 성분','에스터','브로민','환원'],
-                'sx':['전략','아마이드'],'conditions':['비교','온도','용매'],
+                'conditions':['비교','온도','추천 조건 성분'],
                 'yields':['예측','수율','관측'],'access':['접근','측면','반대','염소'],
                 'properties':['물성','녹는점','전하']}
         with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ,UPSTAGE_API_KEY='offline-no-key'), \
@@ -92,45 +106,101 @@ class WordingTests(unittest.TestCase):
             from test_evidence_guard import sample
             from evidence_guard import CHECKS, image_record, verify_audit
             out=Path(folder)
-            (out/'figures').mkdir()
-            from korean_check import EXTRA_FIGURES
-            for name in PANELS.keys() | EXTRA_FIGURES.keys():
-                (out/'figures'/(name+'.png')).write_bytes(b'test')
-            (out/'figures.sha256.json').write_text(json.dumps(image_record(out)),encoding='utf8')
+            from draft_figures import render_all
+            render_all(out)
+            record=image_record(out)
+            self.assertEqual(len(record['figures']),13)
+            self.assertEqual(set(record['figures']),set(record['print_layout']))
+            for spec in record['print_layout'].values():
+                self.assertEqual((spec['width_cm'],spec['title_pt']),(17,11))
+                self.assertTrue(all(8 <= x < 11 for x in spec['body_pt']))
             good=sample()
+            from typeset import compose
+            from layout_review import check_print_sizes
+            from docx.shared import Cm, Pt
+            document=compose(out,good,{})
+            errors=[]
+            self.assertEqual(len(check_print_sizes(document,record,errors)),13)
+            self.assertEqual(errors,[])
+            document.inline_shapes[0].width=Cm(15)
+            next(p for p in document.paragraphs if p.style.name=="Caption").runs[0].font.size=Pt(9)
+            check_print_sizes(document,record,errors)
+            self.assertTrue(any('인쇄 크기' in x for x in errors))
+            self.assertTrue(any('그림 캡션' in x for x in errors))
             failure=sample()
-            failure['blocks'][3]['text']='시험일 뿐이다.'
             failure['blocks'][3]['text']+=' 오차 차이 중앙값은 0.266%p다.'
-            next(b for b in failure['blocks'] if b.get('name')=='conditions' and b['kind']=='figure')['caption']='그림 10. Parrot이 추천한 용매와 온도'
-            negative=dict(checks={k:k!='scope' for k in CHECKS},issues=['대상 귀속 누락'])
+            negative=dict(checks=dict(numbers=False,conclusion=True),issues=['blocks[3] 0.266%p는 DRFP MAE에서 Morgan MAE를 뺀 값이다.'])
             passed=dict(checks={k:True for k in CHECKS},issues=[])
-            post.side_effect=[reply(failure),reply(good),reply(negative),reply(good),reply(passed)]
+            post.side_effect=[reply(failure),reply(negative),reply(good),reply(passed)]
             invoke('manuscript')
             self.assertEqual(verified(out,'manuscript'),good)
             verify_audit(out,good)
-            self.assertEqual(post.call_count,6)
+            from evidence_guard import EvidenceError
+            source_path=out/'visual_sources.json'
+            original=source_path.read_bytes()
+            index=json.loads(original)
+            order=index['display_order']
+            self.assertEqual([src['caption'] for src in order],
+                             [p.text for p in document.paragraphs if p.style.name=='Caption'])
+            for kind,total in [('figure',13),('table',7)]:
+                entries=[s for s in order if s['kind']==kind]
+                self.assertEqual([src['number'] for src in entries],list(range(1,total+1)))
+                self.assertEqual([src['name'] for src in entries],
+                                 [b['name'] for b in good['blocks'] if b['kind']==kind])
+            from layout_review import check_visual_order
+            rows=json.loads((out/'evidence.json').read_bytes())['tables']
+            sizes=check_print_sizes(document,record,[])
+            issues=[]
+            check_visual_order(document,sizes,order,rows,issues)
+            self.assertEqual(issues,[])
+            document.tables[0].cell(1,1).text='changed'
+            check_visual_order(document,dict(reversed(list(sizes.items()))),order,rows,issues)
+            self.assertTrue(any('그림 순서' in issue for issue in issues))
+            self.assertTrue(any('셀 또는 순서' in issue for issue in issues))
+            order[0]['sources']=[]
+            source_path.write_text(json.dumps(index),encoding='utf-8')
+            with self.assertRaisesRegex(EvidenceError,'근거 목록 불일치'):
+                verify_audit(out,good)
+            source_path.write_bytes(original)
+            self.assertEqual(post.call_count,5)
+            self.assertTrue((out/'result_checks.json').is_file())
             calls=[c.kwargs['json']['messages'] for c in post.call_args_list]
             self.assertIn(course_rules(labels=True),calls[0][-1]['content'])
             initial=calls[1][-1]['content'].split('END OF SOURCES\n',1)[1]
-            for i in (1,2,4):
+            for i in (1,3):
                 self.assertIn(course_rules(),calls[i][-1]['content'])
                 self.assertIn(initial,calls[i][-1]['content'])
                 self.assertIn('생성물 군집 재표본추출',calls[i][-1]['content'])
-            for i in (3,5):
-                self.assertIn(course_rules(),calls[i][0]['content'])
+                prompt=calls[i][-1]['content']
+                self.assertIn('본문 표 7종',prompt)
+                self.assertIn('11pt로 고정',prompt)
+                self.assertNotIn('다음 10개 표',prompt)
+                self.assertNotIn('거리 표의 수소',prompt)
+                packet,_=json.JSONDecoder().raw_decode(prompt.split('확정 표·참고문헌 URL·검증 자료\n',1)[1])
+                self.assertEqual(set(packet['tables']),{'electron_flow','condition_candidates',
+                    'yields','model_settings','harness','phase','acid_base'})
+                self.assertTrue({'conditions','alternative_candidates','neighbors'}<=packet['source_tables'].keys())
+            for i in (1,2,3,4):
+                prompt=calls[i][-1]['content']
+                for field in ('figure_evidence','table_evidence','execution_origin','failure_review'):
+                    self.assertIn(field,prompt)
+                self.assertIn('title_pt',prompt)
+                for spec in record['print_layout'].values():
+                    self.assertIn(spec['title'],prompt)
+            for i in (2,4):
+                self.assertNotIn(course_rules(),calls[i][0]['content'])
                 self.assertNotIn('우선 교정할 위치',calls[i][-1]['content'])
             for pair in calls:
                 for term in ('--generate','--resume','UPSTAGE_API_KEY','offline-no-key'):
                     self.assertNotIn(term,str(pair))
-            correction=post.call_args_list[2].kwargs['json']['messages'][-1]['content']
+            correction=post.call_args_list[3].kwargs['json']['messages'][-1]['content']
             self.assertIn('우선 교정할 위치와 근거',correction)
             self.assertIn('DRFP MAE에서 Morgan MAE',correction)
-            self.assertIn('Parrot은 이번 비교에서 용매만',correction)
             self.assertIn('번호 없이',correction)
             self.assertNotIn('캡션은 그림 1., 표 1. 형식으로 시작한다',str(post.call_args_list))
             with self.assertRaises(ValueError):
                 verify_audit(out,dict(good,title='다른 초안'))
-            (out/'figures/sx.png').write_bytes(b'changed')
+            (out/'figures/route.png').write_bytes(b'changed')
             with self.assertRaises(ValueError):
                 verify_audit(out,good)
             for call in post.call_args_list:

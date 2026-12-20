@@ -2,6 +2,8 @@
 import json
 from pathlib import Path
 
+REPORT_TITLE = '리도카인 유리염기의 합성 경로 예측과 반응 조건·수율 분석'
+
 PROFILE = Path(__file__).resolve().parents[2] / 'assets/solar-profile.json'
 SETTINGS = json.loads(PROFILE.read_bytes())
 MODEL = SETTINGS['model']

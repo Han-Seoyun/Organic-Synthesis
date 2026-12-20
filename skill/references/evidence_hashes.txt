@@ -28,7 +28,7 @@
   "skill/references/lidocaine/inputs/run_manifest.json": "d84f6092cd255866845ee1354d4471bbf6756dafe614ce0586189cee1474d8f4",
   "skill/references/lidocaine/inputs/steps.json": "842d1c6800281635a4c302bf5dbfc9d74cf7f679e717d596d64bcf0bc66f65a0",
   "skill/references/lidocaine/inputs/yields/summary.csv": "c26bfde328e6472e8fe096e8676e0fc6385483a38df3108212c37962dd5c047f",
-  "skill/references/README.md": "03240b13ad507f0264be30160806d98f32950bbc4f0b3d0f7f7930b290ed0412",
+  "skill/references/README.md": "f97c2eb3df617f63ebd20683cf4bdf0a56b4ed1dd526b806567a8bbd12d0fe8c",
   "skill/references/lidocaine/references.json": "7c41bef376d68b7b0ff6806d6b2fbc509f4016d3030475cfd83c2c6ee127269b",
   "skill/references/lidocaine/conclusion_contract.json": "9107ec52c5eeb0afad574e2ff745d523b84d6300d45a993b146ac5c29e83c6c1",
   "skill/references/lidocaine/stock/summary.json": "9759db9781c86ba61d1f8298005a40a9a1723fc63c9ce5136f66d56e86fc5c0a",
