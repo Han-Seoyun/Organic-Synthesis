@@ -20,7 +20,7 @@ class Probe(BaseHTTPRequestHandler):
         body = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
         context = json.dumps(body['input'], ensure_ascii=False).replace(chr(92), '/')
         self.server.checks = {
-            'project': 'skill/scripts/reproduce.py --generate' in context,
+            'project': 'reproduce.cmd --generate' in context and 'reproduce.cmd --setup' in context,
             'skill': 'lidocaine-final-report/SKILL.md' in context,
         }
         self.send_response(200)

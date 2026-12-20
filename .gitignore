@@ -5,3 +5,6 @@ __pycache__/
 .env
 .env.*
 ~$*.docx
+/.report-env/
+/.report-env-backup*/
+/.venv/

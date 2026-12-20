@@ -9,7 +9,7 @@ from docx.oxml.ns import qn
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
 
 from docx.enum.section import WD_ORIENT
-from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.text import WD_TAB_ALIGNMENT
 
 from figure_style import WIDTH_CM
 
@@ -111,7 +111,13 @@ def compose(out,a,layout):
         return node
     for part,key,edge in [(s.header,'running','bottom'),(s.footer,'version','top')]:
         p=fmt(part.paragraphs[0],12,0,0)
-        if key=='running': style(p.add_run(a[key]),9,teal,True,'Calibri')
+        if key=='running':
+            # Use only the right tab, without the Header style's inherited center tab.
+            p.style='Normal'
+            width=s.page_width-s.left_margin-s.right_margin
+            p.paragraph_format.tab_stops.add_tab_stop(width,WD_TAB_ALIGNMENT.RIGHT)
+            style(p.add_run(a[key]),9,teal,True,'Calibri')
+            style(p.add_run('\t20251261 한서윤'),9,teal,True,'Calibri')
         border=elem('pBdr')
         border.append(elem(edge,val='single',sz=6,space=4,color='A9C7CA'))
         p._p.get_or_add_pPr().append(border)
@@ -197,11 +203,6 @@ def compose(out,a,layout):
         t.rows[0]._tr.get_or_add_trPr().append(elem('tblHeader'))
 
     head(a['title'],title=True)
-    # Keep student details local to the title block, outside the model input.
-    student=fmt(d.add_paragraph(style='No Spacing'),12,0,0)
-    student.alignment=WD_ALIGN_PARAGRAPH.LEFT
-    student.paragraph_format.keep_with_next=True
-    style(student.add_run('20251261 한서윤'),11,navy)
     sequence={'figure':0,'table':0}
     for index,b in enumerate(a['blocks']):
         if b['kind'] in sequence:

@@ -17,11 +17,14 @@ def run(*args):
 
 
 def check():
+    if os.name == 'nt':
+        from windows_tools import configure
+        configure()
     if not (shutil.which('soffice') or shutil.which('libreoffice') or
             Path('C:/Program Files/LibreOffice/program/soffice.com').is_file()):
         raise SystemExit('Install LibreOffice or add soffice to PATH')
-    if not all(shutil.which(tool) for tool in ('pdfinfo','pdftotext','pdftoppm','pdfimages')):
-        raise SystemExit('Add Poppler pdfinfo, pdftotext, pdftoppm and pdfimages to PATH')
+    if not all(shutil.which(tool) for tool in ('pdfinfo','pdftotext','pdftoppm','pdfimages','pdftohtml')):
+        raise SystemExit('Add Poppler pdfinfo, pdftotext, pdftoppm pdfimages and pdftohtml to PATH')
     from matplotlib.font_manager import findfont
     findfont('Malgun Gothic', fallback_to_default=False)
     run('-m', 'unittest', 'discover', '-s', SKILL / 'scripts/solar-report')

@@ -7,7 +7,7 @@ description: 유기합성학 기말 프로젝트의 리도카인 합성 경로·
 
 ## 최상위 재현 지침
 
-- 첫 페이지 제목 바로 아래, 요약 앞에 학번과 이름 **20251261 한서윤**을 왼쪽 정렬 11pt로 한 번 표시한다. 이 줄은 로컬 조판기가 추가한다. Solar에 전달하는 원고 요청이나 제목·본문에는 넣지 않는다.
+- 모든 쪽의 머리글 왼쪽에 짧은 제목을 유지하고 같은 줄 오른쪽 끝에 학번과 이름 **20251261 한서윤**을 9pt로 한 번 표시한다. 학번과 이름은 로컬 조판기에서만 추가한다. Solar에 전달하는 원고 요청이나 제목·본문에는 넣지 않는다.
 
 - 제출 모델은 **Upstage Solar Mini 4.5** (`solar-mini-4-5-261203`) 하나다. 그림 문구, 최초 원고, 교정, 수치와 결론에 대한 별도 심사에 모두 `reasoning_effort=max`와 제공 최대 컨텍스트(512K)를 적용한다. [모델 설정](assets/solar-profile.json)과 [실행 코드](scripts/solar-organic-synthesis-report/solar_profile.py)가 기준이다. 출력 한도 128K는 컨텍스트와 구분한다. 임의의 `context` 필드를 API에 보내거나 근거를 잘라 넣지 않는다.
 - 호스트는 저장소를 열고 모듈을 실행하며 산출물을 전달한다. 다른 모델로 대필·교정·재판정하거나 모델 검사에 실패한 응답을 채택하지 않는다. 과거 하네스의 Solar Pro 4, SynthEx의 내부 Gemini는 해당 실험의 이력이다. 현재 작성 모델을 바꾸는 근거로 쓰지 않는다.
@@ -20,17 +20,17 @@ description: 유기합성학 기말 프로젝트의 리도카인 합성 경로·
 
 이 예시처럼 작성 의도가 분명하면 모델명, 표적이나 실행 명령을 다시 물을 필요가 없다. 열람·평가·스킬 수정·생성 보류 요청은 비과금으로 처리한다.
 
-1. GitHub 링크는 깨끗한 폴더에 복제한다. 압축본은 내부 구조를 유지한다. 이 파일과 `scripts/reproduce.py`, `assets/`, `references/`가 함께 있는 폴더를 찾는다. 안내 명령은 그 폴더의 상위인 프로젝트 루트 기준이다. `skill/` 안에서 실행할 때는 앞의 `skill/`을 뺀다.
-2. Windows, Python 3.12, [패키지 목록](references/lidocaine/requirements.txt), 맑은 고딕, LibreOffice, Poppler의 pdfinfo·pdftotext·pdftoppm·pdfimages를 확인한다. 그림 여백의 예외를 실측하려면 같은 Poppler의 pdftohtml도 사용한다. 새 원고에는 Upstage 연결과 자식 프로세스에 전달되는 `UPSTAGE_API_KEY`가 필요하다. 인증값을 출력하거나 파일에 적지 않는다.
+1. GitHub 링크는 깨끗한 폴더에 복제한다. 압축본은 내부 구조를 유지한다. 이 파일과 `scripts/reproduce.py`, `assets/`, `references/`가 함께 있는 폴더를 찾는다. 안내 명령은 그 폴더의 상위인 저장소 루트에서 실행한다.
+2. Windows PowerShell에서 [설치 안내](../README.md)를 따른다. 새 복제본에서는 `.\reproduce.cmd --setup`으로 Python 3.12 전용 가상환경, 고정 패키지, LibreOffice와 Poppler를 준비하고 한글 글꼴·PDF 변환과 동결 근거를 검사한다. 이미 설치했다면 `.\reproduce.cmd --doctor`로 진단한다. 전역 Python이나 가상환경 활성화가 필요 없다. 작성 시에는 Upstage 연결과 현재 프로세스의 `UPSTAGE_API_KEY`가 필요하다. 키는 출력하거나 저장하지 않는다.
 3. 아래에서 요청에 해당하는 명령 하나를 실행한다. 생성에는 사전 검사가 포함된다. 작성 요청을 받으면 준비 완료나 명령 설명에서 끝내지 말고 검증과 파일 반환까지 진행한다.
 
 | 요청 | 동작 |
 |---|---|
-| 설치·근거·코드 점검 | `python -B skill/scripts/reproduce.py --check`. 오프라인 검사만 수행 |
-| 근거표만 추출 | `python -B skill/scripts/reproduce.py --export-evidence`. 새 `results/evidence-*/tables/`에 CSV·JSON 저장 |
-| 보고서 작성·재현 | `python -B skill/scripts/reproduce.py --generate`. 한 번 실행하고 같은 작업을 추적 |
-| 중단된 실행의 미승인 DOCX만 복구 | `python -B skill/scripts/reproduce.py --recover-draft results/reproduction-실행ID`. API를 호출하지 않고 해당 실행의 응답만 조판한다. 이미 미승인 파일이 있으면 중복 생성하지 않는다. |
-| 보류된 원고 교정 재개 | `python -B skill/scripts/reproduce.py --resume results/reproduction-실행ID`. 같은 입력과 모델의 반려된 원고만 대상 |
+| 근거·코드·조판 점검 | `.\reproduce.cmd --check`. 오프라인 검사만 수행 |
+| 근거표만 추출 | `.\reproduce.cmd --export-evidence`. 새 `results/evidence-*/tables/`에 CSV·JSON 저장 |
+| 보고서 작성·재현 | `.\reproduce.cmd --generate`. 한 번 실행하고 같은 작업을 추적 |
+| 중단된 실행의 미승인 DOCX만 복구 | `.\reproduce.cmd --recover-draft results/reproduction-실행ID`. API를 호출하지 않고 해당 실행의 응답만 조판한다. 이미 미승인 파일이 있으면 중복 생성하지 않는다. |
+| 보류된 원고 교정 재개 | `.\reproduce.cmd --resume results/reproduction-실행ID`. 같은 입력과 모델의 반려된 원고만 대상 |
 
 ## 제출 구성
 
@@ -44,8 +44,8 @@ Oh-My-Codex는 저장소 루트의 [AGENTS.md](../AGENTS.md)를 먼저 읽고 �
 
 실행은 복제한 저장소 루트에서 시작한다. OMX는 명령 실행과 결과 전달을 맡고 Python이 Upstage에 직접 요청한다. 기존 `results/`와 `report/`는 새 원고의 근거에서 제외한다. [배포 파일과 점검 방법](references/submission.md)을 확인한다.
 
-- `python -B skill/scripts/check_omx.py`는 루트 지침과 스킬 진입점을 사용해 실제 OMX의 첫 요청에 두 항목이 포함되는지 로컬 모의 서버로 확인한다.
-- OpenCode 사용 시에만 `python -B skill/scripts/check_opencode.py`로 루트 설정과 자동 인식을 확인한다. 두 CLI 검사는 선택 사항이다.
+- `.\reproduce.cmd --omx-check`는 루트 지침과 스킬 진입점을 사용해 실제 OMX의 첫 요청에 두 항목이 포함되는지 로컬 모의 서버로 확인한다.
+- OpenCode 사용 시에만 `.\reproduce.cmd --opencode-check`로 루트 설정과 자동 인식을 확인한다. 두 CLI 검사는 선택 사항이다.
 
 ### Solar에 전달되는 범위
 

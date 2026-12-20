@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from docx.shared import Pt
-from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.text import WD_TAB_ALIGNMENT
 from docx.oxml.ns import qn
 from typeset import compose, save_checked
 from layout_review import review_layout
@@ -40,12 +40,15 @@ class LayoutTest(unittest.TestCase):
         title=next(p for p in doc.paragraphs if p.style.name=='Title')
         self.assertEqual(title.text,a['title'])
         self.assertEqual(title.runs[0].font.size,Pt(22))
-        self.assertEqual([p.text for p in doc.paragraphs[:3]],
-                         [a['title'],'20251261 한서윤',a['blocks'][0]['text']])
-        self.assertEqual(sum('20251261' in p.text for p in doc.paragraphs),1)
-        self.assertEqual(doc.paragraphs[1].runs[0].font.size,Pt(11))
-        self.assertEqual(doc.paragraphs[1].alignment,WD_ALIGN_PARAGRAPH.LEFT)
-        self.assertTrue(doc.paragraphs[1].paragraph_format.keep_with_next)
+        self.assertEqual(doc.paragraphs[1].text,a['blocks'][0]['text'])
+        self.assertFalse(any('20251261' in p.text for p in doc.paragraphs))
+        section=doc.sections[0]
+        header=section.header.paragraphs[0]
+        self.assertEqual(header.text,a['running']+'\t20251261 한서윤')
+        self.assertEqual(header.runs[-1].font.size,Pt(9))
+        tab,=header.paragraph_format.tab_stops
+        self.assertEqual(tab.alignment,WD_TAB_ALIGNMENT.RIGHT)
+        self.assertEqual(tab.position,section.page_width-section.left_margin-section.right_margin)
         from solar_profile import course_rules
         for labels in (True,False):
             self.assertNotIn('20251261',course_rules(labels=labels))
